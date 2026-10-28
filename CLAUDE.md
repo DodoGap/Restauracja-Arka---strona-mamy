@@ -19,11 +19,22 @@ Projekt jest na etapie ustaleń: aplikacja Astro nie została jeszcze utworzona.
 - **Domena:** arkakoszalin.pl. Stan na 2026-10-28: brak rekordów DNS, więc prawdopodobnie jest wolna.
 - **Repozytorium:** git z prywatnym repozytorium na GitHubie jako kopią zapasową.
 
+## Planowana architektura
+
+Pełne drzewo katalogów, adresy podstron i sposób aktualizacji treści są w [README.md](README.md). Najważniejsze:
+
+- Wszystkie treści są w `src/content/` jako content collections. Menu, pakiety przyjęć, catering oraz kontakt i godziny to pliki YAML, w których każdy tekst ma pola `pl` i `en`. Schematy wymagają obu języków, więc brak tłumaczenia przerywa build.
+- Aktualności to pliki Markdown w `src/content/aktualnosci/pl/` i `src/content/aktualnosci/en/`, w parach o tej samej nazwie.
+- Dane kontaktowe i godziny są w jednym pliku `src/content/kontakt.yaml`, z którego korzysta cała strona.
+- Logo i zdjęcia są w `src/assets/`, żeby Astro je optymalizowało.
+- Routing korzysta z wbudowanego i18n Astro: polski pod `/`, angielski pod `/en/`.
+
 ## Zasady
 
 - Nigdy niczego nie kupuj ani nie zamawiaj (domena, hosting, usługi). Zakupy robi użytkownik, a Claude doradza i przygotowuje instrukcje.
 - Nie wymyślaj danych restauracji: godzin otwarcia, adresu, telefonu, cen, pozycji menu, pojemności sal, pakietów i menu weselnych, opinii gości ani zdjęć. To prawdziwy lokal, a goście będą traktować te informacje jako wiążące. Gdy danych brakuje, pytaj użytkownika.
 - Materiały źródłowe: restauracja ma logo, zdjęcia sal i potraw oraz menu z cenami. Cennik pakietów wesel i przyjęć przygotowuje mama użytkownika.
+- Gdy zmienia się struktura projektu, komendy albo sposób aktualizacji treści, zaktualizuj też README.md.
 
 ## Komendy
 
