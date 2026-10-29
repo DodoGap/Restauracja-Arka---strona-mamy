@@ -2,7 +2,7 @@
 
 Strona internetowa restauracji **ARKA** w hotelu **Gromada** w Koszalinie. Pokazuje w równym stopniu restaurację na co dzień oraz organizację wesel i imprez okolicznościowych.
 
-Docelowy adres: **arkakoszalin.pl** (domena nie jest jeszcze kupiona).
+Adres strony: **arkakoszalin.pl** (domena wybrana, jeszcze niekupiona).
 
 > **Stan projektu (28.10.2026):** ustalenia są gotowe, ale kod strony jeszcze nie powstał. Struktura, komendy i sposób aktualizacji treści opisane poniżej to przyjęty plan.
 
@@ -107,21 +107,23 @@ Zdjęcia trafiają do `src/assets/`, a Astro przy buildzie samo je zmniejsza i k
 | Wygląd strony, cennik wesel i przyjęć | mama |
 | Kod strony, aktualizacje treści, tłumaczenia na angielski | właściciel repozytorium z pomocą Claude Code |
 | Hosting i serwer | AVENA Technologie |
-| Zakup domeny | właściciel repozytorium |
+| Zakup domeny (przez AVENA, na firmę restauracji) | właściciel repozytorium |
 
 ## Hosting i publikacja
 
 - Strona jest hostowana przez **AVENA Technologie**. Na serwer trafiają gotowe pliki z `dist/`, wgrywane przez SFTP.
 - Dane dostępowe do serwera są w pliku `.env` w katalogu głównym. Ten plik nigdy nie trafia do repozytorium.
-- Po zakupie domeny arkakoszalin.pl jej DNS kierujemy na serwer AVENA i włączamy HTTPS.
+- Domena: **arkakoszalin.pl** (wybrana 29.10.2026, jeszcze niekupiona). Kupujemy ją przez AVENA razem z hostingiem. Abonentem (właścicielem) jest firma prowadząca restaurację, a nie AVENA.
+- Po zakupie domeny jej DNS kierujemy na serwer AVENA i włączamy HTTPS. Główny adres to `https://arkakoszalin.pl` (bez www); wersje z www i http przekierowują na niego.
+- Poczty w domenie nie zakładamy. Na stronie podajemy obecny adres e-mail restauracji.
 
 ## Przed publikacją
 
 - [ ] Utworzyć projekt Astro według struktury opisanej wyżej
-- [ ] Kupić domenę arkakoszalin.pl i skierować ją na hosting AVENA
+- [ ] Kupić domenę arkakoszalin.pl przez AVENA (abonent: firma restauracji) i skierować ją na hosting AVENA
 - [ ] Uzyskać od AVENA dostęp SFTP i włączyć HTTPS
 - [ ] Założyć prywatne repozytorium na GitHubie i podpiąć je jako `origin`
-- [ ] Zebrać materiały: logo (najlepiej w SVG), zdjęcia sal i potraw, aktualne menu z cenami
+- [ ] Zebrać materiały: logo (wektorowo: SVG, AI, EPS lub PDF; w wersji kolorowej i białej, plus sam znak bez napisu, jeśli istnieje), zdjęcia sal i potraw, aktualne menu z cenami
 - [ ] Otrzymać cennik pakietów wesel i przyjęć
 - [ ] Otrzymać wytyczne wyglądu
 - [ ] Przygotować angielską wersję wszystkich treści
