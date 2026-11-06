@@ -16,7 +16,7 @@ const kontakt = defineCollection({
     manager: z.object({ imieNazwisko: z.string(), funkcja: tekst }),
     telefon: z.string(),
     email: z.string(),
-    adres: z.object({ ulica: z.string(), kod: z.string(), miasto: z.string() }),
+    adres: z.object({ nazwa: tekst, ulica: z.string(), kod: z.string(), miasto: z.string() }),
     godziny: z.array(z.object({ dni: tekst, godziny: tekst })),
   }),
 });

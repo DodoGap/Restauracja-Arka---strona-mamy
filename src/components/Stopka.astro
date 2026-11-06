@@ -29,7 +29,8 @@ const rok = new Date().getFullYear();
         {k.manager.imieNazwisko}, {k.manager.funkcja[jezyk]}<br />
         <a href={telefonLink(k.telefon)}>{k.telefon}</a><br />
         <a href={`mailto:${k.email}`}>{k.email}</a><br />
-        {k.hotel}, {k.adres.ulica}<br />
+        {k.adres.nazwa[jezyk]}<br />
+        {k.adres.ulica}<br />
         {`${k.adres.kod} ${k.adres.miasto}`}
       </address>
     </div>

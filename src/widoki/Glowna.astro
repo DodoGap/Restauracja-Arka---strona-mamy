@@ -71,7 +71,7 @@ const pokazMenu = await jestMenu();
         <h2>{t.restauracjaTytul}</h2>
         <Ornament doLewej />
         <p><Tekst wartosc={tekst('restauracjaOpis')} /></p>
-        <p>{k.hotel}, {k.adres.ulica}, {`${k.adres.kod} ${k.adres.miasto}`}</p>
+        <p>{k.adres.nazwa[jezyk]}, {k.adres.ulica}, {`${k.adres.kod} ${k.adres.miasto}`}</p>
         {
           pokazMenu && (
             <a class="link-strzalka" href={trasy.menu[jezyk]}>

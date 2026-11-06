@@ -36,7 +36,7 @@ const mapy = `https://www.google.com/maps/search/?api=1&query=${encodeURICompone
           <dt>{t.email}</dt>
           <dd><a href={`mailto:${k.email}`}>{k.email}</a></dd>
           <dt>{t.adres}</dt>
-          <dd>{k.hotel}<br />{k.adres.ulica}<br />{k.adres.kod} {k.adres.miasto}</dd>
+          <dd>{k.adres.nazwa[jezyk]}<br />{k.adres.ulica}<br />{k.adres.kod} {k.adres.miasto}</dd>
         </dl>
         <a class="przycisk przycisk--zielony" href={mapy} target="_blank" rel="noopener">{t.dojazd}</a>
       </div>

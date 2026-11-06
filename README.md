@@ -62,6 +62,7 @@ public/
   .htaccess               przekierowania na https bez www, strona błędu 404
   wideo/                  zapętlone klipy .mp4 i ich kadry startowe .jpg (generowane)
   favicon.png             ikonka strony wycięta z logo (generowana)
+  google….html            plik weryfikacyjny Google Search Console (nie usuwać)
 src/
   content.config.ts       kolekcje treści i ich schematy (każdy tekst w PL i EN)
   content/
@@ -180,7 +181,7 @@ Klipy są zwalniane dwukrotnie, nie mają dźwięku, a ich koniec płynnie przec
 
 - **Strona sama dostarcza Google dane.** Na każdej podstronie są dane strukturalne schema.org (`src/components/DaneStrukturalne.astro`): nazwa witryny oraz restauracja w Hotelu Gromada z adresem, telefonem, e-mailem, logo, zdjęciami i linkiem do menu (gdy menu jest na stronie). Wszystko pochodzi z `kontakt.yaml`, więc zmiana danych kontaktowych nie wymaga zmian w kodzie. Mapę witryny `/sitemap-index.xml` buduje `@astrojs/sitemap`, a wskazuje ją `/robots.txt`.
 - **Mapa, godziny, zdjęcia i opinie w wynikach Google pochodzą z Profilu Firmy w Google** (business.google.com), a nie ze strony. Profil prowadzi właściciel repozytorium. Nazwa („Restauracja ARKA”), adres i telefon muszą w nim być dokładnie takie jak w `kontakt.yaml`, a godziny takie jak na stronie. Gdy zmieniasz je na stronie, zmień je też w profilu.
-- **Google Search Console** (search.google.com/search-console) to własność typu „Domena” dla `arkakoszalin.pl`, potwierdzona rekordem TXT w DNS (DirectAdmin → DNS Management). Po publikacji zgłasza się w niej mapę witryny: `https://arkakoszalin.pl/sitemap-index.xml`.
+- **Google Search Console** (search.google.com/search-console) to usługa typu „Prefiks URL” dla `https://arkakoszalin.pl/`, potwierdzona plikiem HTML od Google w `public/` (pliku nie usuwamy). Zgłasza się w niej mapę witryny: `https://arkakoszalin.pl/sitemap-index.xml`.
 
 ## Postęp prac
 
@@ -196,7 +197,7 @@ Klipy są zwalniane dwukrotnie, nie mają dźwięku, a ich koniec płynnie przec
 - [ ] Otrzymać logo w wersji wektorowej (SVG, AI, EPS lub PDF; w wersji kolorowej i białej, plus sam znak bez napisu, jeśli istnieje)
 - [ ] Otrzymać od mamy wytyczne wyglądu albo akceptację stylu z wersji 1
 - [ ] Założyć i zweryfikować Profil Firmy w Google (nazwa, adres, telefon jak w `kontakt.yaml`), a po publikacji dodać w nim adres strony
-- [ ] Potwierdzić domenę w Google Search Console (rekord TXT) i po publikacji zgłosić mapę witryny
+- [x] Potwierdzić stronę w Google Search Console (plik HTML w `public/`) i zgłosić mapę witryny (7.11.2026)
 
 ## Praca z Claude Code
 
