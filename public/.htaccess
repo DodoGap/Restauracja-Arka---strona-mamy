@@ -1,0 +1,11 @@
+# Ustawienia serwera hostingu seohost (LiteSpeed czyta .htaccess jak Apache). Astro kopiuje ten plik do dist/.
+# Jeden adres strony: https i bez www (CLAUDE.md, punkt „Domena”). Reguły celowo nie zawierają nazwy domeny,
+# bo adres strony wpisujemy tylko w astro.config.mjs.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+ErrorDocument 404 /404.html
+Options -Indexes

@@ -7,6 +7,7 @@ import '@fontsource/cormorant-garamond/500-italic.css';
 import '@fontsource/cormorant-garamond/600.css';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
+import DaneStrukturalne from '../components/DaneStrukturalne.astro';
 import Naglowek from '../components/Naglowek.astro';
 import Stopka from '../components/Stopka.astro';
 import zdjecieUdostepniania from '../assets/zdjecia/zastawa-zblizenie.jpg';
@@ -45,6 +46,7 @@ const obrazUdostepniania = await getImage({ src: zdjecieUdostepniania, width: 12
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1e3f35" />
+    <DaneStrukturalne jezyk={jezyk} />
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>

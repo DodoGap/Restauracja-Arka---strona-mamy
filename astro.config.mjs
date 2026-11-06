@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   // Jedyne miejsce z adresem strony (CLAUDE.md, punkt „Domena”).
@@ -9,4 +10,7 @@ export default defineConfig({
     defaultLocale: 'pl',
     routing: { prefixDefaultLocale: false },
   },
+  // Mapa witryny dla Google (dist/sitemap-index.xml). Bez opcji i18n, bo wersje językowe mają
+  // różne adresy (/wesela/ i /en/weddings/), a hreflang jest już w <head> każdej strony.
+  integrations: [sitemap()],
 });

@@ -3,7 +3,7 @@ node_modules/
 dist/
 .astro/
 
-# dane dostępowe (SFTP) – nigdy do repozytorium
+# dane dostępowe (FTP) – nigdy do repozytorium
 .env
 .env.*
 !.env.example

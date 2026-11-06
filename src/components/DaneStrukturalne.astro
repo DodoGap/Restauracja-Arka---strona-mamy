@@ -1,0 +1,62 @@
+---
+// Dane dla wyszukiwarek (schema.org, JSON-LD): nazwa witryny i restauracja w hotelu.
+// Pochodzą z src/content/kontakt.yaml, strony.yaml i ui.ts, tak jak dane widoczne w stopce.
+// Godzin otwarcia nie podajemy: na stronie są wolnym tekstem, a Google bierze je z Profilu Firmy.
+import { getImage } from 'astro:assets';
+import logo from '../assets/logo/logo-arka.png';
+import salaOkragleStoly from '../assets/zdjecia/sala-okragle-stoly.jpg';
+import stolWeselny from '../assets/zdjecia/stol-weselny.jpg';
+import zastawa from '../assets/zdjecia/zastawa-zblizenie.jpg';
+import { trasy } from '../i18n/trasy';
+import { ui, type Jezyk } from '../i18n/ui';
+import { kontakt, strona } from '../lib/tresci';
+
+interface Props {
+  jezyk: Jezyk;
+}
+
+const { jezyk } = Astro.props;
+const k = await kontakt();
+const s = await strona('glowna');
+const adres = (sciezka: string) => new URL(sciezka, Astro.site).href;
+const obrazLogo = await getImage({ src: logo, format: 'png' });
+const zdjecia = await Promise.all(
+  [zastawa, stolWeselny, salaOkragleStoly].map((src) => getImage({ src, width: 1200, format: 'jpg' })),
+);
+const adresPocztowy = {
+  '@type': 'PostalAddress',
+  streetAddress: k.adres.ulica,
+  postalCode: k.adres.kod,
+  addressLocality: k.adres.miasto,
+  addressCountry: 'PL',
+};
+
+const dane = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': adres('/#witryna'),
+      url: adres(trasy.glowna.pl),
+      name: ui.pl.nazwa,
+    },
+    {
+      '@type': 'Restaurant',
+      '@id': adres('/#restauracja'),
+      name: ui.pl.nazwa,
+      alternateName: ui.en.nazwa,
+      description: s.opisSeo[jezyk],
+      url: adres(trasy.glowna.pl),
+      logo: adres(obrazLogo.src),
+      image: zdjecia.map((z) => adres(z.src)),
+      telephone: k.telefon,
+      email: k.email,
+      address: adresPocztowy,
+      containedInPlace: { '@type': 'Hotel', name: k.hotel, address: adresPocztowy },
+      menu: adres(trasy.menu[jezyk]),
+    },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(dane)} />

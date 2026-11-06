@@ -2,9 +2,9 @@
 
 Strona internetowa restauracji **ARKA** w hotelu **Gromada** w Koszalinie. Pokazuje w równym stopniu restaurację na co dzień oraz przyjęcia: wesela, bankiety, imprezy okolicznościowe i eventy firmowe.
 
-Adres strony: **arkakoszalin.pl** (domena wybrana, jeszcze niekupiona).
+Adres strony: **arkakoszalin.pl** (domena kupiona, hosting w seohost.pl).
 
-> **Stan projektu (30.10.2026):** gotowa wersja 1, działająca lokalnie. Brakujące dane restauracji (godziny otwarcia, menu, cenniki pakietów, catering, aktualności) są na stronie widocznymi, żółtymi placeholderami `[DO UZUPEŁNIENIA: …]`. Przed publikacją wszystkie trzeba wypełnić (`npm run sprawdz`).
+> **Stan projektu (6.11.2026):** gotowa wersja 1. Domena, hosting i publikacja (`npm run deploy`) są przygotowane. Brakujące dane restauracji (godziny otwarcia, menu, cenniki pakietów, catering, aktualności) są na stronie widocznymi, żółtymi placeholderami `[DO UZUPEŁNIENIA: …]`. Przed publikacją wszystkie trzeba wypełnić (`npm run sprawdz`).
 
 ## Założenia
 
@@ -44,17 +44,22 @@ npm run build     # wersja produkcyjna w katalogu dist/
 npm run preview   # lokalny podgląd zbudowanej strony
 npm run media     # zdjęcia, logo, ikonki i klipy wideo z oryginałów w photos_videos/
 npm run sprawdz   # lista treści do uzupełnienia; kończy się błędem, gdy coś zostało
-npm run deploy    # wgranie dist/ na serwer (powstanie po otrzymaniu dostępu SFTP)
+npm run deploy        # sprawdz + build + wgranie dist/ na serwer (przy placeholderach zatrzymuje się)
+npm run deploy:proba  # build + lista plików do wgrania i usunięcia, bez zmian na serwerze
 ```
 
 ## Struktura projektu
 
 ```
+todo/zadania.md           zadania dla właściciela strony (dane od mamy, Google, hotel)
+input/                    tu wrzucasz nowe pliki od restauracji dla Claude (menu, cenniki, zdjęcia)
 photos_videos/            oryginalne materiały od restauracji (wizytówka, zdjęcia, filmy)
 scripts/
   przygotuj-media.mjs     obróbka oryginałów (npm run media)
   sprawdz-braki.mjs       lista placeholderów (npm run sprawdz)
+  wgraj.mjs               publikacja dist/ na serwer przez FTPS (npm run deploy)
 public/
+  .htaccess               przekierowania na https bez www, strona błędu 404
   wideo/                  zapętlone klipy .mp4 i ich kadry startowe .jpg (generowane)
   favicon.png             ikonka strony wycięta z logo (generowana)
 src/
@@ -79,6 +84,7 @@ src/
   layouts/Uklad.astro     szkielet strony, meta tagi, skrypty nawigacji i animacji
   widoki/                 treść podstron, wspólna dla obu języków
   pages/                  krótkie pliki adresów: polskie w pages/, angielskie w pages/en/
+    robots.txt.ts         robots.txt ze wskazaniem mapy witryny (adres z astro.config.mjs)
   styles/global.css       wszystkie style
 ```
 
@@ -122,7 +128,7 @@ Klipy są zwalniane dwukrotnie, nie mają dźwięku, a ich koniec płynnie przec
 1. Zmień treść w wersji polskiej i angielskiej.
 2. Sprawdź obie wersje lokalnie: `npm run dev`.
 3. Zrób commit i push na GitHub (kopia zapasowa).
-4. Opublikuj: `npm run build`, a potem `npm run deploy`.
+4. Opublikuj: `npm run deploy` (sam sprawdza placeholdery i buduje stronę).
 
 ## Zasady dotyczące treści
 
@@ -136,28 +142,38 @@ Klipy są zwalniane dwukrotnie, nie mają dźwięku, a ich koniec płynnie przec
 |---|---|
 | Wygląd strony, cennik wesel i przyjęć | mama |
 | Kod strony, aktualizacje treści, tłumaczenia na angielski | właściciel repozytorium z pomocą Claude Code |
-| Hosting i serwer | AVENA Technologie |
-| Zakup domeny (przez AVENA, na firmę restauracji) | właściciel repozytorium |
+| Hosting i serwer | seohost.pl (pakiet HOSTING SH 1) |
+| Domena i hosting: zakup i odnowienia (domena na firmę restauracji) | właściciel repozytorium |
 
 ## Hosting i publikacja
 
-- Strona jest hostowana przez **AVENA Technologie**. Na serwer trafiają gotowe pliki z `dist/`, wgrywane przez SFTP.
-- Dane dostępowe do serwera są w pliku `.env` w katalogu głównym. Ten plik nigdy nie trafia do repozytorium (jest w `.gitignore`).
-- Domena: **arkakoszalin.pl** (wybrana 29.10.2026, jeszcze niekupiona). Kupujemy ją przez AVENA razem z hostingiem. Abonentem (właścicielem) jest firma prowadząca restaurację, a nie AVENA.
-- Po zakupie domeny jej DNS kierujemy na serwer AVENA i włączamy HTTPS. Główny adres to `https://arkakoszalin.pl` (bez www); wersje z www i http przekierowują na niego.
+- Strona jest hostowana w **seohost.pl** (pakiet HOSTING SH 1, serwer `h110.seohost.pl`, panel DirectAdmin: https://h110.seohost.pl:2222). Pliki strony leżą na serwerze w `/domains/arkakoszalin.pl/public_html`.
+- Domena **arkakoszalin.pl** jest kupiona przez seohost. Abonentem (właścicielem) jest firma prowadząca restaurację. DNS: `ns1.seohost.pl` i `ns2.seohost.pl`.
+- HTTPS zapewnia certyfikat Let's Encrypt z panelu, który odnawia się sam. Główny adres to `https://arkakoszalin.pl` (bez www). Wersje z www i http przekierowują na niego (`public/.htaccess`).
+- Publikacja: `npm run deploy`. Polecenie sprawdza placeholdery, buduje stronę i wgrywa `dist/` przez FTP z szyfrowaniem TLS (FTPS). SSH na tym hostingu jest zamknięty, więc SFTP nie działa. Wysyłane są tylko pliki zmienione od ostatniej publikacji. Spis wgranych plików (`wgrane.json`) leży na serwerze poza katalogiem strony. Z serwera znikają tylko pliki, które skrypt sam wcześniej wgrał. Przed pierwszą publikacją albo w razie wątpliwości uruchom `npm run deploy:proba`, które pokaże zmiany i niczego nie wgra.
+- Dane dostępowe FTP są w pliku `.env` w katalogu głównym (wzór w `.env.example`). Ten plik nigdy nie trafia do repozytorium (jest w `.gitignore`). Na nowym komputerze skopiuj `.env.example` jako `.env` i wpisz login i hasło z panelu seohost.
 - Poczty w domenie nie zakładamy. Na stronie podajemy obecny adres e-mail restauracji.
+
+## Widoczność w Google
+
+- **Strona sama dostarcza Google dane.** Na każdej podstronie są dane strukturalne schema.org (`src/components/DaneStrukturalne.astro`): nazwa witryny oraz restauracja w Hotelu Gromada z adresem, telefonem, e-mailem, logo, zdjęciami i linkiem do menu. Wszystko pochodzi z `kontakt.yaml`, więc zmiana danych kontaktowych nie wymaga zmian w kodzie. Mapę witryny `/sitemap-index.xml` buduje `@astrojs/sitemap`, a wskazuje ją `/robots.txt`.
+- **Mapa, godziny, zdjęcia i opinie w wynikach Google pochodzą z Profilu Firmy w Google** (business.google.com), a nie ze strony. Profil prowadzi właściciel repozytorium. Nazwa („Restauracja ARKA”), adres i telefon muszą w nim być dokładnie takie jak w `kontakt.yaml`, a godziny takie jak na stronie. Gdy zmieniasz je na stronie, zmień je też w profilu.
+- **Google Search Console** (search.google.com/search-console) to własność typu „Domena” dla `arkakoszalin.pl`, potwierdzona rekordem TXT w DNS (DirectAdmin → DNS Management). Po publikacji zgłasza się w niej mapę witryny: `https://arkakoszalin.pl/sitemap-index.xml`.
 
 ## Przed publikacją
 
 - [x] Utworzyć projekt Astro (wersja 1, 30.10.2026)
 - [x] Założyć prywatne repozytorium na GitHubie i podpiąć je jako `origin`
-- [ ] Kupić domenę arkakoszalin.pl przez AVENA (abonent: firma restauracji) i skierować ją na hosting AVENA
-- [ ] Uzyskać od AVENA dostęp SFTP i włączyć HTTPS, potem przygotować `npm run deploy`
+- [x] Kupić domenę arkakoszalin.pl (seohost, abonent: firma restauracji) i skierować ją na hosting
+- [x] Uruchomić hosting z HTTPS i przygotować `npm run deploy` (6.11.2026)
+- [ ] Po pierwszej publikacji sprawdzić przekierowania z http i www na `https://arkakoszalin.pl`
 - [ ] Wypełnić wszystkie placeholdery: `npm run sprawdz` ma kończyć się bez błędów
 - [ ] Otrzymać menu z cenami, godziny otwarcia i opis oferty cateringu
 - [ ] Otrzymać cennik pakietów wesel, bankietów, imprez okolicznościowych i eventów firmowych
 - [ ] Otrzymać logo w wersji wektorowej (SVG, AI, EPS lub PDF; w wersji kolorowej i białej, plus sam znak bez napisu, jeśli istnieje)
 - [ ] Otrzymać od mamy wytyczne wyglądu albo akceptację stylu z wersji 1
+- [ ] Założyć i zweryfikować Profil Firmy w Google (nazwa, adres, telefon jak w `kontakt.yaml`), a po publikacji dodać w nim adres strony
+- [ ] Potwierdzić domenę w Google Search Console (rekord TXT) i po publikacji zgłosić mapę witryny
 
 ## Praca z Claude Code
 
