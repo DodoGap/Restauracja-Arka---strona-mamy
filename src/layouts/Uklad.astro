@@ -1,0 +1,116 @@
+---
+import '@fontsource/eb-garamond/400.css';
+import '@fontsource/eb-garamond/400-italic.css';
+import '@fontsource/eb-garamond/500.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Naglowek from '../components/Naglowek.astro';
+import Stopka from '../components/Stopka.astro';
+import zdjecieUdostepniania from '../assets/zdjecia/zastawa-zblizenie.jpg';
+import { ui, type Jezyk } from '../i18n/ui';
+
+interface Props {
+  jezyk: Jezyk;
+  tytul: string;
+  opis: string;
+  alternatywy: Record<Jezyk, string>;
+}
+
+const { jezyk, tytul, opis, alternatywy } = Astro.props;
+const pelnyTytul = tytul.includes('ARKA') ? tytul : `${tytul} – ${ui[jezyk].nazwa} Koszalin`;
+const adres = (sciezka: string) => new URL(sciezka, Astro.site).href;
+const obrazUdostepniania = await getImage({ src: zdjecieUdostepniania, width: 1200, format: 'jpg' });
+---
+
+<!doctype html>
+<html lang={jezyk}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pelnyTytul}</title>
+    <meta name="description" content={opis} />
+    <link rel="canonical" href={adres(alternatywy[jezyk])} />
+    <link rel="alternate" hreflang="pl" href={adres(alternatywy.pl)} />
+    <link rel="alternate" hreflang="en" href={adres(alternatywy.en)} />
+    <link rel="alternate" hreflang="x-default" href={adres(alternatywy.pl)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pelnyTytul} />
+    <meta property="og:description" content={opis} />
+    <meta property="og:url" content={adres(alternatywy[jezyk])} />
+    <meta property="og:image" content={adres(obrazUdostepniania.src)} />
+    <meta property="og:locale" content={jezyk === 'pl' ? 'pl_PL' : 'en_GB'} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1e3f35" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="przejdz-do-tresci" href="#tresc">{ui[jezyk].przejdzDoTresci}</a>
+    <Naglowek jezyk={jezyk} alternatywy={alternatywy} />
+    <main id="tresc">
+      <slot />
+    </main>
+    <Stopka jezyk={jezyk} />
+
+    <script>
+      // Nawigacja mobilna.
+      const naglowek = document.querySelector<HTMLElement>('.naglowek');
+      const przelacznik = document.querySelector<HTMLButtonElement>('.naglowek__przelacznik');
+      przelacznik?.addEventListener('click', () => {
+        const otwarte = przelacznik.getAttribute('aria-expanded') === 'true';
+        przelacznik.setAttribute('aria-expanded', String(!otwarte));
+        naglowek?.classList.toggle('naglowek--otwarte', !otwarte);
+      });
+
+      // Rozwijane „Przyjęcia” zamyka się po kliknięciu obok albo klawiszem Esc.
+      const rozwijane = document.querySelectorAll<HTMLDetailsElement>('.nawigacja details');
+      document.addEventListener('click', (zdarzenie) => {
+        rozwijane.forEach((d) => {
+          if (!d.contains(zdarzenie.target as Node)) d.open = false;
+        });
+      });
+      document.addEventListener('keydown', (zdarzenie) => {
+        if (zdarzenie.key !== 'Escape') return;
+        rozwijane.forEach((d) => {
+          if (d.open) {
+            d.open = false;
+            d.querySelector('summary')?.focus();
+          }
+        });
+      });
+
+      // Bloki z klasą .pojaw łagodnie wjeżdżają przy przewijaniu (wyłączone przy „ogranicz ruch” w CSS).
+      const pojawianie = new IntersectionObserver(
+        (wpisy) => {
+          for (const wpis of wpisy) {
+            if (!wpis.isIntersecting) continue;
+            wpis.target.classList.add('widoczne');
+            pojawianie.unobserve(wpis.target);
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px' },
+      );
+      document.querySelectorAll('.pojaw').forEach((element) => pojawianie.observe(element));
+
+      // Klipy grają tylko na ekranie; przy „ogranicz ruch” zostaje kadr startowy.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const odtwarzanie = new IntersectionObserver(
+          (wpisy) => {
+            for (const wpis of wpisy) {
+              const film = wpis.target as HTMLVideoElement;
+              if (wpis.isIntersecting) film.play().catch(() => {});
+              else film.pause();
+            }
+          },
+          { rootMargin: '120px' },
+        );
+        document.querySelectorAll('video[data-wideo]').forEach((film) => odtwarzanie.observe(film));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content';
+import Ornament from '../components/Ornament.astro';
+import Tekst from '../components/Tekst.astro';
+import Uklad from '../layouts/Uklad.astro';
+import { trasaAktualnosci, trasy } from '../i18n/trasy';
+import { ui, type Jezyk } from '../i18n/ui';
+import { aktualnosci, formatujDate, jestDoUzupelnienia } from '../lib/tresci';
+
+interface Props {
+  jezyk: Jezyk;
+  slug: string;
+}
+
+const { jezyk, slug } = Astro.props;
+const t = ui[jezyk];
+const para = (await aktualnosci()).find((a) => a.slug === slug);
+if (!para) throw new Error(`Brak aktualności „${slug}”.`);
+const wpis = para[jezyk];
+const { Content } = await render(wpis);
+---
+
+<Uklad jezyk={jezyk} tytul={wpis.data.tytul} opis={wpis.data.zajawka} alternatywy={trasaAktualnosci(slug)}>
+  <article class="sekcja">
+    <div class="kontener kontener--waski artykul">
+      <a class="link-wstecz" href={trasy.aktualnosci[jezyk]}>← {t.wrocDoAktualnosci}</a>
+      <time datetime={wpis.data.opublikowano.toISOString().slice(0, 10)}>
+        {formatujDate(wpis.data.opublikowano, jezyk)}
+      </time>
+      <h1><Tekst wartosc={wpis.data.tytul} /></h1>
+      <Ornament doLewej />
+      <div class:list={['artykul__tresc', { 'do-uzupelnienia-blok': jestDoUzupelnienia(wpis.body ?? '') }]}>
+        <Content />
+      </div>
+    </div>
+  </article>
+</Uklad>

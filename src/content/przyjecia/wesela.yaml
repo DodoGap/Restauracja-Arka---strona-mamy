@@ -1,0 +1,51 @@
+# Podstrona „Wesela”. Cena pakietu w złotych; null = jeszcze nieznana (jednostka pojawi się razem z ceną).
+kolejnosc: 1
+tytul:
+  pl: Wesela
+  en: Weddings
+opisSeo:
+  pl: "Wesela w Restauracji ARKA w Hotelu Gromada w Koszalinie: oferta i pakiety weselne."
+  en: "Weddings at ARKA Restaurant, Hotel Gromada, Koszalin: wedding offer and packages."
+zajawka:
+  pl: Przyjęcie weselne w jasnych salach Restauracji ARKA.
+  en: Your wedding reception in the bright halls of ARKA Restaurant.
+wstep:
+  pl: Organizujemy przyjęcia weselne w Restauracji ARKA w Hotelu Gromada w Koszalinie. Zadbamy o wyjątkową atmosferę i niezapomniane wspomnienia z tego dnia.
+  en: We host wedding receptions at ARKA Restaurant in Hotel Gromada, Koszalin. We will take care of a unique atmosphere and unforgettable memories of your day.
+zdjecie: ../../assets/zdjecia/stol-weselny.jpg
+zdjecieOpis:
+  pl: Długi stół weselny z białym obrusem, srebrnymi podtalerzami i zielonym bieżnikiem
+  en: A long wedding table with a white tablecloth, silver charger plates and a green runner
+wideo: zastawa
+oferta:
+  - pl: "[DO UZUPEŁNIENIA: element oferty weselnej, np. menu]"
+    en: "[TO BE COMPLETED: part of the wedding offer, e.g. menu]"
+  - pl: "[DO UZUPEŁNIENIA: element oferty weselnej, np. dekoracje sali]"
+    en: "[TO BE COMPLETED: part of the wedding offer, e.g. hall decorations]"
+  - pl: "[DO UZUPEŁNIENIA: element oferty weselnej, np. napoje]"
+    en: "[TO BE COMPLETED: part of the wedding offer, e.g. drinks]"
+pakiety:
+  - nazwa:
+      pl: "[DO UZUPEŁNIENIA: nazwa pakietu]"
+      en: "[TO BE COMPLETED: package name]"
+    cena: null
+    jednostka:
+      pl: zł / os.
+      en: PLN / person
+    zawiera:
+      - pl: "[DO UZUPEŁNIENIA: co zawiera pakiet]"
+        en: "[TO BE COMPLETED: what the package includes]"
+      - pl: "[DO UZUPEŁNIENIA: co zawiera pakiet]"
+        en: "[TO BE COMPLETED: what the package includes]"
+  - nazwa:
+      pl: "[DO UZUPEŁNIENIA: nazwa pakietu]"
+      en: "[TO BE COMPLETED: package name]"
+    cena: null
+    jednostka:
+      pl: zł / os.
+      en: PLN / person
+    zawiera:
+      - pl: "[DO UZUPEŁNIENIA: co zawiera pakiet]"
+        en: "[TO BE COMPLETED: what the package includes]"
+      - pl: "[DO UZUPEŁNIENIA: co zawiera pakiet]"
+        en: "[TO BE COMPLETED: what the package includes]"

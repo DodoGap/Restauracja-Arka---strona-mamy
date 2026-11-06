@@ -1,0 +1,51 @@
+# Podstrona „Imprezy okolicznościowe”. Cena pakietu w złotych; null = jeszcze nieznana (jednostka pojawi się razem z ceną).
+kolejnosc: 3
+tytul:
+  pl: Imprezy okolicznościowe
+  en: Celebrations
+opisSeo:
+  pl: "Imprezy okolicznościowe w Restauracji ARKA w Hotelu Gromada w Koszalinie: oferta i pakiety."
+  en: "Celebrations at ARKA Restaurant, Hotel Gromada, Koszalin: offer and packages."
+zajawka:
+  pl: Uroczystości rodzinne i spotkania z ważnych okazji.
+  en: Family celebrations and gatherings for special occasions.
+wstep:
+  pl: Organizujemy imprezy okolicznościowe w salach Restauracji ARKA w Hotelu Gromada w Koszalinie.
+  en: We host celebrations in the halls of ARKA Restaurant in Hotel Gromada, Koszalin.
+zdjecie: ../../assets/zdjecia/sala-kwiaty.jpg
+zdjecieOpis:
+  pl: Sala z okrągłymi stołami pod przeszklonym dachem i wiszącą dekoracją z białych kwiatów
+  en: A hall with round tables under a glass roof and a hanging decoration of white flowers
+wideo: desery
+oferta:
+  - pl: "[DO UZUPEŁNIENIA: rodzaje uroczystości, np. chrzciny, komunie, urodziny]"
+    en: "[TO BE COMPLETED: types of celebrations, e.g. christenings, communions, birthdays]"
+  - pl: "[DO UZUPEŁNIENIA: element oferty, np. menu]"
+    en: "[TO BE COMPLETED: part of the offer, e.g. menu]"
+  - pl: "[DO UZUPEŁNIENIA: element oferty, np. słodki stół]"
+    en: "[TO BE COMPLETED: part of the offer, e.g. dessert table]"
+pakiety:
+  - nazwa:
+      pl: "[DO UZUPEŁNIENIA: nazwa pakietu]"
+      en: "[TO BE COMPLETED: package name]"
+    cena: null
+    jednostka:
+      pl: zł / os.
+      en: PLN / person
+    zawiera:
+      - pl: "[DO UZUPEŁNIENIA: co zawiera pakiet]"
+        en: "[TO BE COMPLETED: what the package includes]"
+      - pl: "[DO UZUPEŁNIENIA: co zawiera pakiet]"
+        en: "[TO BE COMPLETED: what the package includes]"
+  - nazwa:
+      pl: "[DO UZUPEŁNIENIA: nazwa pakietu]"
+      en: "[TO BE COMPLETED: package name]"
+    cena: null
+    jednostka:
+      pl: zł / os.
+      en: PLN / person
+    zawiera:
+      - pl: "[DO UZUPEŁNIENIA: co zawiera pakiet]"
+        en: "[TO BE COMPLETED: what the package includes]"
+      - pl: "[DO UZUPEŁNIENIA: co zawiera pakiet]"
+        en: "[TO BE COMPLETED: what the package includes]"

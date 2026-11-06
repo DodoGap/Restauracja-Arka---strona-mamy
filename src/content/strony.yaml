@@ -1,0 +1,88 @@
+# Tytuły, opisy dla wyszukiwarek i teksty wstępne podstron.
+# Podstrony oferty przyjęć mają swoje teksty w src/content/przyjecia/.
+glowna:
+  tytul:
+    pl: Restauracja ARKA w Hotelu Gromada – Koszalin
+    en: ARKA Restaurant at Hotel Gromada – Koszalin
+  opisSeo:
+    pl: "Restauracja ARKA w Hotelu Gromada w Koszalinie: restauracja, wesela, bankiety, imprezy okolicznościowe i eventy firmowe."
+    en: "ARKA Restaurant at Hotel Gromada in Koszalin: restaurant, weddings, banquets, celebrations and corporate events."
+  sekcje:
+    heroNadtytul:
+      pl: Restauracja w Hotelu Gromada · Koszalin
+      en: Restaurant at Hotel Gromada · Koszalin
+    heroTytul:
+      pl: Restauracja ARKA
+      en: ARKA Restaurant
+    heroLead:
+      pl: Bankiety, wesela, imprezy okolicznościowe i eventy firmowe oraz restauracja na co dzień.
+      en: Banquets, weddings, celebrations and corporate events, as well as our everyday restaurant.
+    restauracjaOpis:
+      pl: "[DO UZUPEŁNIENIA: kilka zdań o kuchni i charakterze restauracji]"
+      en: "[TO BE COMPLETED: a few sentences about the cuisine and character of the restaurant]"
+    przyjeciaOpis:
+      pl: Bankiety, wesela, imprezy okolicznościowe i eventy firmowe w jasnych salach Restauracji ARKA.
+      en: Banquets, weddings, celebrations and corporate events in the bright halls of ARKA Restaurant.
+    haslo:
+      pl: Zadbamy o wyjątkową atmosferę i niezapomniane wspomnienia z każdej uroczystości
+      en: We will take care of a unique atmosphere and unforgettable memories of every celebration
+    kontaktOpis:
+      pl: Termin, liczbę gości i szczegóły przyjęcia najlepiej omówić bezpośrednio.
+      en: The best way to discuss the date, number of guests and details of your event is to contact us directly.
+
+menu:
+  tytul:
+    pl: Menu
+    en: Menu
+  opisSeo:
+    pl: Menu Restauracji ARKA w Hotelu Gromada w Koszalinie.
+    en: The menu of ARKA Restaurant at Hotel Gromada in Koszalin.
+  wstep:
+    pl: "[DO UZUPEŁNIENIA: jedno lub dwa zdania wstępu do menu]"
+    en: "[TO BE COMPLETED: one or two sentences introducing the menu]"
+
+catering:
+  tytul:
+    pl: Catering i dania na wynos
+    en: Catering and takeaway
+  opisSeo:
+    pl: Catering i dania na wynos z Restauracji ARKA w Koszalinie.
+    en: Catering and takeaway dishes from ARKA Restaurant in Koszalin.
+
+galeria:
+  tytul:
+    pl: Galeria
+    en: Gallery
+  opisSeo:
+    pl: Zdjęcia i filmy z sal Restauracji ARKA w Hotelu Gromada w Koszalinie.
+    en: Photos and videos of the halls of ARKA Restaurant at Hotel Gromada in Koszalin.
+  wstep:
+    pl: Sale, nakryte stoły i przyjęcia w Restauracji ARKA.
+    en: The halls, table settings and receptions at ARKA Restaurant.
+
+aktualnosci:
+  tytul:
+    pl: Aktualności
+    en: News
+  opisSeo:
+    pl: Aktualności i wydarzenia w Restauracji ARKA w Koszalinie.
+    en: News and events at ARKA Restaurant in Koszalin.
+
+kontakt:
+  tytul:
+    pl: Kontakt
+    en: Contact
+  opisSeo:
+    pl: "Kontakt z Restauracją ARKA: telefon, e-mail, adres i dojazd do Hotelu Gromada w Koszalinie."
+    en: "Contact ARKA Restaurant: phone, e-mail, address and directions to Hotel Gromada in Koszalin."
+  wstep:
+    pl: Zapraszamy do kontaktu w sprawie rezerwacji, przyjęć i cateringu.
+    en: Get in touch about reservations, events and catering.
+
+nie-znaleziono:
+  tytul:
+    pl: Nie ma takiej strony
+    en: Page not found
+  opisSeo:
+    pl: Strona nie istnieje.
+    en: This page does not exist.

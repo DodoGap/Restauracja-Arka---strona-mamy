@@ -1,0 +1,16 @@
+---
+// Zapętlony klip bez dźwięku. Gra tylko wtedy, gdy jest na ekranie; przy systemowym
+// ustawieniu „ogranicz ruch” zostaje sam kadr startowy (skrypt w layouts/Uklad.astro).
+import type { Klip } from '../lib/klipy';
+
+interface Props {
+  klip: Klip;
+  class?: string;
+}
+
+const { klip, class: klasa } = Astro.props;
+---
+
+<video class={klasa} muted loop playsinline preload="none" poster={`/wideo/${klip}.jpg`} aria-hidden="true" data-wideo>
+  <source src={`/wideo/${klip}.mp4`} type="video/mp4" />
+</video>

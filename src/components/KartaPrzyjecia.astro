@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { trasaPrzyjecia } from '../i18n/trasy';
+import { ui, type Jezyk } from '../i18n/ui';
+
+interface Props {
+  oferta: CollectionEntry<'przyjecia'>;
+  jezyk: Jezyk;
+}
+
+const { oferta, jezyk } = Astro.props;
+const d = oferta.data;
+---
+
+<article class="karta-przyjecia pojaw">
+  <a href={trasaPrzyjecia(oferta.id)[jezyk]} class="karta-przyjecia__link">
+    <div class="karta-przyjecia__zdjecie">
+      <Image
+        src={d.zdjecie}
+        alt={d.zdjecieOpis[jezyk]}
+        widths={[400, 600, 800]}
+        sizes="(min-width: 64rem) 25vw, (min-width: 40rem) 50vw, 100vw"
+      />
+    </div>
+    <h3>{d.tytul[jezyk]}</h3>
+    <p>{d.zajawka[jezyk]}</p>
+    <span class="link-strzalka">{ui[jezyk].zobaczOferte}</span>
+  </a>
+</article>

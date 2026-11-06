@@ -1,0 +1,32 @@
+---
+import Ornament from './Ornament.astro';
+import Tekst from './Tekst.astro';
+import { ui, type Jezyk } from '../i18n/ui';
+import { kontakt } from '../lib/tresci';
+
+interface Props {
+  jezyk: Jezyk;
+}
+
+const { jezyk } = Astro.props;
+const { godziny } = await kontakt();
+---
+
+<div class="karta-godziny pojaw">
+  <h2 class="karta-godziny__tytul">{ui[jezyk].godzinyOtwarcia}</h2>
+  <Ornament />
+  <dl class="godziny">
+    {
+      godziny.map((g) => (
+        <div>
+          <dt>
+            <Tekst wartosc={g.dni[jezyk]} />
+          </dt>
+          <dd>
+            <Tekst wartosc={g.godziny[jezyk]} />
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>

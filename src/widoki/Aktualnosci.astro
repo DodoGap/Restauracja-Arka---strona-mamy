@@ -1,0 +1,59 @@
+---
+import NaglowekStrony from '../components/NaglowekStrony.astro';
+import Tekst from '../components/Tekst.astro';
+import Uklad from '../layouts/Uklad.astro';
+import stolWeselny from '../assets/zdjecia/stol-weselny.jpg';
+import { trasaAktualnosci, trasy } from '../i18n/trasy';
+import { ui, type Jezyk } from '../i18n/ui';
+import { aktualnosci, formatujDate, strona } from '../lib/tresci';
+
+interface Props {
+  jezyk: Jezyk;
+}
+
+const { jezyk } = Astro.props;
+const t = ui[jezyk];
+const s = await strona('aktualnosci');
+const lista = await aktualnosci();
+---
+
+<Uklad jezyk={jezyk} tytul={s.tytul[jezyk]} opis={s.opisSeo[jezyk]} alternatywy={trasy.aktualnosci}>
+  <NaglowekStrony tytul={s.tytul[jezyk]} zdjecie={stolWeselny} />
+
+  <section class="sekcja">
+    <div class="kontener kontener--waski">
+      {
+        lista.length === 0 ? (
+          <p class="srodek">{t.brakAktualnosci}</p>
+        ) : (
+          <ul class="lista-aktualnosci">
+            {lista.map((a) => {
+              const wpis = a[jezyk];
+              const adres = trasaAktualnosci(a.slug)[jezyk];
+              return (
+                <li class="pojaw">
+                  <article class="aktualnosc">
+                    <time datetime={wpis.data.opublikowano.toISOString().slice(0, 10)}>
+                      {formatujDate(wpis.data.opublikowano, jezyk)}
+                    </time>
+                    <h2>
+                      <a href={adres}>
+                        <Tekst wartosc={wpis.data.tytul} />
+                      </a>
+                    </h2>
+                    <p>
+                      <Tekst wartosc={wpis.data.zajawka} />
+                    </p>
+                    <a class="link-strzalka" href={adres}>
+                      {t.czytajDalej}
+                    </a>
+                  </article>
+                </li>
+              );
+            })}
+          </ul>
+        )
+      }
+    </div>
+  </section>
+</Uklad>

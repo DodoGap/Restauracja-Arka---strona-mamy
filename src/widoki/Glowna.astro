@@ -1,0 +1,158 @@
+---
+import KartaPrzyjecia from '../components/KartaPrzyjecia.astro';
+import GodzinyOtwarcia from '../components/GodzinyOtwarcia.astro';
+import Ornament from '../components/Ornament.astro';
+import PasWideo from '../components/PasWideo.astro';
+import PokazZdjec from '../components/PokazZdjec.astro';
+import Tekst from '../components/Tekst.astro';
+import Wideo from '../components/Wideo.astro';
+import Uklad from '../layouts/Uklad.astro';
+import zastawa from '../assets/zdjecia/zastawa-zblizenie.jpg';
+import stolWeselny from '../assets/zdjecia/stol-weselny.jpg';
+import salaOkragleStoly from '../assets/zdjecia/sala-okragle-stoly.jpg';
+import { trasaAktualnosci, trasy } from '../i18n/trasy';
+import { ui, type Jezyk } from '../i18n/ui';
+import { klipy } from '../lib/klipy';
+import {
+  aktualnosci,
+  catering,
+  formatujDate,
+  kontakt,
+  przyjecia,
+  strona,
+  telefonLink,
+} from '../lib/tresci';
+
+interface Props {
+  jezyk: Jezyk;
+}
+
+const { jezyk } = Astro.props;
+const t = ui[jezyk];
+const s = await strona('glowna');
+const tekst = (klucz: string) => {
+  const wartosc = s.sekcje?.[klucz];
+  if (!wartosc) throw new Error(`Brak sekcji „${klucz}” strony „glowna” w src/content/strony.yaml.`);
+  return wartosc[jezyk];
+};
+const k = await kontakt();
+const oferty = await przyjecia();
+const ofertaCateringu = await catering();
+const najnowsze = (await aktualnosci()).slice(0, 3);
+---
+
+<Uklad jezyk={jezyk} tytul={s.tytul[jezyk]} opis={s.opisSeo[jezyk]} alternatywy={trasy.glowna}>
+  <section class="bohater">
+    <PokazZdjec zdjecia={[zastawa, stolWeselny, salaOkragleStoly]} />
+    <div class="bohater__tresc kontener">
+      <p class="nadtytul nadtytul--jasny">{tekst('heroNadtytul')}</p>
+      <h1>{tekst('heroTytul')}</h1>
+      <Ornament jasny />
+      <p class="bohater__lead">{tekst('heroLead')}</p>
+      <div class="przyciski przyciski--srodek">
+        <a class="przycisk przycisk--zloty" href={telefonLink(k.telefon)}>{t.zadzwon}: {k.telefon}</a>
+        <a class="przycisk przycisk--obrys-jasny" href={trasy.menu[jezyk]}>{t.zobaczMenu}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sekcja">
+    <div class="kontener dwie-kolumny">
+      <div class="pojaw">
+        <p class="nadtytul">{t.restauracja}</p>
+        <h2>{t.restauracjaTytul}</h2>
+        <Ornament doLewej />
+        <p><Tekst wartosc={tekst('restauracjaOpis')} /></p>
+        <p>{k.hotel}, {k.adres.ulica}, {`${k.adres.kod} ${k.adres.miasto}`}</p>
+        <a class="link-strzalka" href={trasy.menu[jezyk]}>{t.zobaczMenu}</a>
+      </div>
+      <GodzinyOtwarcia jezyk={jezyk} />
+    </div>
+  </section>
+
+  <PasWideo klip="zastawa">
+    <Ornament jasny />
+    <p class="pas-wideo__cytat">{tekst('haslo')}</p>
+    <Ornament jasny />
+  </PasWideo>
+
+  <section class="sekcja sekcja--krem">
+    <div class="kontener">
+      <div class="naglowek-sekcji pojaw">
+        <p class="nadtytul">{t.przyjecia}</p>
+        <h2>{t.przyjeciaTytul}</h2>
+        <Ornament />
+        <p>{tekst('przyjeciaOpis')}</p>
+      </div>
+      <div class="siatka-ofert">
+        {oferty.map((oferta) => <KartaPrzyjecia oferta={oferta} jezyk={jezyk} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sekcja">
+    <div class="kontener dwie-kolumny">
+      <figure class="ramka pojaw">
+        <div class="ramka__obraz"><Wideo klip="przekaski" /></div>
+        <figcaption>{klipy.przekaski[jezyk]}</figcaption>
+      </figure>
+      <div class="pojaw">
+        <p class="nadtytul">{t.catering}</p>
+        <h2>{t.cateringTytul}</h2>
+        <Ornament doLewej />
+        <p>{ofertaCateringu.wstep[jezyk]}</p>
+        <a class="link-strzalka" href={trasy.catering[jezyk]}>{t.zobaczCatering}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sekcja sekcja--krem">
+    <div class="kontener">
+      <div class="naglowek-sekcji pojaw">
+        <h2>{t.aktualnosciTytul}</h2>
+        <Ornament />
+      </div>
+      {
+        najnowsze.length === 0 ? (
+          <p class="srodek">{t.brakAktualnosci}</p>
+        ) : (
+          <div class="siatka-aktualnosci">
+            {najnowsze.map((a) => {
+              const wpis = a[jezyk];
+              return (
+                <article class="aktualnosc pojaw">
+                  <time datetime={wpis.data.opublikowano.toISOString().slice(0, 10)}>
+                    {formatujDate(wpis.data.opublikowano, jezyk)}
+                  </time>
+                  <h3>
+                    <a href={trasaAktualnosci(a.slug)[jezyk]}>
+                      <Tekst wartosc={wpis.data.tytul} />
+                    </a>
+                  </h3>
+                  <p>
+                    <Tekst wartosc={wpis.data.zajawka} />
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        )
+      }
+      <p class="srodek pojaw"><a class="link-strzalka" href={trasy.aktualnosci[jezyk]}>{t.wszystkieAktualnosci}</a></p>
+    </div>
+  </section>
+
+  <PasWideo klip="desery">
+    <h2>{t.kontaktTytul}</h2>
+    <Ornament jasny />
+    <p>{tekst('kontaktOpis')}</p>
+    <p class="pas-wideo__osoba">
+      <strong>{k.manager.imieNazwisko}</strong><br />
+      {k.manager.funkcja[jezyk]}
+    </p>
+    <div class="przyciski przyciski--srodek">
+      <a class="przycisk przycisk--zloty" href={telefonLink(k.telefon)}>{t.zadzwon}: {k.telefon}</a>
+      <a class="przycisk przycisk--obrys-jasny" href={`mailto:${k.email}`}>{t.napisz}</a>
+    </div>
+  </PasWideo>
+</Uklad>

@@ -1,0 +1,12 @@
+---
+// Tekst z treści strony; braki („[DO UZUPEŁNIENIA: …]”) są wyraźnie wyróżnione.
+import { jestDoUzupelnienia } from '../lib/tresci';
+
+interface Props {
+  wartosc: string;
+}
+
+const { wartosc } = Astro.props;
+---
+
+{jestDoUzupelnienia(wartosc) ? <span class="do-uzupelnienia">{wartosc}</span> : wartosc}

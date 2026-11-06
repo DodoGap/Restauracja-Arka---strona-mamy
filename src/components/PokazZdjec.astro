@@ -1,0 +1,29 @@
+---
+// Tło z przenikających się zdjęć z powolnym przybliżaniem (efekt Kena Burnsa).
+// Animacja „pokaz” w styles/global.css jest rozpisana na 3 zdjęcia po 7 s.
+import { Image } from 'astro:assets';
+
+interface Props {
+  zdjecia: ImageMetadata[];
+}
+
+const { zdjecia } = Astro.props;
+if (zdjecia.length !== 3) throw new Error('PokazZdjec obsługuje dokładnie 3 zdjęcia (patrz animacja „pokaz” w global.css).');
+---
+
+<div class="pokaz" aria-hidden="true">
+  {
+    zdjecia.map((zdjecie, i) => (
+      <Image
+        src={zdjecie}
+        alt=""
+        widths={[800, 1200, 1600]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority={i === 0 ? 'high' : 'low'}
+        class="pokaz__zdjecie"
+        style={`--i: ${i}`}
+      />
+    ))
+  }
+</div>

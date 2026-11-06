@@ -1,0 +1,28 @@
+# Dane kontaktowe Restauracji ARKA: jedno źródło dla całej strony (nagłówki, stopka, kontakt).
+# Źródło: wizytówka restauracji (photos_videos/wizytówka ARKA.jpg).
+arka:
+  hotel: Hotel Gromada
+  manager:
+    imieNazwisko: Beata Stanisz
+    funkcja:
+      pl: manager Restauracji ARKA
+      en: Manager of ARKA Restaurant
+  telefon: "+48 601 652 642"
+  email: restauracja.arka.koszalin@wp.pl
+  adres:
+    ulica: ul. Zwycięstwa 20-24
+    kod: 75-035
+    miasto: Koszalin
+  godziny:
+    - dni:
+        pl: "[DO UZUPEŁNIENIA: dni tygodnia]"
+        en: "[TO BE COMPLETED: days of the week]"
+      godziny:
+        pl: "[DO UZUPEŁNIENIA: godziny]"
+        en: "[TO BE COMPLETED: hours]"
+    - dni:
+        pl: "[DO UZUPEŁNIENIA: dni tygodnia]"
+        en: "[TO BE COMPLETED: days of the week]"
+      godziny:
+        pl: "[DO UZUPEŁNIENIA: godziny]"
+        en: "[TO BE COMPLETED: hours]"

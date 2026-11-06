@@ -1,0 +1,18 @@
+---
+// Pełnej szerokości pas z klipem w tle i treścią na przyciemnieniu.
+import Wideo from './Wideo.astro';
+import type { Klip } from '../lib/klipy';
+
+interface Props {
+  klip: Klip;
+}
+
+const { klip } = Astro.props;
+---
+
+<section class="pas-wideo">
+  <Wideo klip={klip} class="pas-wideo__film" />
+  <div class="pas-wideo__tresc kontener pojaw">
+    <slot />
+  </div>
+</section>

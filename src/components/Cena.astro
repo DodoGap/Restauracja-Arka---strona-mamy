@@ -1,0 +1,23 @@
+---
+// Cena z jednostką; brak ceny (null) wyświetla się jako placeholder.
+import { ui, type Jezyk } from '../i18n/ui';
+import { formatujLiczbe } from '../lib/tresci';
+
+interface Props {
+  cena: number | null;
+  jednostka: string;
+  jezyk: Jezyk;
+}
+
+const { cena, jednostka, jezyk } = Astro.props;
+---
+
+{
+  cena === null ? (
+    <span class="do-uzupelnienia">{ui[jezyk].cenaBrak}</span>
+  ) : (
+    <span class="cena">
+      {formatujLiczbe(cena, jezyk)} {jednostka}
+    </span>
+  )
+}

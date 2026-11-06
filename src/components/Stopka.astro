@@ -1,0 +1,61 @@
+---
+import Ornament from './Ornament.astro';
+import { trasaPrzyjecia, trasy } from '../i18n/trasy';
+import { ui, type Jezyk } from '../i18n/ui';
+import { kontakt, przyjecia, telefonLink } from '../lib/tresci';
+
+interface Props {
+  jezyk: Jezyk;
+}
+
+const { jezyk } = Astro.props;
+const t = ui[jezyk];
+const k = await kontakt();
+const oferty = await przyjecia();
+const rok = new Date().getFullYear();
+---
+
+<footer class="stopka">
+  <div class="kontener stopka__siatka">
+    <div>
+      <p class="stopka__marka">ARKA</p>
+      <p>{t.stopkaOpis}</p>
+      <Ornament jasny doLewej />
+    </div>
+    <div>
+      <h2 class="stopka__tytul">{t.kontakt}</h2>
+      <address>
+        {k.manager.imieNazwisko}, {k.manager.funkcja[jezyk]}<br />
+        <a href={telefonLink(k.telefon)}>{k.telefon}</a><br />
+        <a href={`mailto:${k.email}`}>{k.email}</a><br />
+        {k.hotel}, {k.adres.ulica}<br />
+        {`${k.adres.kod} ${k.adres.miasto}`}
+      </address>
+    </div>
+    <nav aria-labelledby="stopka-przyjecia">
+      <h2 class="stopka__tytul" id="stopka-przyjecia">{t.przyjecia}</h2>
+      <ul>
+        {
+          oferty.map((o) => (
+            <li>
+              <a href={trasaPrzyjecia(o.id)[jezyk]}>{o.data.tytul[jezyk]}</a>
+            </li>
+          ))
+        }
+        <li><a href={trasy.catering[jezyk]}>{t.catering}</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="stopka-restauracja">
+      <h2 class="stopka__tytul" id="stopka-restauracja">{t.restauracja}</h2>
+      <ul>
+        <li><a href={trasy.menu[jezyk]}>{t.menu}</a></li>
+        <li><a href={trasy.galeria[jezyk]}>{t.galeria}</a></li>
+        <li><a href={trasy.aktualnosci[jezyk]}>{t.aktualnosci}</a></li>
+        <li><a href={trasy.kontakt[jezyk]}>{t.kontakt}</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="kontener">
+    <p class="stopka__dol">© {rok} {t.nazwa} · {k.hotel}, {k.adres.miasto}</p>
+  </div>
+</footer>

@@ -1,0 +1,98 @@
+---
+// Wspólny widok czterech podstron oferty przyjęć (treść w src/content/przyjecia/<id>.yaml).
+import Cena from '../components/Cena.astro';
+import KartaPrzyjecia from '../components/KartaPrzyjecia.astro';
+import KontaktCta from '../components/KontaktCta.astro';
+import NaglowekStrony from '../components/NaglowekStrony.astro';
+import Ornament from '../components/Ornament.astro';
+import Tekst from '../components/Tekst.astro';
+import Wideo from '../components/Wideo.astro';
+import Uklad from '../layouts/Uklad.astro';
+import { trasaPrzyjecia } from '../i18n/trasy';
+import { ui, type Jezyk } from '../i18n/ui';
+import { klipy } from '../lib/klipy';
+import { przyjecia } from '../lib/tresci';
+
+interface Props {
+  jezyk: Jezyk;
+  id: string;
+}
+
+const { jezyk, id } = Astro.props;
+const t = ui[jezyk];
+const oferty = await przyjecia();
+const oferta = oferty.find((o) => o.id === id);
+if (!oferta) throw new Error(`Brak oferty „${id}” w src/content/przyjecia/.`);
+const d = oferta.data;
+const pozostale = oferty.filter((o) => o.id !== id);
+---
+
+<Uklad jezyk={jezyk} tytul={d.tytul[jezyk]} opis={d.opisSeo[jezyk]} alternatywy={trasaPrzyjecia(id)}>
+  <NaglowekStrony nadtytul={t.przyjecia} tytul={d.tytul[jezyk]} wstep={d.wstep[jezyk]} zdjecie={d.zdjecie} />
+
+  <section class="sekcja">
+    <div class="kontener dwie-kolumny">
+      <div class="pojaw">
+        <h2>{t.coObejmuje}</h2>
+        <Ornament doLewej />
+        <ul class="lista-romby">
+          {
+            d.oferta.map((pozycja) => (
+              <li>
+                <Tekst wartosc={pozycja[jezyk]} />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <figure class="ramka pojaw">
+        <div class="ramka__obraz"><Wideo klip={d.wideo} /></div>
+        <figcaption>{klipy[d.wideo][jezyk]}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sekcja sekcja--krem">
+    <div class="kontener">
+      <div class="naglowek-sekcji pojaw">
+        <h2>{t.pakietyTytul}</h2>
+        <Ornament />
+      </div>
+      <div class="siatka-pakietow">
+        {
+          d.pakiety.map((pakiet) => (
+            <article class="pakiet pojaw">
+              <h3>
+                <Tekst wartosc={pakiet.nazwa[jezyk]} />
+              </h3>
+              <p class="pakiet__cena">
+                <Cena cena={pakiet.cena} jednostka={pakiet.jednostka[jezyk]} jezyk={jezyk} />
+              </p>
+              <ul class="lista-romby">
+                {pakiet.zawiera.map((pozycja) => (
+                  <li>
+                    <Tekst wartosc={pozycja[jezyk]} />
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <KontaktCta jezyk={jezyk} />
+
+  <section class="sekcja">
+    <div class="kontener">
+      <div class="naglowek-sekcji pojaw">
+        <h2>{t.pozostalePrzyjecia}</h2>
+        <Ornament />
+      </div>
+      <div class="siatka-ofert">
+        {pozostale.map((o) => <KartaPrzyjecia oferta={o} jezyk={jezyk} />)}
+      </div>
+    </div>
+  </section>
+</Uklad>

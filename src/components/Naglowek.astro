@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo/logo-arka.png';
+import { trasaPrzyjecia, trasy } from '../i18n/trasy';
+import { ui, type Jezyk } from '../i18n/ui';
+import { przyjecia } from '../lib/tresci';
+
+interface Props {
+  jezyk: Jezyk;
+  alternatywy: Record<Jezyk, string>;
+}
+
+const { jezyk, alternatywy } = Astro.props;
+const t = ui[jezyk];
+const innyJezyk: Jezyk = jezyk === 'pl' ? 'en' : 'pl';
+
+const sciezka = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const aktywna = (adres: string) => (sciezka.startsWith(adres) ? 'page' : undefined);
+
+const oferty = (await przyjecia()).map((o) => ({
+  adres: trasaPrzyjecia(o.id)[jezyk],
+  tytul: o.data.tytul[jezyk],
+}));
+const przyjeciaAktywne = oferty.some((o) => aktywna(o.adres));
+
+const pozycje = [
+  { adres: trasy.catering[jezyk], tytul: t.catering },
+  { adres: trasy.galeria[jezyk], tytul: t.galeria },
+  { adres: trasy.aktualnosci[jezyk], tytul: t.aktualnosci },
+  { adres: trasy.kontakt[jezyk], tytul: t.kontakt },
+];
+---
+
+<header class="naglowek">
+  <div class="naglowek__wnetrze kontener">
+    <a href={trasy.glowna[jezyk]} class="naglowek__logo" aria-label={t.stronaGlowna}>
+      <Image src={logo} alt="" height={68} densities={[1, 2]} loading="eager" />
+    </a>
+    <button class="naglowek__przelacznik" type="button" aria-expanded="false" aria-controls="nawigacja">
+      <span class="sr-only">{t.otworzNawigacje}</span>
+      <span class="hamburger" aria-hidden="true"></span>
+    </button>
+    <nav id="nawigacja" class="nawigacja" aria-label={t.nawigacja}>
+      <ul>
+        <li><a href={trasy.menu[jezyk]} aria-current={aktywna(trasy.menu[jezyk])}>{t.menu}</a></li>
+        <li class="nawigacja__rozwijane">
+          <details>
+            <summary class:list={{ aktywne: przyjeciaAktywne }}>{t.przyjecia}</summary>
+            <ul>
+              {
+                oferty.map((o) => (
+                  <li>
+                    <a href={o.adres} aria-current={aktywna(o.adres)}>
+                      {o.tytul}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </details>
+        </li>
+        {
+          pozycje.map((p) => (
+            <li>
+              <a href={p.adres} aria-current={aktywna(p.adres)}>
+                {p.tytul}
+              </a>
+            </li>
+          ))
+        }
+        <li class="nawigacja__jezyk">
+          <a href={alternatywy[innyJezyk]} hreflang={innyJezyk} lang={innyJezyk} title={t.innyJezykOpis}>
+            <span aria-hidden="true">{t.innyJezyk}</span>
+            <span class="sr-only">{t.innyJezykOpis}</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

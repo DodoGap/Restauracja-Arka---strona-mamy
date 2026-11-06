@@ -1,0 +1,52 @@
+---
+// Nagłówek podstrony: zdjęcie z powolnym oddalaniem albo klip wideo w tle, tytuł i wstęp.
+import { Image } from 'astro:assets';
+import Ornament from './Ornament.astro';
+import Tekst from './Tekst.astro';
+import Wideo from './Wideo.astro';
+import type { Klip } from '../lib/klipy';
+
+interface Props {
+  tytul: string;
+  nadtytul?: string;
+  wstep?: string;
+  zdjecie?: ImageMetadata;
+  klip?: Klip;
+}
+
+const { tytul, nadtytul, wstep, zdjecie, klip } = Astro.props;
+---
+
+<section class="naglowek-strony">
+  <div class="naglowek-strony__tlo" aria-hidden="true">
+    {
+      klip ? (
+        <Wideo klip={klip} class="naglowek-strony__media" />
+      ) : (
+        zdjecie && (
+          <Image
+            src={zdjecie}
+            alt=""
+            widths={[800, 1200, 1600]}
+            sizes="100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="naglowek-strony__media kenburns"
+          />
+        )
+      )
+    }
+  </div>
+  <div class="naglowek-strony__tresc kontener">
+    {nadtytul && <p class="nadtytul nadtytul--jasny">{nadtytul}</p>}
+    <h1><Tekst wartosc={tytul} /></h1>
+    <Ornament jasny />
+    {
+      wstep && (
+        <p class="naglowek-strony__wstep">
+          <Tekst wartosc={wstep} />
+        </p>
+      )
+    }
+  </div>
+</section>

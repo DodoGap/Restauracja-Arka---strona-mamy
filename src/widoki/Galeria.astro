@@ -1,0 +1,98 @@
+---
+import { getImage, Image } from 'astro:assets';
+import NaglowekStrony from '../components/NaglowekStrony.astro';
+import Ornament from '../components/Ornament.astro';
+import Wideo from '../components/Wideo.astro';
+import Uklad from '../layouts/Uklad.astro';
+import salaKwiaty from '../assets/zdjecia/sala-kwiaty.jpg';
+import { trasy } from '../i18n/trasy';
+import { ui, type Jezyk } from '../i18n/ui';
+import { klipy, type Klip } from '../lib/klipy';
+import { przyjecia, strona } from '../lib/tresci';
+
+interface Props {
+  jezyk: Jezyk;
+}
+
+const { jezyk } = Astro.props;
+const t = ui[jezyk];
+const s = await strona('galeria');
+
+// Zdjęcia i ich opisy pochodzą z ofert przyjęć, żeby opisy nie rozjechały się w dwóch miejscach.
+const zdjecia = await Promise.all(
+  (await przyjecia()).map(async (o) => ({
+    src: o.data.zdjecie,
+    opis: o.data.zdjecieOpis[jezyk],
+    duze: (await getImage({ src: o.data.zdjecie, width: 1600 })).src,
+  })),
+);
+const filmy = Object.keys(klipy) as Klip[];
+---
+
+<Uklad jezyk={jezyk} tytul={s.tytul[jezyk]} opis={s.opisSeo[jezyk]} alternatywy={trasy.galeria}>
+  <NaglowekStrony tytul={s.tytul[jezyk]} wstep={s.wstep?.[jezyk]} zdjecie={salaKwiaty} />
+
+  <section class="sekcja">
+    <div class="kontener">
+      <div class="naglowek-sekcji pojaw">
+        <h2>{t.zdjecia}</h2>
+        <Ornament />
+      </div>
+      <ul class="galeria">
+        {
+          zdjecia.map((z) => (
+            <li class="pojaw">
+              <a href={z.duze} data-powiekszenie data-opis={z.opis} aria-label={`${t.powiekszZdjecie}: ${z.opis}`}>
+                <Image src={z.src} alt={z.opis} widths={[400, 800]} sizes="(min-width: 64rem) 25vw, (min-width: 40rem) 50vw, 100vw" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="naglowek-sekcji pojaw">
+        <h2>{t.filmy}</h2>
+        <Ornament />
+      </div>
+      <ul class="galeria galeria--filmy">
+        {
+          filmy.map((klip) => (
+            <li class="pojaw">
+              <figure class="ramka">
+                <div class="ramka__obraz">
+                  <Wideo klip={klip} />
+                </div>
+                <figcaption>{klipy[klip][jezyk]}</figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <dialog class="powiekszenie" aria-label={t.powiekszZdjecie}>
+    <button type="button" class="powiekszenie__zamknij" aria-label={t.zamknij}>×</button>
+    <img alt="" />
+  </dialog>
+</Uklad>
+
+<script>
+  // Powiększanie zdjęć w oknie nad stroną; bez JavaScriptu link otwiera duże zdjęcie.
+  const okno = document.querySelector<HTMLDialogElement>('.powiekszenie');
+  const obraz = okno?.querySelector('img');
+  if (okno && obraz) {
+    document.querySelectorAll<HTMLAnchorElement>('[data-powiekszenie]').forEach((link) => {
+      link.addEventListener('click', (zdarzenie) => {
+        zdarzenie.preventDefault();
+        obraz.src = link.href;
+        obraz.alt = link.dataset.opis ?? '';
+        okno.showModal();
+      });
+    });
+    okno.querySelector('button')?.addEventListener('click', () => okno.close());
+    okno.addEventListener('click', (zdarzenie) => {
+      if (zdarzenie.target === okno) okno.close();
+    });
+  }
+</script>

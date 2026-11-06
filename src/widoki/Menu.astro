@@ -1,0 +1,58 @@
+---
+import Cena from '../components/Cena.astro';
+import NaglowekStrony from '../components/NaglowekStrony.astro';
+import Ornament from '../components/Ornament.astro';
+import Tekst from '../components/Tekst.astro';
+import Uklad from '../layouts/Uklad.astro';
+import zastawa from '../assets/zdjecia/zastawa-zblizenie.jpg';
+import { trasy } from '../i18n/trasy';
+import { ui, type Jezyk } from '../i18n/ui';
+import { kategorieMenu, strona } from '../lib/tresci';
+
+interface Props {
+  jezyk: Jezyk;
+}
+
+const { jezyk } = Astro.props;
+const t = ui[jezyk];
+const s = await strona('menu');
+const kategorie = await kategorieMenu();
+---
+
+<Uklad jezyk={jezyk} tytul={s.tytul[jezyk]} opis={s.opisSeo[jezyk]} alternatywy={trasy.menu}>
+  <NaglowekStrony nadtytul={t.restauracja} tytul={s.tytul[jezyk]} wstep={s.wstep?.[jezyk]} zdjecie={zastawa} />
+
+  <section class="sekcja">
+    <div class="kontener kontener--waski">
+      {
+        kategorie.map((kategoria) => (
+          <section class="menu-kategoria pojaw">
+            <h2>
+              <Tekst wartosc={kategoria.data.nazwa[jezyk]} />
+            </h2>
+            <Ornament />
+            <ul class="menu-lista">
+              {kategoria.data.pozycje.map((pozycja) => (
+                <li class="menu-pozycja">
+                  <div class="menu-pozycja__wiersz">
+                    <span class="menu-pozycja__nazwa">
+                      <Tekst wartosc={pozycja.nazwa[jezyk]} />
+                    </span>
+                    <span class="menu-pozycja__kropki" aria-hidden="true" />
+                    <Cena cena={pozycja.cena} jednostka={t.walutaMenu} jezyk={jezyk} />
+                  </div>
+                  {pozycja.opis && (
+                    <p class="menu-pozycja__opis">
+                      <Tekst wartosc={pozycja.opis[jezyk]} />
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      <p class="przypis">{t.cenyInfo}</p>
+    </div>
+  </section>
+</Uklad>

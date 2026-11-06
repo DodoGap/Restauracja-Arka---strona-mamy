@@ -1,0 +1,33 @@
+---
+// Zaproszenie do kontaktu z managerką restauracji, na dole podstron oferty.
+import Ornament from './Ornament.astro';
+import { ui, type Jezyk } from '../i18n/ui';
+import { kontakt, sekcja, telefonLink } from '../lib/tresci';
+
+interface Props {
+  jezyk: Jezyk;
+  tytul?: string;
+}
+
+const { jezyk, tytul } = Astro.props;
+const t = ui[jezyk];
+const k = await kontakt();
+const opis = await sekcja('glowna', 'kontaktOpis', jezyk);
+---
+
+<section class="kontakt-cta">
+  <div class="kontener kontakt-cta__wnetrze pojaw">
+    <h2>{tytul ?? t.kontaktTytul}</h2>
+    <Ornament />
+    <p>{opis}</p>
+    <p class="kontakt-cta__osoba">
+      <strong>{k.manager.imieNazwisko}</strong><br />
+      {k.manager.funkcja[jezyk]}
+    </p>
+    <div class="przyciski przyciski--srodek">
+      <a class="przycisk przycisk--zielony" href={telefonLink(k.telefon)}>{t.zadzwon}: {k.telefon}</a>
+      <a class="przycisk przycisk--obrys" href={`mailto:${k.email}`}>{t.napisz}</a>
+    </div>
+    <p class="kontakt-cta__email">{k.email}</p>
+  </div>
+</section>

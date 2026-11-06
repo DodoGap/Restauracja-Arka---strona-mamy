@@ -1,0 +1,13 @@
+---
+// Złoty ozdobnik jak na wizytówce: linia, romb, linia.
+interface Props {
+  jasny?: boolean;
+  doLewej?: boolean;
+}
+
+const { jasny = false, doLewej = false } = Astro.props;
+---
+
+<div class:list={['ornament', { 'ornament--jasny': jasny, 'ornament--lewo': doLewej }]} aria-hidden="true">
+  <span></span>
+</div>

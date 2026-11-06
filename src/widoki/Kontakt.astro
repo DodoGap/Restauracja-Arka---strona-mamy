@@ -1,0 +1,46 @@
+---
+import GodzinyOtwarcia from '../components/GodzinyOtwarcia.astro';
+import NaglowekStrony from '../components/NaglowekStrony.astro';
+import Ornament from '../components/Ornament.astro';
+import Uklad from '../layouts/Uklad.astro';
+import salaOkragleStoly from '../assets/zdjecia/sala-okragle-stoly.jpg';
+import { trasy } from '../i18n/trasy';
+import { ui, type Jezyk } from '../i18n/ui';
+import { kontakt, strona, telefonLink } from '../lib/tresci';
+
+interface Props {
+  jezyk: Jezyk;
+}
+
+const { jezyk } = Astro.props;
+const t = ui[jezyk];
+const s = await strona('kontakt');
+const k = await kontakt();
+const pelnyAdres = `${k.hotel}, ${k.adres.ulica}, ${k.adres.kod} ${k.adres.miasto}`;
+const mapy = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pelnyAdres)}`;
+---
+
+<Uklad jezyk={jezyk} tytul={s.tytul[jezyk]} opis={s.opisSeo[jezyk]} alternatywy={trasy.kontakt}>
+  <NaglowekStrony tytul={s.tytul[jezyk]} wstep={s.wstep?.[jezyk]} zdjecie={salaOkragleStoly} />
+
+  <section class="sekcja">
+    <div class="kontener dwie-kolumny dwie-kolumny--gora">
+      <div class="pojaw">
+        <h2>{t.nazwa}</h2>
+        <Ornament doLewej />
+        <dl class="dane-kontaktowe">
+          <dt>{t.osobaKontaktowa}</dt>
+          <dd>{k.manager.imieNazwisko}<br />{k.manager.funkcja[jezyk]}</dd>
+          <dt>{t.telefon}</dt>
+          <dd><a href={telefonLink(k.telefon)}>{k.telefon}</a></dd>
+          <dt>{t.email}</dt>
+          <dd><a href={`mailto:${k.email}`}>{k.email}</a></dd>
+          <dt>{t.adres}</dt>
+          <dd>{k.hotel}<br />{k.adres.ulica}<br />{k.adres.kod} {k.adres.miasto}</dd>
+        </dl>
+        <a class="przycisk przycisk--zielony" href={mapy} target="_blank" rel="noopener">{t.dojazd}</a>
+      </div>
+      <GodzinyOtwarcia jezyk={jezyk} />
+    </div>
+  </section>
+</Uklad>

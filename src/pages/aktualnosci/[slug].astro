@@ -1,0 +1,12 @@
+---
+import Artykul from '../../widoki/Artykul.astro';
+import { aktualnosci } from '../../lib/tresci';
+
+export async function getStaticPaths() {
+  return (await aktualnosci()).map(({ slug }) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+---
+
+<Artykul jezyk="pl" slug={slug} />

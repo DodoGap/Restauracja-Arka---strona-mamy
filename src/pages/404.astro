@@ -1,0 +1,21 @@
+---
+import Ornament from '../components/Ornament.astro';
+import Uklad from '../layouts/Uklad.astro';
+import { trasy } from '../i18n/trasy';
+import { ui } from '../i18n/ui';
+import { strona } from '../lib/tresci';
+
+const s = await strona('nie-znaleziono');
+---
+
+<Uklad jezyk="pl" tytul={s.tytul.pl} opis={s.opisSeo.pl} alternatywy={trasy.glowna}>
+  <section class="sekcja srodek">
+    <div class="kontener kontener--waski">
+      <p class="nadtytul">404</p>
+      <h1>{s.tytul.pl}</h1>
+      <Ornament />
+      <p><a class="przycisk przycisk--zielony" href={trasy.glowna.pl}>{ui.pl.wrocNaGlowna}</a></p>
+      <p class="przypis" lang="en">{s.tytul.en} · <a href={trasy.glowna.en}>{ui.en.wrocNaGlowna}</a></p>
+    </div>
+  </section>
+</Uklad>
