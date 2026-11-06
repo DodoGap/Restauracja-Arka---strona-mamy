@@ -9,7 +9,7 @@ import stolWeselny from '../assets/zdjecia/stol-weselny.jpg';
 import zastawa from '../assets/zdjecia/zastawa-zblizenie.jpg';
 import { trasy } from '../i18n/trasy';
 import { ui, type Jezyk } from '../i18n/ui';
-import { kontakt, strona } from '../lib/tresci';
+import { jestMenu, kontakt, strona } from '../lib/tresci';
 
 interface Props {
   jezyk: Jezyk;
@@ -18,6 +18,7 @@ interface Props {
 const { jezyk } = Astro.props;
 const k = await kontakt();
 const s = await strona('glowna');
+const pokazMenu = await jestMenu();
 const adres = (sciezka: string) => new URL(sciezka, Astro.site).href;
 const obrazLogo = await getImage({ src: logo, format: 'png' });
 const zdjecia = await Promise.all(
@@ -53,7 +54,7 @@ const dane = {
       email: k.email,
       address: adresPocztowy,
       containedInPlace: { '@type': 'Hotel', name: k.hotel, address: adresPocztowy },
-      menu: adres(trasy.menu[jezyk]),
+      menu: pokazMenu ? adres(trasy.menu[jezyk]) : undefined,
     },
   ],
 };

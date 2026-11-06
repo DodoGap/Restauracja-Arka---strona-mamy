@@ -22,47 +22,51 @@ const c = await catering();
 <Uklad jezyk={jezyk} tytul={s.tytul[jezyk]} opis={s.opisSeo[jezyk]} alternatywy={trasy.catering}>
   <NaglowekStrony nadtytul={t.catering} tytul={s.tytul[jezyk]} wstep={c.wstep[jezyk]} klip="przekaski" />
 
-  <section class="sekcja">
-    <div class="kontener dwie-kolumny dwie-kolumny--gora">
-      <div class="pojaw">
-        <h2>{t.jakZamowic}</h2>
-        <Ornament doLewej />
-        <ul class="lista-romby">
-          {
-            c.zasady.map((zasada) => (
-              <li>
-                <Tekst wartosc={zasada[jezyk]} />
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div class="pojaw">
-        <h2>{t.cateringOferta}</h2>
-        <Ornament doLewej />
-        <ul class="menu-lista">
-          {
-            c.pozycje.map((pozycja) => (
-              <li class="menu-pozycja">
-                <div class="menu-pozycja__wiersz">
-                  <span class="menu-pozycja__nazwa">
-                    <Tekst wartosc={pozycja.nazwa[jezyk]} />
-                  </span>
-                  <span class="menu-pozycja__kropki" aria-hidden="true" />
-                  <Cena cena={pozycja.cena} jednostka={t.walutaMenu} jezyk={jezyk} />
-                </div>
-                {pozycja.opis && (
-                  <p class="menu-pozycja__opis">
-                    <Tekst wartosc={pozycja.opis[jezyk]} />
-                  </p>
-                )}
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </div>
-  </section>
+  {
+    (c.zasady.length > 0 || c.pozycje.length > 0) && (
+      <section class="sekcja">
+        <div class="kontener dwie-kolumny dwie-kolumny--gora">
+          {c.zasady.length > 0 && (
+            <div class="pojaw">
+              <h2>{t.jakZamowic}</h2>
+              <Ornament doLewej />
+              <ul class="lista-romby">
+                {c.zasady.map((zasada) => (
+                  <li>
+                    <Tekst wartosc={zasada[jezyk]} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {c.pozycje.length > 0 && (
+            <div class="pojaw">
+              <h2>{t.cateringOferta}</h2>
+              <Ornament doLewej />
+              <ul class="menu-lista">
+                {c.pozycje.map((pozycja) => (
+                  <li class="menu-pozycja">
+                    <div class="menu-pozycja__wiersz">
+                      <span class="menu-pozycja__nazwa">
+                        <Tekst wartosc={pozycja.nazwa[jezyk]} />
+                      </span>
+                      <span class="menu-pozycja__kropki" aria-hidden="true" />
+                      <Cena cena={pozycja.cena} jednostka={t.walutaMenu} jezyk={jezyk} />
+                    </div>
+                    {pozycja.opis && (
+                      <p class="menu-pozycja__opis">
+                        <Tekst wartosc={pozycja.opis[jezyk]} />
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
 
   <KontaktCta jezyk={jezyk} tytul={t.zamowCatering} />
 </Uklad>

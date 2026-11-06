@@ -4,7 +4,7 @@ Strona internetowa restauracji **ARKA** w hotelu **Gromada** w Koszalinie. Pokaz
 
 Adres strony: **arkakoszalin.pl** (domena kupiona, hosting w seohost.pl).
 
-> **Stan projektu (6.11.2026):** gotowa wersja 1. Domena, hosting i publikacja (`npm run deploy`) są przygotowane. Brakujące dane restauracji (godziny otwarcia, menu, cenniki pakietów, catering, aktualności) są na stronie widocznymi, żółtymi placeholderami `[DO UZUPEŁNIENIA: …]`. Przed publikacją wszystkie trzeba wypełnić (`npm run sprawdz`).
+> **Stan projektu (6.11.2026):** wersja 1 jest opublikowana pod https://arkakoszalin.pl. Na start strona nie ma menu, cenników pakietów ani listy cateringu. W ich miejscu podstrony przyjęć i cateringu proszą o kontakt, a podstrona Menu pojawi się sama, gdy dopiszemy menu. Aktualności na razie nie ma.
 
 ## Założenia
 
@@ -20,12 +20,12 @@ Adres strony: **arkakoszalin.pl** (domena kupiona, hosting w seohost.pl).
 | Sekcja | Adres PL | Adres EN | Zawartość |
 |---|---|---|---|
 | Strona główna | `/` | `/en/` | restauracja i przyjęcia na równi |
-| Menu | `/menu/` | `/en/menu/` | menu restauracji z cenami |
-| Wesela | `/wesela/` | `/en/weddings/` | oferta i cennik pakietów |
-| Bankiety | `/bankiety/` | `/en/banquets/` | oferta i cennik pakietów |
-| Imprezy okolicznościowe | `/imprezy-okolicznosciowe/` | `/en/celebrations/` | oferta i cennik pakietów |
-| Eventy firmowe | `/eventy-firmowe/` | `/en/corporate-events/` | oferta i cennik pakietów |
-| Catering | `/catering/` | `/en/catering/` | zasady zamówień i oferta |
+| Menu | `/menu/` | `/en/menu/` | menu restauracji z cenami (adres powstaje dopiero, gdy jest menu) |
+| Wesela | `/wesela/` | `/en/weddings/` | oferta i cennik pakietów (bez nich: prośba o kontakt) |
+| Bankiety | `/bankiety/` | `/en/banquets/` | oferta i cennik pakietów (bez nich: prośba o kontakt) |
+| Imprezy okolicznościowe | `/imprezy-okolicznosciowe/` | `/en/celebrations/` | oferta i cennik pakietów (bez nich: prośba o kontakt) |
+| Eventy firmowe | `/eventy-firmowe/` | `/en/corporate-events/` | oferta i cennik pakietów (bez nich: prośba o kontakt) |
+| Catering | `/catering/` | `/en/catering/` | zasady zamówień i oferta (bez nich: prośba o kontakt) |
 | Galeria | `/galeria/` | `/en/gallery/` | zdjęcia i filmy z sal |
 | Aktualności | `/aktualnosci/` | `/en/news/` | wydarzenia i oferty sezonowe |
 | Kontakt | `/kontakt/` | `/en/contact/` | managerka, telefon, e-mail, adres, godziny, dojazd |
@@ -84,6 +84,7 @@ src/
   layouts/Uklad.astro     szkielet strony, meta tagi, skrypty nawigacji i animacji
   widoki/                 treść podstron, wspólna dla obu języków
   pages/                  krótkie pliki adresów: polskie w pages/, angielskie w pages/en/
+    menu/                 adres Menu: powstaje tylko, gdy w content/menu/ jest kategoria
     robots.txt.ts         robots.txt ze wskazaniem mapy witryny (adres z astro.config.mjs)
   styles/global.css       wszystkie style
 ```
@@ -105,7 +106,28 @@ pozycje:
     cena: 0            # w złotych; null = cena jeszcze nieznana
 ```
 
-Schematy w `src/content.config.ts` wymagają obu wersji językowych. Jeśli brakuje tłumaczenia, `npm run build` kończy się błędem, więc strona nie trafi na serwer z lukami w wersji angielskiej. Nową kategorię menu dodaje się jako nowy plik w `src/content/menu/`, a jej miejsce w menu ustala pole `kolejnosc`.
+Schematy w `src/content.config.ts` wymagają obu wersji językowych. Jeśli brakuje tłumaczenia, `npm run build` kończy się błędem, więc strona nie trafi na serwer z lukami w wersji angielskiej. Nową kategorię menu dodaje się jako nowy plik w `src/content/menu/` (np. `zupy.yaml` z polami `kolejnosc`, `nazwa` i `pozycje`), a jej miejsce w menu ustala pole `kolejnosc`. Pierwsza kategoria włącza menu w całej witrynie: podstronę, link w nawigacji i stopce oraz przycisk na stronie głównej.
+
+Oferta przyjęć (`src/content/przyjecia/<oferta>.yaml`) ma listę `oferta` („Co obejmuje oferta”) i listę `pakiety`:
+
+```yaml
+oferta:
+  - pl: "[element oferty po polsku]"
+    en: "[element oferty po angielsku]"
+pakiety:
+  - nazwa:
+      pl: "[nazwa pakietu po polsku]"
+      en: "[nazwa pakietu po angielsku]"
+    cena: 0            # w złotych; null = cena jeszcze nieznana
+    jednostka:         # za co jest cena
+      pl: zł / os.
+      en: PLN / person
+    zawiera:
+      - pl: "[co zawiera pakiet, po polsku]"
+        en: "[co zawiera pakiet, po angielsku]"
+```
+
+Pusta lista (`oferta: []` i `pakiety: []`, a w `catering.yaml` `zasady: []` i `pozycje: []`) ukrywa tę część podstrony, a w miejscu oferty pojawia się prośba o kontakt. Tak jest na start (od 6.11.2026), dopóki mama nie przekaże cennika.
 
 ### Placeholdery
 
@@ -113,7 +135,7 @@ Brakujące dane mają postać `[DO UZUPEŁNIENIA: …]` (po angielsku `[TO BE CO
 
 ### Aktualności
 
-Każda aktualność to dwa pliki Markdown o tej samej nazwie, np. `2026-12-01-menu-swiateczne.md`. Jeden leży w `src/content/aktualnosci/pl/`, a drugi w `src/content/aktualnosci/en/`. Na górze pliku są pola `tytul`, `opublikowano` (data) i `zajawka`. Jeśli któregoś z pary brakuje, build kończy się błędem.
+Każda aktualność to dwa pliki Markdown o tej samej nazwie, np. `2026-12-01-menu-swiateczne.md`. Jeden leży w `src/content/aktualnosci/pl/`, a drugi w `src/content/aktualnosci/en/`. Na górze pliku są pola `tytul`, `opublikowano` (data) i `zajawka`. Jeśli któregoś z pary brakuje, build kończy się błędem. Gdy nie ma żadnej aktualności, strona Aktualności pokazuje komunikat „Wkrótce pojawią się tu aktualności”.
 
 ### Zdjęcia i filmy
 
@@ -156,19 +178,20 @@ Klipy są zwalniane dwukrotnie, nie mają dźwięku, a ich koniec płynnie przec
 
 ## Widoczność w Google
 
-- **Strona sama dostarcza Google dane.** Na każdej podstronie są dane strukturalne schema.org (`src/components/DaneStrukturalne.astro`): nazwa witryny oraz restauracja w Hotelu Gromada z adresem, telefonem, e-mailem, logo, zdjęciami i linkiem do menu. Wszystko pochodzi z `kontakt.yaml`, więc zmiana danych kontaktowych nie wymaga zmian w kodzie. Mapę witryny `/sitemap-index.xml` buduje `@astrojs/sitemap`, a wskazuje ją `/robots.txt`.
+- **Strona sama dostarcza Google dane.** Na każdej podstronie są dane strukturalne schema.org (`src/components/DaneStrukturalne.astro`): nazwa witryny oraz restauracja w Hotelu Gromada z adresem, telefonem, e-mailem, logo, zdjęciami i linkiem do menu (gdy menu jest na stronie). Wszystko pochodzi z `kontakt.yaml`, więc zmiana danych kontaktowych nie wymaga zmian w kodzie. Mapę witryny `/sitemap-index.xml` buduje `@astrojs/sitemap`, a wskazuje ją `/robots.txt`.
 - **Mapa, godziny, zdjęcia i opinie w wynikach Google pochodzą z Profilu Firmy w Google** (business.google.com), a nie ze strony. Profil prowadzi właściciel repozytorium. Nazwa („Restauracja ARKA”), adres i telefon muszą w nim być dokładnie takie jak w `kontakt.yaml`, a godziny takie jak na stronie. Gdy zmieniasz je na stronie, zmień je też w profilu.
 - **Google Search Console** (search.google.com/search-console) to własność typu „Domena” dla `arkakoszalin.pl`, potwierdzona rekordem TXT w DNS (DirectAdmin → DNS Management). Po publikacji zgłasza się w niej mapę witryny: `https://arkakoszalin.pl/sitemap-index.xml`.
 
-## Przed publikacją
+## Postęp prac
 
 - [x] Utworzyć projekt Astro (wersja 1, 30.10.2026)
 - [x] Założyć prywatne repozytorium na GitHubie i podpiąć je jako `origin`
 - [x] Kupić domenę arkakoszalin.pl (seohost, abonent: firma restauracji) i skierować ją na hosting
 - [x] Uruchomić hosting z HTTPS i przygotować `npm run deploy` (6.11.2026)
-- [ ] Po pierwszej publikacji sprawdzić przekierowania z http i www na `https://arkakoszalin.pl`
-- [ ] Wypełnić wszystkie placeholdery: `npm run sprawdz` ma kończyć się bez błędów
-- [ ] Otrzymać menu z cenami, godziny otwarcia i opis oferty cateringu
+- [x] Uzupełnić albo usunąć placeholdery (`npm run sprawdz` bez błędów) i opublikować stronę (6.11.2026)
+- [x] Sprawdzić przekierowania z http i www na `https://arkakoszalin.pl` (6.11.2026)
+- [x] Otrzymać godziny otwarcia (6.11.2026)
+- [ ] Otrzymać menu z cenami i ofertę cateringu
 - [ ] Otrzymać cennik pakietów wesel, bankietów, imprez okolicznościowych i eventów firmowych
 - [ ] Otrzymać logo w wersji wektorowej (SVG, AI, EPS lub PDF; w wersji kolorowej i białej, plus sam znak bez napisu, jeśli istnieje)
 - [ ] Otrzymać od mamy wytyczne wyglądu albo akceptację stylu z wersji 1

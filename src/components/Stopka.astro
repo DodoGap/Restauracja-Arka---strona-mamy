@@ -2,7 +2,7 @@
 import Ornament from './Ornament.astro';
 import { trasaPrzyjecia, trasy } from '../i18n/trasy';
 import { ui, type Jezyk } from '../i18n/ui';
-import { kontakt, przyjecia, telefonLink } from '../lib/tresci';
+import { jestMenu, kontakt, przyjecia, telefonLink } from '../lib/tresci';
 
 interface Props {
   jezyk: Jezyk;
@@ -12,6 +12,7 @@ const { jezyk } = Astro.props;
 const t = ui[jezyk];
 const k = await kontakt();
 const oferty = await przyjecia();
+const pokazMenu = await jestMenu();
 const rok = new Date().getFullYear();
 ---
 
@@ -48,7 +49,13 @@ const rok = new Date().getFullYear();
     <nav aria-labelledby="stopka-restauracja">
       <h2 class="stopka__tytul" id="stopka-restauracja">{t.restauracja}</h2>
       <ul>
-        <li><a href={trasy.menu[jezyk]}>{t.menu}</a></li>
+        {
+          pokazMenu && (
+            <li>
+              <a href={trasy.menu[jezyk]}>{t.menu}</a>
+            </li>
+          )
+        }
         <li><a href={trasy.galeria[jezyk]}>{t.galeria}</a></li>
         <li><a href={trasy.aktualnosci[jezyk]}>{t.aktualnosci}</a></li>
         <li><a href={trasy.kontakt[jezyk]}>{t.kontakt}</a></li>

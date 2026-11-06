@@ -1,27 +1,9 @@
 # Oferta cateringu i dań na wynos. Cena w złotych; null = jeszcze nieznana.
+# Na start bez zasad zamówień i listy pozycji (decyzja z 2026-11-06). Przy pustych listach podstrona
+# pokazuje tylko wstęp i prośbę o kontakt. Format wpisów jest w README.md („Aktualizacja treści”).
 oferta:
   wstep:
     pl: Catering i dania na wynos z kuchni Restauracji ARKA.
     en: Catering and takeaway dishes from the kitchen of ARKA Restaurant.
-  zasady:
-    - pl: "[DO UZUPEŁNIENIA: jak złożyć zamówienie]"
-      en: "[TO BE COMPLETED: how to place an order]"
-    - pl: "[DO UZUPEŁNIENIA: odbiór osobisty lub dowóz]"
-      en: "[TO BE COMPLETED: pickup or delivery]"
-    - pl: "[DO UZUPEŁNIENIA: z jakim wyprzedzeniem zamawiać]"
-      en: "[TO BE COMPLETED: how far in advance to order]"
-  pozycje:
-    - nazwa:
-        pl: "[DO UZUPEŁNIENIA: nazwa pozycji]"
-        en: "[TO BE COMPLETED: item name]"
-      opis:
-        pl: "[DO UZUPEŁNIENIA: krótki opis]"
-        en: "[TO BE COMPLETED: short description]"
-      cena: null
-    - nazwa:
-        pl: "[DO UZUPEŁNIENIA: nazwa pozycji]"
-        en: "[TO BE COMPLETED: item name]"
-      opis:
-        pl: "[DO UZUPEŁNIENIA: krótki opis]"
-        en: "[TO BE COMPLETED: short description]"
-      cena: null
+  zasady: []
+  pozycje: []

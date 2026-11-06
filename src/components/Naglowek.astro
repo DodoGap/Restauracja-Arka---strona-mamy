@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import logo from '../assets/logo/logo-arka.png';
 import { trasaPrzyjecia, trasy } from '../i18n/trasy';
 import { ui, type Jezyk } from '../i18n/ui';
-import { przyjecia } from '../lib/tresci';
+import { jestMenu, przyjecia } from '../lib/tresci';
 
 interface Props {
   jezyk: Jezyk;
@@ -22,6 +22,7 @@ const oferty = (await przyjecia()).map((o) => ({
   tytul: o.data.tytul[jezyk],
 }));
 const przyjeciaAktywne = oferty.some((o) => aktywna(o.adres));
+const pokazMenu = await jestMenu();
 
 const pozycje = [
   { adres: trasy.catering[jezyk], tytul: t.catering },
@@ -42,7 +43,15 @@ const pozycje = [
     </button>
     <nav id="nawigacja" class="nawigacja" aria-label={t.nawigacja}>
       <ul>
-        <li><a href={trasy.menu[jezyk]} aria-current={aktywna(trasy.menu[jezyk])}>{t.menu}</a></li>
+        {
+          pokazMenu && (
+            <li>
+              <a href={trasy.menu[jezyk]} aria-current={aktywna(trasy.menu[jezyk])}>
+                {t.menu}
+              </a>
+            </li>
+          )
+        }
         <li class="nawigacja__rozwijane">
           <details>
             <summary class:list={{ aktywne: przyjeciaAktywne }}>{t.przyjecia}</summary>

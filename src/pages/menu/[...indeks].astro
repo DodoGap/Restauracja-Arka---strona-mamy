@@ -1,5 +1,11 @@
 ---
-import Menu from '../widoki/Menu.astro';
+// Adres /menu/ powstaje tylko wtedy, gdy w src/content/menu/ jest co najmniej jedna kategoria.
+import Menu from '../../widoki/Menu.astro';
+import { jestMenu } from '../../lib/tresci';
+
+export async function getStaticPaths() {
+  return (await jestMenu()) ? [{ params: { indeks: undefined } }] : [];
+}
 ---
 
 <Menu jezyk="pl" />

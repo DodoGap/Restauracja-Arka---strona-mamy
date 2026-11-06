@@ -13,16 +13,18 @@ arka:
     ulica: ul. Zwycięstwa 20-24
     kod: 75-035
     miasto: Koszalin
+  # Godziny od użytkownika z 2026-11-06 (mogą się jeszcze zmienić).
+  # Po każdej zmianie wpisz je tak samo w Profilu Firmy w Google.
   godziny:
     - dni:
-        pl: "[DO UZUPEŁNIENIA: dni tygodnia]"
-        en: "[TO BE COMPLETED: days of the week]"
+        pl: Poniedziałek–piątek
+        en: Monday–Friday
       godziny:
-        pl: "[DO UZUPEŁNIENIA: godziny]"
-        en: "[TO BE COMPLETED: hours]"
+        pl: "13:00–20:00"
+        en: "13:00–20:00"
     - dni:
-        pl: "[DO UZUPEŁNIENIA: dni tygodnia]"
-        en: "[TO BE COMPLETED: days of the week]"
+        pl: Sobota–niedziela
+        en: Saturday–Sunday
       godziny:
-        pl: "[DO UZUPEŁNIENIA: godziny]"
-        en: "[TO BE COMPLETED: hours]"
+        pl: nieczynne
+        en: closed

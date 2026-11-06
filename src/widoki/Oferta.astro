@@ -1,5 +1,6 @@
 ---
 // Wspólny widok czterech podstron oferty przyjęć (treść w src/content/przyjecia/<id>.yaml).
+// Bez listy oferty i pakietów (tak jest na start, od 2026-11-06) podstrona zaprasza do kontaktu.
 import Cena from '../components/Cena.astro';
 import KartaPrzyjecia from '../components/KartaPrzyjecia.astro';
 import KontaktCta from '../components/KontaktCta.astro';
@@ -33,17 +34,21 @@ const pozostale = oferty.filter((o) => o.id !== id);
   <section class="sekcja">
     <div class="kontener dwie-kolumny">
       <div class="pojaw">
-        <h2>{t.coObejmuje}</h2>
+        <h2>{d.oferta.length === 0 ? t.ofertaICeny : t.coObejmuje}</h2>
         <Ornament doLewej />
-        <ul class="lista-romby">
-          {
-            d.oferta.map((pozycja) => (
-              <li>
-                <Tekst wartosc={pozycja[jezyk]} />
-              </li>
-            ))
-          }
-        </ul>
+        {
+          d.oferta.length === 0 ? (
+            <p>{t.ofertaNaZapytanie}</p>
+          ) : (
+            <ul class="lista-romby">
+              {d.oferta.map((pozycja) => (
+                <li>
+                  <Tekst wartosc={pozycja[jezyk]} />
+                </li>
+              ))}
+            </ul>
+          )
+        }
       </div>
       <figure class="ramka pojaw">
         <div class="ramka__obraz"><Wideo klip={d.wideo} /></div>
@@ -52,35 +57,37 @@ const pozostale = oferty.filter((o) => o.id !== id);
     </div>
   </section>
 
-  <section class="sekcja sekcja--krem">
-    <div class="kontener">
-      <div class="naglowek-sekcji pojaw">
-        <h2>{t.pakietyTytul}</h2>
-        <Ornament />
-      </div>
-      <div class="siatka-pakietow">
-        {
-          d.pakiety.map((pakiet) => (
-            <article class="pakiet pojaw">
-              <h3>
-                <Tekst wartosc={pakiet.nazwa[jezyk]} />
-              </h3>
-              <p class="pakiet__cena">
-                <Cena cena={pakiet.cena} jednostka={pakiet.jednostka[jezyk]} jezyk={jezyk} />
-              </p>
-              <ul class="lista-romby">
-                {pakiet.zawiera.map((pozycja) => (
-                  <li>
-                    <Tekst wartosc={pozycja[jezyk]} />
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
+  {
+    d.pakiety.length > 0 && (
+      <section class="sekcja sekcja--krem">
+        <div class="kontener">
+          <div class="naglowek-sekcji pojaw">
+            <h2>{t.pakietyTytul}</h2>
+            <Ornament />
+          </div>
+          <div class="siatka-pakietow">
+            {d.pakiety.map((pakiet) => (
+              <article class="pakiet pojaw">
+                <h3>
+                  <Tekst wartosc={pakiet.nazwa[jezyk]} />
+                </h3>
+                <p class="pakiet__cena">
+                  <Cena cena={pakiet.cena} jednostka={pakiet.jednostka[jezyk]} jezyk={jezyk} />
+                </p>
+                <ul class="lista-romby">
+                  {pakiet.zawiera.map((pozycja) => (
+                    <li>
+                      <Tekst wartosc={pozycja[jezyk]} />
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <KontaktCta jezyk={jezyk} />
 

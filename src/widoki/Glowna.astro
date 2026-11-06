@@ -17,6 +17,7 @@ import {
   aktualnosci,
   catering,
   formatujDate,
+  jestMenu,
   kontakt,
   przyjecia,
   strona,
@@ -39,6 +40,7 @@ const k = await kontakt();
 const oferty = await przyjecia();
 const ofertaCateringu = await catering();
 const najnowsze = (await aktualnosci()).slice(0, 3);
+const pokazMenu = await jestMenu();
 ---
 
 <Uklad jezyk={jezyk} tytul={s.tytul[jezyk]} opis={s.opisSeo[jezyk]} alternatywy={trasy.glowna}>
@@ -51,7 +53,13 @@ const najnowsze = (await aktualnosci()).slice(0, 3);
       <p class="bohater__lead">{tekst('heroLead')}</p>
       <div class="przyciski przyciski--srodek">
         <a class="przycisk przycisk--zloty" href={telefonLink(k.telefon)}>{t.zadzwon}: {k.telefon}</a>
-        <a class="przycisk przycisk--obrys-jasny" href={trasy.menu[jezyk]}>{t.zobaczMenu}</a>
+        {
+          pokazMenu && (
+            <a class="przycisk przycisk--obrys-jasny" href={trasy.menu[jezyk]}>
+              {t.zobaczMenu}
+            </a>
+          )
+        }
       </div>
     </div>
   </section>
@@ -64,7 +72,13 @@ const najnowsze = (await aktualnosci()).slice(0, 3);
         <Ornament doLewej />
         <p><Tekst wartosc={tekst('restauracjaOpis')} /></p>
         <p>{k.hotel}, {k.adres.ulica}, {`${k.adres.kod} ${k.adres.miasto}`}</p>
-        <a class="link-strzalka" href={trasy.menu[jezyk]}>{t.zobaczMenu}</a>
+        {
+          pokazMenu && (
+            <a class="link-strzalka" href={trasy.menu[jezyk]}>
+              {t.zobaczMenu}
+            </a>
+          )
+        }
       </div>
       <GodzinyOtwarcia jezyk={jezyk} />
     </div>
@@ -138,7 +152,15 @@ const najnowsze = (await aktualnosci()).slice(0, 3);
           </div>
         )
       }
-      <p class="srodek pojaw"><a class="link-strzalka" href={trasy.aktualnosci[jezyk]}>{t.wszystkieAktualnosci}</a></p>
+      {
+        najnowsze.length > 0 && (
+          <p class="srodek pojaw">
+            <a class="link-strzalka" href={trasy.aktualnosci[jezyk]}>
+              {t.wszystkieAktualnosci}
+            </a>
+          </p>
+        )
+      }
     </div>
   </section>
 

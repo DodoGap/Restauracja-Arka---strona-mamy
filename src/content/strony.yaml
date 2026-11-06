@@ -18,8 +18,8 @@ glowna:
       pl: Bankiety, wesela, imprezy okolicznościowe i eventy firmowe oraz restauracja na co dzień.
       en: Banquets, weddings, celebrations and corporate events, as well as our everyday restaurant.
     restauracjaOpis:
-      pl: "[DO UZUPEŁNIENIA: kilka zdań o kuchni i charakterze restauracji]"
-      en: "[TO BE COMPLETED: a few sentences about the cuisine and character of the restaurant]"
+      pl: Restauracja ARKA mieści się w Hotelu Gromada w Koszalinie. Zapraszamy na posiłki z naszej kuchni, a na rodzinne uroczystości, wesela i spotkania firmowe przygotowujemy przyjęcia w naszych salach.
+      en: ARKA Restaurant is located in Hotel Gromada in Koszalin. We welcome you to enjoy meals from our kitchen, and we host family celebrations, weddings and company gatherings in our halls.
     przyjeciaOpis:
       pl: Bankiety, wesela, imprezy okolicznościowe i eventy firmowe w jasnych salach Restauracji ARKA.
       en: Banquets, weddings, celebrations and corporate events in the bright halls of ARKA Restaurant.
@@ -37,9 +37,6 @@ menu:
   opisSeo:
     pl: Menu Restauracji ARKA w Hotelu Gromada w Koszalinie.
     en: The menu of ARKA Restaurant at Hotel Gromada in Koszalin.
-  wstep:
-    pl: "[DO UZUPEŁNIENIA: jedno lub dwa zdania wstępu do menu]"
-    en: "[TO BE COMPLETED: one or two sentences introducing the menu]"
 
 catering:
   tytul:

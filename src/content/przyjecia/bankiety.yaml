@@ -1,11 +1,13 @@
 # Podstrona „Bankiety”. Cena pakietu w złotych; null = jeszcze nieznana (jednostka pojawi się razem z ceną).
+# Na start bez listy „Co obejmuje oferta” i pakietów (decyzja z 2026-11-06); przy pustych listach podstrona
+# pokazuje prośbę o kontakt. Gdy wrócą pakiety, w opisSeo wróć do „oferta i pakiety”. Format: README.md.
 kolejnosc: 2
 tytul:
   pl: Bankiety
   en: Banquets
 opisSeo:
-  pl: "Bankiety w Restauracji ARKA w Hotelu Gromada w Koszalinie: oferta i pakiety."
-  en: "Banquets at ARKA Restaurant, Hotel Gromada, Koszalin: offer and packages."
+  pl: "Bankiety w Restauracji ARKA w Hotelu Gromada w Koszalinie. Zapytaj o wolny termin i ofertę."
+  en: "Banquets at ARKA Restaurant, Hotel Gromada, Koszalin. Ask about available dates and the offer."
 zajawka:
   pl: Uroczyste bankiety w salach Restauracji ARKA.
   en: Formal banquets in the halls of ARKA Restaurant.
@@ -17,35 +19,5 @@ zdjecieOpis:
   pl: Nakryty stół ze srebrnymi podtalerzami, szarymi serwetkami i kieliszkami
   en: A set table with silver charger plates, grey napkins and glasses
 wideo: przekaski
-oferta:
-  - pl: "[DO UZUPEŁNIENIA: element oferty bankietowej, np. menu]"
-    en: "[TO BE COMPLETED: part of the banquet offer, e.g. menu]"
-  - pl: "[DO UZUPEŁNIENIA: element oferty bankietowej, np. przekąski]"
-    en: "[TO BE COMPLETED: part of the banquet offer, e.g. finger food]"
-  - pl: "[DO UZUPEŁNIENIA: element oferty bankietowej, np. napoje]"
-    en: "[TO BE COMPLETED: part of the banquet offer, e.g. drinks]"
-pakiety:
-  - nazwa:
-      pl: "[DO UZUPEŁNIENIA: nazwa pakietu]"
-      en: "[TO BE COMPLETED: package name]"
-    cena: null
-    jednostka:
-      pl: zł / os.
-      en: PLN / person
-    zawiera:
-      - pl: "[DO UZUPEŁNIENIA: co zawiera pakiet]"
-        en: "[TO BE COMPLETED: what the package includes]"
-      - pl: "[DO UZUPEŁNIENIA: co zawiera pakiet]"
-        en: "[TO BE COMPLETED: what the package includes]"
-  - nazwa:
-      pl: "[DO UZUPEŁNIENIA: nazwa pakietu]"
-      en: "[TO BE COMPLETED: package name]"
-    cena: null
-    jednostka:
-      pl: zł / os.
-      en: PLN / person
-    zawiera:
-      - pl: "[DO UZUPEŁNIENIA: co zawiera pakiet]"
-        en: "[TO BE COMPLETED: what the package includes]"
-      - pl: "[DO UZUPEŁNIENIA: co zawiera pakiet]"
-        en: "[TO BE COMPLETED: what the package includes]"
+oferta: []
+pakiety: []

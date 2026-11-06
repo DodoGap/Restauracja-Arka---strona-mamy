@@ -39,6 +39,11 @@ export async function kategorieMenu() {
   return (await getCollection('menu')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 }
 
+// Podstrona Menu i linki do niej istnieją tylko wtedy, gdy w src/content/menu/ jest co najmniej jedna kategoria.
+export async function jestMenu(): Promise<boolean> {
+  return (await kategorieMenu()).length > 0;
+}
+
 export async function catering() {
   const wpis = await getEntry('catering', 'oferta');
   if (!wpis) throw new Error('Brak oferty cateringu w src/content/catering.yaml (klucz „oferta”).');
