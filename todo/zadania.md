@@ -21,13 +21,15 @@ Strona działa pod https://arkakoszalin.pl od 6.11.2026, na razie bez menu, cenn
 
 ## Google: wizytówka i pozycjonowanie
 
-- [ ] **Profil Firmy w Google** (business.google.com):
-  1. Wyszukaj „Restauracja ARKA”. Jeśli wpis już istnieje, przejmij go („Zarządzaj tym profilem”), zamiast zakładać nowy.
-  2. Nazwa: **Restauracja ARKA**, bez dopisków typu „Koszalin”.
-  3. Adres: **ul. Zwycięstwa 20-24, 75-035 Koszalin**. Pinezkę ustaw na wejściu do restauracji.
-  4. Telefon: **+48 601 652 642**.
-  5. Kategoria główna: Restauracja. Dodatkowe wybierz z listy Google, np. sala bankietowa albo catering.
-  6. Potwierdź firmę metodą, którą zaproponuje Google: SMS, telefon, pocztówka albo nagranie wideo w lokalu.
+- [ ] **Profil Firmy w Google** (business.google.com), na tym samym koncie Google co Search Console:
+  1. Kliknij „Zarządzaj teraz” (albo „Rozpocznij”) i wpisz nazwę **Restauracja ARKA**, bez dopisków typu „Koszalin”.
+  2. Jeśli Google podpowie istniejący wpis Restauracji ARKA w Koszalinie, wybierz go i przejmij, zamiast zakładać nowy. Nie wybieraj wpisu hotelu („Hotel Gromada Arka”). Jeśli podpowiedzi nie ma, utwórz nową firmę o tej nazwie.
+  3. Rodzaj firmy: lokal, do którego przychodzą klienci (nie sklep internetowy ani firma, która dojeżdża do klientów).
+  4. Kategoria główna: **Restauracja**. Dodatkowe, np. sala bankietowa albo catering, dodasz później z listy Google.
+  5. Adres: **ul. Zwycięstwa 20-24, 75-035 Koszalin**. Jeśli Google zapyta, czy to któraś z firm pod tym adresem (np. hotel), odpowiedz, że nie. Pinezkę ustaw na wejściu do restauracji.
+  6. Pytanie o obsługę klientów poza lokalem (np. dowóz): na razie „Nie”. Zmienisz to, gdy będzie wiadomo, czy catering dowozi.
+  7. Telefon: **+48 601 652 642**, strona: **https://arkakoszalin.pl**.
+  8. Potwierdź firmę metodą, którą zaproponuje Google: SMS, telefon, e-mail, pocztówka albo nagranie wideo. Nagranie robi się w restauracji jednym ujęciem, bez montażu: szyld albo wejście z otoczeniem, wnętrze i coś, co pokazuje, że prowadzicie lokal (np. zaplecze, kasa albo otwieranie drzwi kluczem).
 - [ ] Po weryfikacji profilu dodaj:
   - godziny, te same co na stronie: codziennie 14:00–21:00;
   - zdjęcia sal i logo;
@@ -49,11 +51,43 @@ Strona działa pod https://arkakoszalin.pl od 6.11.2026, na razie bez menu, cenn
 
 ## Po pierwszej publikacji (strona działa od 6.11.2026)
 
-- [ ] W Profilu Firmy w Google dodaj adres strony `https://arkakoszalin.pl`.
-- [ ] Około 14.11.2026 sprawdź w Search Console (menu po lewej: Indeksowanie → Strony), ile stron Google już zaindeksował. Jeśli są tam błędy albo strony wykluczone, wyślij Claude zrzut ekranu.
+- [ ] Około 14.11.2026 sprawdź w Search Console, ile stron Google już zaindeksował (punkt A w sekcji „Jak sprawdzać pozycjonowanie” na końcu pliku).
 - [x] Adresy `http://arkakoszalin.pl` i `https://www.arkakoszalin.pl` przekierowują na `https://arkakoszalin.pl` (Claude sprawdził 6.11.2026).
 
 ## Na stałe
 
 - Gdy zmieniają się godziny, telefon albo adres, zmień je na stronie (z Claude) **i** w Profilu Firmy w Google. W obu miejscach muszą być takie same.
+- Raz w miesiącu sprawdź wyniki według punktów B i C z sekcji „Jak sprawdzać pozycjonowanie” poniżej, a po założeniu Profilu Firmy także według punktu D.
 - Co jakiś czas wysyłaj Claude krótką aktualność, np. menu świąteczne, walentynki, przyjęcia komunijne albo Dzień Matki. Nowe treści i sezonowe hasła pomagają w wynikach wyszukiwania.
+
+## Jak sprawdzać pozycjonowanie
+
+### A. Czy strony są w Google (Search Console → Strony)
+
+1. Otwórz https://search.google.com/search-console. W lewym górnym rogu musi być wybrana usługa `https://arkakoszalin.pl/`.
+2. W menu po lewej, w grupie „Indeksowanie”, kliknij „Strony”.
+3. Na górze są dwa kafelki: „Zindeksowane” i „Niezindeksowane”. Liczba przy „Zindeksowane” to strony, które są w Google. Docelowo będzie ich około 18 (polskie i angielskie podstrony).
+4. Pod wykresem jest tabela „Dlaczego strony nie są indeksowane”. Powody „Strona zawiera przekierowanie” (adresy z http i www) i „Nie znaleziono (404)” są w porządku. W pierwszych tygodniach normalne jest też „Strona wykryta – obecnie nie zindeksowana”. Każdy inny powód wyślij Claude jako zrzut ekranu.
+
+### B. Na jakie hasła strona się pokazuje (Search Console → Skuteczność)
+
+1. W menu po lewej kliknij „Skuteczność”.
+2. Na górze zostaw zakres dat „3 miesiące”.
+3. Kliknij kafelki „Średni CTR” i „Średnia pozycja”, żeby były kolorowe tak jak „Łączna liczba kliknięć” i „Łączna liczba wyświetleń”. Tabela pokaże wtedy wszystkie cztery wartości.
+4. Pod wykresem, w zakładce „Zapytania”, jest lista haseł, po których strona pojawiła się w Google. Sprawdź, czy są tam hasła z nazwą (np. „restauracja arka koszalin”) i jaką mają pozycję.
+5. W zakładce „Strony” widać, które podstrony Google pokazuje najczęściej.
+6. Żeby porównać z poprzednim okresem, kliknij zakres dat, wybierz „Porównaj” i np. „Ostatnie 28 dni z poprzednim okresem”.
+7. Żeby wysłać dane Claude, kliknij „Eksportuj” w prawym górnym rogu i pobierz plik CSV, a potem wrzuć go do `input/`.
+
+Jak czytać liczby: wyświetlenia to liczba pokazań strony w wynikach, a kliknięcia to liczba wejść. Pozycja 1–3 to czołówka, 4–10 to reszta pierwszej strony wyników, a powyżej 10 to dalsze strony. Na początku liczby są małe. Ważne, żeby rosły z miesiąca na miesiąc.
+
+### C. Szybki test w wyszukiwarce
+
+1. Otwórz okno incognito (w Chrome: Ctrl+Shift+N), żeby wyniki nie zależały od Twojej historii.
+2. Na google.pl wpisz `site:arkakoszalin.pl`. Zobaczysz strony, które Google już ma. Brak wyników oznacza, że jeszcze ich nie zaindeksował.
+3. Wpisz „restauracja arka koszalin”. Sprawdź, na którym miejscu jest arkakoszalin.pl i czy obok pojawia się wizytówka z mapą (po założeniu Profilu Firmy). Google bierze pod uwagę lokalizację, więc w Koszalinie kolejność może być trochę inna.
+
+### D. Profil Firmy w Google (po założeniu)
+
+1. Zaloguj się na konto Google, na którym jest profil, i wejdź na business.google.com albo wpisz w Google „Restauracja ARKA”.
+2. W panelu profilu kliknij „Skuteczność”. Zobaczysz, ile osób zobaczyło wizytówkę, kliknęło „Witryna”, zadzwoniło albo wyznaczyło trasę, oraz po jakich hasłach ją znalazło.
