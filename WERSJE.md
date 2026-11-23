@@ -13,6 +13,10 @@ Najprościej napisz Claude, np. „wróć do wersji 1”. Claude:
 
 Samo podejrzenie starej wersji, bez zmieniania czegokolwiek: `git switch --detach v1`, `npm run build`, `npm run preview`, a na koniec powrót przez `git switch main`.
 
+## v3 – 23.11.2026
+
+- Sylwester: „Dania serwowane” jako osobny punkt pod „Stołem szwedzkim” na liście „Co jest w cenie”.
+
 ## v2 – 23.11.2026
 
 - Galeria podzielona na miesiące, z 4 nowymi zdjęciami z listopadowego przyjęcia (jedno wyprostowane).

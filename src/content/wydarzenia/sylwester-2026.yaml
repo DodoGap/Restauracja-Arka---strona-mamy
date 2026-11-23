@@ -48,6 +48,10 @@ zawiera:
   - pl: Stół wiejski
     en: Rustic Polish country table (stół wiejski)
     de: Rustikaler polnischer Tisch (stół wiejski)
-  - pl: Stół szwedzki i dania serwowane
-    en: Buffet and served dishes
-    de: Buffet und servierte Gerichte
+  - pl: Stół szwedzki
+    en: Buffet
+    de: Buffet
+  # osobny punkt na prośbę użytkownika (2026-11-23)
+  - pl: Dania serwowane
+    en: Served dishes
+    de: Servierte Gerichte
