@@ -21,7 +21,7 @@ Samo podejrzenie starej wersji, bez zmieniania czegokolwiek: `git switch --detac
 - Niemiecka wersja całej strony (`/de/`) i przełącznik trzech języków.
 - Wektorowe logo zamiast wyciętego z wizytówki, nowe ikonki strony.
 - Podstrony pod Google: nagłówki „… w Koszalinie”, sekcja „Sale i obsługa”, nowa treść podstrony Catering.
-- Reklama Sylwestra 2026/2027 na stronie głównej. Znika sama po 31.12.2026.
+- Reklama Sylwestra 2026/2027 na stronie głównej: złota wstęga „zapisy trwają”, zielona sekcja z ceną i tym, co jest w cenie. Znika sama po 31.12.2026.
 - `archiwum/` na przetworzone pliki z `input/`, w `dokumenty/` pusty wzór listy rezerwacji na Sylwestra.
 
 ## v1 – 6–7.11.2026

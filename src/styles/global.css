@@ -378,30 +378,83 @@ a:hover > .link-strzalka::after {
   color: var(--zloto-jasne);
 }
 
-/* złota ramka z gwiazdkami wokół nadtytułu w nagłówku */
+/* złota wstęga z gwiazdkami („Sylwester 2026/2027 · zapisy trwają”): ma się rzucać w oczy
+   (prośba użytkownika z 2026-11-23), więc pełne złote tło, ciemnozielony duży napis i powolny połysk */
 .odznaka {
   display: inline-block;
-  padding: 0.6em 1.3em;
-  border: 1px solid var(--zloto-jasne);
+  max-width: 100%;
+  padding: 0.8em 1.7em;
+  border-radius: 2px;
+  background: linear-gradient(
+    110deg,
+    #a47d38 0%,
+    #d9bd7f 30%,
+    #f3e3b5 45%,
+    #d9bd7f 60%,
+    #a47d38 100%
+  );
+  background-size: 250% 100%;
+  box-shadow:
+    0 12px 32px -12px rgb(0 0 0 / 0.7),
+    inset 0 0 0 1px rgb(255 255 255 / 0.45),
+    inset 0 0 0 4px rgb(164 125 56 / 0.35);
+  font-size: clamp(0.92rem, 0.5vw + 0.8rem, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  color: var(--zielen-ciemna);
+  animation: polysk 6s ease-in-out infinite;
 }
 
+/* w nagłówku strony głównej: najpierw wjazd jak reszta tekstu, potem połysk */
+.bohater__tresc > .odznaka {
+  animation:
+    wejscie 1.2s var(--wejscie) both,
+    polysk 6s ease-in-out 1.2s infinite;
+}
+
+.nadtytul.odznaka {
+  margin-bottom: 1.5rem;
+  color: var(--zielen-ciemna);
+}
+
+@keyframes polysk {
+  0%,
+  100% {
+    background-position: 100% 50%;
+  }
+
+  50% {
+    background-position: 0% 50%;
+  }
+}
+
+/* gwiazdki jak w logo „★ ARKA ★” */
 .odznaka::before,
-.odznaka::after,
-.gwiazdki::before,
-.gwiazdki::after {
+.odznaka::after {
   content: '★';
-  color: var(--zloto-jasne);
   letter-spacing: 0;
+  color: var(--zielen-ciemna);
 }
 
-.odznaka::before,
-.gwiazdki::before {
+.odznaka::before {
   margin-right: 0.9em;
 }
 
-.odznaka::after,
-.gwiazdki::after {
+.odznaka::after {
   margin-left: 0.9em;
+}
+
+@media (max-width: 30rem) {
+  .odznaka {
+    padding: 0.75em 1.1em;
+    letter-spacing: 0.12em;
+  }
+
+  /* w nagłówku wstęga nie może nachodzić na złotą ramę */
+  .bohater__tresc > .odznaka {
+    max-width: calc(100% - 1.5rem);
+  }
 }
 
 /* sekcja „Co jest w cenie”: butelkowa zieleń zamiast kremowego tła */
@@ -416,7 +469,7 @@ a:hover > .link-strzalka::after {
   color: #fff;
 }
 
-.wydarzenie .nadtytul {
+.wydarzenie .nadtytul:not(.odznaka) {
   color: var(--zloto-jasne);
 }
 

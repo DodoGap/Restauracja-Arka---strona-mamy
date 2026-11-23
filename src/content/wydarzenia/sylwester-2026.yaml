@@ -3,10 +3,11 @@
 # zakończenia, muzyki, sali). Reklama znika po „reklamaDo”: przy buildzie i w przeglądarce.
 poczatek: 2026-12-31T19:00:00+01:00
 reklamaDo: 2027-01-01T00:00:00+01:00
+# twarde spacje ( ): na telefonie „zapisy trwają” łamie się w całości do drugiej linii
 nadtytul:
-  pl: Sylwester 2026/2027 · zapisy trwają
-  en: New Year's Eve 2026/2027 · bookings open
-  de: Silvester 2026/2027 · Anmeldung läuft
+  pl: "Sylwester 2026/2027 · zapisy trwają"
+  en: "New Year's Eve 2026/2027 · bookings open"
+  de: "Silvester 2026/2027 · Anmeldung läuft"
 #   to twarda spacja: jednoliterowe „w” nie zostaje samo na końcu linii.
 tytul:
   pl: "Sylwester w Restauracji ARKA"
