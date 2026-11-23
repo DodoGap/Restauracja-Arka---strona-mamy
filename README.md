@@ -4,7 +4,7 @@ Strona internetowa restauracji **ARKA** w hotelu **Gromada** w Koszalinie. Pokaz
 
 Adres strony: **arkakoszalin.pl** (domena kupiona, hosting w seohost.pl).
 
-> **Stan projektu (23.11.2026):** wersja 1 jest opublikowana pod https://arkakoszalin.pl od 6.11.2026. 23.11.2026 doszły: menu z karty restauracji (bez cen, z informacją, że aktualne ceny są w restauracji i przez telefon), niemiecka wersja całej strony, wektorowe logo, pierwsza aktualność i podział galerii na miesiące. Cenników pakietów i listy cateringu nadal nie ma, więc w ich miejscu podstrony przyjęć i cateringu proszą o kontakt.
+> **Stan projektu (23.11.2026):** wersja 1 jest opublikowana pod https://arkakoszalin.pl od 6.11.2026. 23.11.2026 doszły i zostały opublikowane: menu z karty restauracji (bez cen, z informacją, że aktualne ceny są w restauracji i przez telefon, oraz z kartą w PDF do pobrania), niemiecka wersja całej strony, wektorowe logo, pierwsza aktualność i podział galerii na miesiące. Cenników pakietów i listy cateringu nadal nie ma, więc w ich miejscu podstrony przyjęć i cateringu proszą o kontakt.
 
 ## Założenia
 

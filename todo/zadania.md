@@ -6,11 +6,11 @@ Claude odhacza zadania i dopisuje nowe. Stan na 23.11.2026.
 
 ## Pilne
 
-- [ ] **Hasło FTP w `.env`** (od 23.11.2026): serwer odrzuca logowanie z `.env` („530 Login incorrect”), więc `npm run deploy` nie może opublikować zmian. Plik `.env` nie zmieniał się od 6.11.2026, więc hasło zmieniło się po stronie serwera.
-  1. Zaloguj się do panelu DirectAdmin: https://h110.seohost.pl:2222. Jeśli hasło do panelu nie działa, ustaw nowe w panelu klienta seohost.
-  2. W panelu otwórz „Konta FTP” (FTP Management) i przy koncie z `FTP_UZYTKOWNIK` z pliku `.env` ustaw nowe hasło.
-  3. Wpisz je w `.env` jako `FTP_HASLO='nowe hasło'` (w apostrofach). Nie wysyłaj hasła w czacie.
-  4. Napisz Claude, że hasło jest poprawione. Claude opublikuje zmiany.
+- [x] **Hasło FTP w `.env`**: załatwione 23.11.2026 przez „Resetuj Hasło”, a strona jest opublikowana. Opis problemu zostawiam na wypadek powtórki. serwer FTP odrzuca hasło z `.env` („530 Login incorrect”), choć tym samym hasłem logujesz się do DirectAdmin. Po nocnej operacji na koncie (23.11, 00:27) hasło FTP rozjechało się z hasłem panelu, więc `npm run deploy` nie może opublikować zmian.
+  1. W panelu klienta seohost (panel.seohost.pl → Serwery → srv128616) kliknij „Resetuj Hasło”. Nowe hasło obejmie DirectAdmin i FTP. Zamiast tego możesz w DirectAdmin otworzyć „Konta FTP” i ustawić hasło kontu srv128616.
+  2. Wpisz nowe hasło w `.env` jako `FTP_HASLO='nowe hasło'` (w apostrofach). Nie wysyłaj hasła w czacie.
+  3. Napisz Claude, że hasło jest poprawione. Claude raz sprawdzi logowanie i opublikuje zmiany.
+  4. Jeśli to nie pomoże, napisz na Live Chat seohost: „FTP konta srv128616 na h110.seohost.pl zwraca 530 Login incorrect, a logowanie do DirectAdmin tym samym hasłem działa. Do 7.11 FTP działało”.
 
 ## Dane od mamy
 
@@ -42,7 +42,7 @@ Strona działa pod https://arkakoszalin.pl od 6.11.2026, na razie bez cenników 
 - [ ] Po weryfikacji profilu dodaj:
   - godziny, te same co na stronie: codziennie 14:00–21:00;
   - zdjęcia sal i logo;
-  - link do menu (`https://arkakoszalin.pl/menu/`), gdy menu będzie już opublikowane na stronie;
+  - link do menu: `https://arkakoszalin.pl/menu/` (menu jest na stronie od 23.11.2026);
   - opis:
     > Restauracja ARKA działa w Hotelu Gromada w Koszalinie. Prowadzimy restaurację na co dzień, organizujemy wesela, bankiety, imprezy okolicznościowe i eventy firmowe, a także przygotowujemy catering i dania na wynos. Zadbamy o wyjątkową atmosferę i niezapomniane wspomnienia z każdej uroczystości.
 - [ ] Wyślij Claude link do profilu w Mapach Google. Podepnie go pod przycisk „Wyznacz trasę” na stronie.
