@@ -492,6 +492,23 @@ a:hover > .link-strzalka::after {
   pointer-events: none;
 }
 
+/* opis pod „Co jest w cenie”: pełna biel i grubość 500 (wczytana, więc nie podrabiana), żeby szeryfy
+   nie rozmywały się na zieleni; wyróżnienie wielkimi literami z odstępami, żeby litery się nie zlewały */
+.wydarzenie__opis {
+  font-size: clamp(1.15rem, 0.4vw + 1.05rem, 1.3rem);
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wydarzenie__opis strong {
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--zloto-jasne);
+}
+
 /* dopisek w kolejnej linii pod punktem listy, np. „Stół szwedzki:” → „dodatkowe 6 dań ciepłych” */
 .lista-romby__pod {
   display: block;

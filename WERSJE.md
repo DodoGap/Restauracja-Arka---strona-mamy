@@ -15,7 +15,7 @@ Samo podejrzenie starej wersji, bez zmieniania czegokolwiek: `git switch --detac
 
 ## v3 – 23.11.2026
 
-- Sylwester: „Dania serwowane” jako osobny punkt, „Stół szwedzki:” z dopiskiem „dodatkowe 6 dań ciepłych”, „IMPREZĘ SYLWESTROWĄ” wielkimi literami, „Zaczynamy o 19!” zamiast „od 19:00”.
+- Sylwester: „Dania serwowane” jako osobny punkt, „Stół szwedzki:” z dopiskiem „dodatkowe 6 dań ciepłych”, „IMPREZĘ SYLWESTROWĄ” wielkimi literami (złote, z odstępami między literami, w czytelniejszym akapicie), „Zaczynamy o 19!” zamiast „od 19:00”.
 
 ## v2 – 23.11.2026
 

@@ -60,7 +60,7 @@ const daneWydarzenia = w && {
   '@context': 'https://schema.org',
   '@type': 'Event',
   name: w.tytul[jezyk],
-  description: w.opis[jezyk],
+  description: w.opis[jezyk].replaceAll('**', ''),
   startDate: w.poczatek.toISOString(),
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
@@ -144,7 +144,10 @@ const daneWydarzenia = w && {
             <p class="nadtytul odznaka">{w.nadtytul[jezyk]}</p>
             <h2>{t.wCenie}</h2>
             <Ornament jasny />
-            <p>{w.opis[jezyk]}</p>
+            {/* fragment w **…** jest wyróżniony (złote litery z odstępami) */}
+            <p class="wydarzenie__opis">
+              {w.opis[jezyk].split('**').map((fragment, i) => (i % 2 ? <strong>{fragment}</strong> : fragment))}
+            </p>
           </div>
           <article class="pakiet wydarzenie__karta pojaw">
             <h3>{w.tytul[jezyk]}</h3>

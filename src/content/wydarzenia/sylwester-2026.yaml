@@ -13,10 +13,11 @@ tytul:
   pl: "Sylwester w Restauracji ARKA"
   en: New Year's Eve at ARKA Restaurant
   de: Silvester im Restaurant ARKA
+# W opisie fragment w **…** jest wyróżniony: złote litery z odstępami (żeby wielkie litery się nie zlewały).
 opis:
-  pl: "Zapraszamy na IMPREZĘ SYLWESTROWĄ do Restauracji ARKA w Hotelu Gromada w Koszalinie. Zapisy trwają: zadzwoń albo napisz e-mail."
-  en: "Join us for our NEW YEAR'S EVE PARTY at ARKA Restaurant in Hotel Gromada, Koszalin. Bookings are open: call us or send an e-mail."
-  de: "Feiern Sie mit uns die SILVESTERPARTY im Restaurant ARKA im Hotel Gromada in Koszalin. Anmeldungen nehmen wir telefonisch oder per E-Mail entgegen."
+  pl: "Zapraszamy na **IMPREZĘ SYLWESTROWĄ** do Restauracji ARKA w Hotelu Gromada w Koszalinie. Zapisy trwają: zadzwoń albo napisz e-mail."
+  en: "Join us for our **NEW YEAR'S EVE PARTY** at ARKA Restaurant in Hotel Gromada, Koszalin. Bookings are open: call us or send an e-mail."
+  de: "Feiern Sie mit uns die **SILVESTERPARTY** im Restaurant ARKA im Hotel Gromada in Koszalin. Anmeldungen nehmen wir telefonisch oder per E-Mail entgegen."
 cena: 550
 jednostka:
   pl: zł / os.
