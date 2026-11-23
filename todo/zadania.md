@@ -17,7 +17,7 @@ Claude odhacza zadania i dopisuje nowe. Stan na 23.11.2026.
 Strona działa pod https://arkakoszalin.pl od 6.11.2026, na razie bez cenników pakietów i listy cateringu. W ich miejscu podstrony proszą o kontakt telefoniczny albo mailowy. Gdy dostaniesz poniższe dane, Claude dopisze je na stronę.
 
 - [x] **Godziny otwarcia**: codziennie 14:00–21:00 (od Ciebie, 7.11.2026). Jeśli się zmienią, napisz Claude i popraw je też w Profilu Firmy w Google.
-- [x] **Menu**: karta „ARKA MENU.pdf” (23.11.2026) jest na stronie w trzech językach, bez cen, z informacją, że aktualne ceny są w restauracji i przez telefon. Jeśli zechcecie pokazać ceny, wyślij Claude cennik (np. zdjęcie karty z cenami). Gdy zmieni się karta, wyślij nową.
+- [x] **Menu**: karta „ARKA MENU.pdf” (23.11.2026) jest na stronie w trzech językach. Każda kategoria ma cenę „od …” (np. „Zupy od 15 zł”, 23.11.2026), a przy menu jest informacja, że ceny poszczególnych dań są w restauracji i przez telefon. Gdy zmienią się ceny „od”, napisz Claude nowe. Jeśli zechcecie pokazać ceny wszystkich dań, wyślij Claude cennik (np. zdjęcie karty z cenami). Gdy zmieni się karta, wyślij nową.
 - [x] **Krótki opis restauracji** na stronie głównej: na start tekst oparty na wizytówce (6.11.2026). Jeśli mama chce napisać coś o kuchni i charakterze lokalu, wyślij Claude 2–3 zdania.
 - [ ] **Oferta i cennik pakietów** dla każdej z czterech ofert: wesela, bankiety, imprezy okolicznościowe, eventy firmowe. Dla każdej oferty potrzebna jest krótka lista tego, co obejmuje (np. menu, dekoracje, napoje), a dla każdego pakietu nazwa, cena (za osobę czy za całość) i to, co zawiera.
 - [ ] **Catering i dania na wynos**: jak zamówić, odbiór czy dowóz, z jakim wyprzedzeniem, lista pozycji z cenami.
@@ -34,17 +34,22 @@ Strona działa pod https://arkakoszalin.pl od 6.11.2026, na razie bez cenników 
   1. Kliknij „Zarządzaj teraz” (albo „Rozpocznij”) i wpisz nazwę **Restauracja ARKA**, bez dopisków typu „Koszalin”.
   2. Jeśli Google podpowie istniejący wpis Restauracji ARKA w Koszalinie, wybierz go i przejmij, zamiast zakładać nowy. Nie wybieraj wpisu hotelu („Hotel Gromada Arka”). Jeśli podpowiedzi nie ma, utwórz nową firmę o tej nazwie.
   3. Rodzaj firmy: lokal, do którego przychodzą klienci (nie sklep internetowy ani firma, która dojeżdża do klientów).
-  4. Kategoria główna: **Restauracja**. Dodatkowe, np. sala bankietowa albo catering, dodasz później z listy Google.
+  4. Kategoria główna: **Restauracja**. Kategorie dodatkowe dodasz po weryfikacji (punkt niżej).
   5. Adres: **ul. Zwycięstwa 20-24, 75-035 Koszalin**. Jeśli Google zapyta, czy to któraś z firm pod tym adresem (np. hotel), odpowiedz, że nie. Pinezkę ustaw na wejściu do restauracji.
   6. Pytanie o obsługę klientów poza lokalem (np. dowóz): na razie „Nie”. Zmienisz to, gdy będzie wiadomo, czy catering dowozi.
   7. Telefon: **+48 601 652 642**, strona: **https://arkakoszalin.pl**.
   8. Potwierdź firmę metodą, którą zaproponuje Google: SMS, telefon, e-mail, pocztówka albo nagranie wideo. Nagranie robi się w restauracji jednym ujęciem, bez montażu: szyld albo wejście z otoczeniem, wnętrze i coś, co pokazuje, że prowadzicie lokal (np. zaplecze, kasa albo otwieranie drzwi kluczem).
-- [ ] Po weryfikacji profilu dodaj:
-  - godziny, te same co na stronie: codziennie 14:00–21:00;
-  - zdjęcia sal i logo;
-  - link do menu: `https://arkakoszalin.pl/menu/` (menu jest na stronie od 23.11.2026);
-  - opis:
-    > Restauracja ARKA działa w Hotelu Gromada w Koszalinie. Prowadzimy restaurację na co dzień, organizujemy wesela, bankiety, imprezy okolicznościowe i eventy firmowe, a także przygotowujemy catering i dania na wynos. Zadbamy o wyjątkową atmosferę i niezapomniane wspomnienia z każdej uroczystości.
+- [ ] Po weryfikacji profilu ustaw go pod hasła „wesela koszalin”, „imprezy okolicznościowe koszalin” i „catering koszalin”. Na mapie nad wynikami Google pokazuje wizytówki firm z pasującymi kategoriami, usługami i opiniami, a nie samą stronę:
+  - **Kategorie dodatkowe** (Edytuj profil → Kategoria firmy → Dodaj kolejną kategorię): wpisz po kolei „sala weselna”, „sala bankietowa”, „catering” i „sala na imprezy” i z podpowiedzi Google wybierz te, które najlepiej pasują. Google podpowiada tylko własne nazwy kategorii, więc wybierz z listy, a nie wpisuj własnych. Kategorią główną zostaje „Restauracja”.
+  - **Usługi** (Edytuj usługi): dodaj „Wesela”, „Imprezy okolicznościowe”, „Bankiety”, „Eventy firmowe” i „Catering”. Przy każdej usłudze wpisz krótki opis, np. „Przyjęcia weselne w salach Restauracji ARKA w Hotelu Gromada w Koszalinie”.
+  - **Godziny**, te same co na stronie: codziennie 14:00–21:00.
+  - **Zdjęcia**: logo, sale, nakryte stoły i słodki bufet. Wszystkie są w `photos_videos/`, a do profilu dodawaj wersje z galerii strony (np. wyprostowane zdjęcie sali). Pierwsze zdjęcie powinno pokazywać salę, a nie logo.
+  - **Linki**: strona `https://arkakoszalin.pl`, menu `https://arkakoszalin.pl/menu/`.
+  - **Opis**:
+    > Restauracja ARKA działa w Hotelu Gromada w Koszalinie. Prowadzimy restaurację na co dzień, organizujemy wesela, imprezy okolicznościowe, bankiety i eventy firmowe w jasnych salach, a także przygotowujemy catering i dania na wynos. Na przyjęcia przygotowujemy dania z naszej kuchni z obsługą kelnerską, słodki bufet, kawę i herbatę oraz nakrycie i dekorację stołów. Zadbamy o wyjątkową atmosferę i niezapomniane wspomnienia z każdej uroczystości.
+  - **Opinie**: po każdym weselu i przyjęciu poproś gości o opinię linkiem z profilu („Poproś o opinie”). Na mapę najmocniej wpływa liczba świeżych opinii, a w ich treści same pojawiają się słowa „wesele” czy „catering”. Nic nie dawaj w zamian za opinię i nie dopisuj opinii sam.
+  - **Posty** (Dodaj aktualizację): wstawiaj w profilu to samo, co w Aktualnościach na stronie, np. relację z przyjęcia ze zdjęciami.
+- [ ] Po najbliższej publikacji, w Search Console („Sprawdź dowolny URL” → „Poproś o zindeksowanie”), zgłoś: `https://arkakoszalin.pl/wesela/`, `https://arkakoszalin.pl/imprezy-okolicznosciowe/` i `https://arkakoszalin.pl/catering/`. Google szybciej zobaczy wtedy nowe nagłówki „… w Koszalinie”.
 - [ ] Wyślij Claude link do profilu w Mapach Google. Podepnie go pod przycisk „Wyznacz trasę” na stronie.
 - [x] **Google Search Console** (search.google.com/search-console), zrobione 7.11.2026:
   1. Kliknij „Dodaj usługę” i wybierz typ „Prefiks URL”. Wpisz `https://arkakoszalin.pl/` i kliknij „Dalej”.
@@ -62,6 +67,11 @@ Strona działa pod https://arkakoszalin.pl od 6.11.2026, na razie bez cenników 
 
 - [ ] Około 14.11.2026 sprawdź w Search Console, ile stron Google już zaindeksował (punkt A w sekcji „Jak sprawdzać pozycjonowanie” na końcu pliku).
 - [x] Adresy `http://arkakoszalin.pl` i `https://www.arkakoszalin.pl` przekierowują na `https://arkakoszalin.pl` (Claude sprawdził 6.11.2026).
+
+## Sylwester 2026/2027
+
+- [ ] Gdy skończą się miejsca albo zmieni się cena lub program, napisz Claude. Teraz strona główna pisze „zapisy trwają”, a Google dostaje informację, że bilety są dostępne. Po 31.12.2026 reklama zniknie ze strony sama.
+- [ ] (nieobowiązkowe) Gdy założysz Profil Firmy w Google, dodaj w nim post o Sylwestrze (Dodaj aktualizację → Wydarzenie) z tymi samymi danymi co na stronie.
 
 ## Na stałe
 

@@ -1,13 +1,15 @@
 ---
+import { Image } from 'astro:assets';
 import Cena from '../components/Cena.astro';
 import KontaktCta from '../components/KontaktCta.astro';
 import NaglowekStrony from '../components/NaglowekStrony.astro';
 import Ornament from '../components/Ornament.astro';
 import Tekst from '../components/Tekst.astro';
 import Uklad from '../layouts/Uklad.astro';
+import bufet from '../assets/zdjecia/bufet-ciasta.jpg';
 import { trasy } from '../i18n/trasy';
 import { ui, type Jezyk } from '../i18n/ui';
-import { catering, strona } from '../lib/tresci';
+import { catering, jestMenu, strona, zdjeciaGalerii } from '../lib/tresci';
 
 interface Props {
   jezyk: Jezyk;
@@ -17,10 +19,48 @@ const { jezyk } = Astro.props;
 const t = ui[jezyk];
 const s = await strona('catering');
 const c = await catering();
+const pokazMenu = await jestMenu();
+// Opis zdjęcia słodkiego bufetu bierzemy z galerii, żeby nie powtarzać go w dwóch miejscach.
+const opisBufetu = (await zdjeciaGalerii())
+  .flatMap((m) => m.zdjecia)
+  .find((z) => z.zdjecie.src === bufet.src)?.opis[jezyk];
 ---
 
 <Uklad jezyk={jezyk} tytul={s.tytul[jezyk]} opis={s.opisSeo[jezyk]} alternatywy={trasy.catering}>
   <NaglowekStrony nadtytul={t.catering} tytul={s.tytul[jezyk]} wstep={c.wstep[jezyk]} klip="przekaski" />
+
+  {
+    s.tresc && (
+      <section class="sekcja">
+        <div class="kontener dwie-kolumny">
+          <div class="pojaw">
+            <h2>{t.cateringTytul}</h2>
+            <Ornament doLewej />
+            {s.tresc.map((akapit) => (
+              <p>
+                <Tekst wartosc={akapit[jezyk]} />
+              </p>
+            ))}
+            <p class="linki-pod-tekstem">
+              {pokazMenu && (
+                <a class="link-strzalka" href={trasy.menu[jezyk]}>
+                  {t.zobaczMenu}
+                </a>
+              )}
+              <a class="link-strzalka" href={trasy.galeria[jezyk]}>
+                {t.zobaczGalerie}
+              </a>
+            </p>
+          </div>
+          <figure class="ramka pojaw">
+            <div class="ramka__obraz">
+              <Image src={bufet} alt={opisBufetu ?? ''} widths={[600, 900]} sizes="(min-width: 56rem) 50vw, 100vw" />
+            </div>
+          </figure>
+        </div>
+      </section>
+    )
+  }
 
   {
     (c.zasady.length > 0 || c.pozycje.length > 0) && (

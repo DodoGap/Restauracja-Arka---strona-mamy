@@ -1,4 +1,4 @@
-# Kategoria menu z karty „ARKA MENU.pdf” (2026-11-23). Menu jest bez cen (pozycja bez pola „cena”).
+# Kategoria menu z karty „ARKA MENU.pdf” (2026-11-23). Ceny dań nie są podane (pozycja bez pola „cena”).
 # Format i kolejność kategorii: README.md („Menu, oferta przyjęć, catering, kontakt”).
 kolejnosc: 5
 nazwa:
@@ -9,6 +9,8 @@ opis:
   pl: Porcja 300 g
   en: Portion 300 g
   de: Portion 300 g
+# cena najtańszego dania kategorii, na stronie „od … zł” (podana 2026-11-23)
+cenaOd: 32
 pozycje:
   - nazwa:
       pl: Insalata Greca / Sałatka grecka

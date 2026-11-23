@@ -1,4 +1,4 @@
-# Kategoria menu z karty „ARKA MENU.pdf” (2026-11-23). Menu jest bez cen (pozycja bez pola „cena”).
+# Kategoria menu z karty „ARKA MENU.pdf” (2026-11-23). Ceny dań nie są podane (pozycja bez pola „cena”).
 # Porcja „200 g / 150 g / 100 g” jest przepisana z karty bez zmian. Format: README.md.
 kolejnosc: 3
 nazwa:
@@ -9,6 +9,8 @@ opis:
   pl: W zestawie do każdego dania frytki lub ziemniaki i surówka. Porcja 200 g / 150 g / 100 g.
   en: Each dish is served with French fries or potatoes and a salad. Portion 200 g / 150 g / 100 g.
   de: Zu jedem Gericht gehören Pommes frites oder Kartoffeln sowie ein Salat. Portion 200 g / 150 g / 100 g.
+# cena najtańszego dania kategorii, na stronie „od … zł” (podana 2026-11-23)
+cenaOd: 38
 pozycje:
   - nazwa:
       pl: Dorsz filet smażony

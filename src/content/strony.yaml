@@ -34,6 +34,16 @@ glowna:
       pl: Zadbamy o wyjątkową atmosferę i niezapomniane wspomnienia z każdej uroczystości
       en: We will take care of a unique atmosphere and unforgettable memories of every celebration
       de: Wir sorgen für eine einzigartige Atmosphäre und unvergessliche Erinnerungen an jede Feier
+    # Wspólny opis na podstronach ofert przyjęć (sekcja „Sale i obsługa”). Tylko fakty: zdjęcia sal w galerii
+    # i usługi, które ARKA przygotowała na przyjęciu z listopada 2026 (potwierdzone przez użytkownika).
+    saleOpis:
+      pl: Sale Restauracji ARKA w Hotelu Gromada w Koszalinie są jasne, z białymi kolumnami, a pod przeszklonym dachem wisi dekoracja z białych kwiatów. Stoły ustawiamy w długie rzędy albo jako stoły okrągłe. Na zdjęciach w galerii są m.in. nakrycia w bieli i zieleni oraz w bieli i złocie.
+      en: The halls of ARKA Restaurant at Hotel Gromada in Koszalin are bright, with white columns and a decoration of white flowers hanging under the glass roof. We set the tables in long rows or as round tables. The photos in our gallery show, among others, settings in white and green and in white and gold.
+      de: Die Säle des Restaurants ARKA im Hotel Gromada in Koszalin sind hell, mit weißen Säulen und einer Dekoration aus weißen Blumen unter dem Glasdach. Die Tische stellen wir in langen Reihen oder als runde Tische auf. Die Fotos in unserer Galerie zeigen unter anderem Gedecke in Weiß und Grün sowie in Weiß und Gold.
+    obslugaOpis:
+      pl: Na przyjęcia przygotowujemy dania z naszej kuchni z obsługą kelnerską, słodki bufet, kawę i herbatę oraz nakrycie i dekorację stołów.
+      en: For receptions we prepare dishes from our kitchen with table service, a dessert buffet, coffee and tea, and the table settings and decorations.
+      de: Für Feiern bereiten wir Gerichte aus unserer Küche mit Service am Tisch, ein Dessertbuffet, Kaffee und Tee sowie das Eindecken und die Dekoration der Tische vor.
     kontaktOpis:
       pl: Termin, liczbę gości i szczegóły przyjęcia najlepiej omówić bezpośrednio.
       en: The best way to discuss the date, number of guests and details of your event is to contact us directly.
@@ -55,14 +65,26 @@ menu:
     de: Suppen, Mittags- und Fischgerichte, Pasta, Salate, Pierogi, Pfannkuchen und Crêpes sowie Kindergerichte.
 
 catering:
+  # Tytuł z miastem to nagłówek podstrony i tytuł w Google (ustalenie z 2026-11-23); w menu nawigacji jest krótkie „Catering”.
   tytul:
-    pl: Catering i dania na wynos
-    en: Catering and takeaway
-    de: Catering und Speisen zum Mitnehmen
+    pl: Catering i dania na wynos w Koszalinie
+    en: Catering and takeaway in Koszalin
+    de: Catering und Speisen zum Mitnehmen in Koszalin
   opisSeo:
-    pl: Catering i dania na wynos z Restauracji ARKA w Koszalinie.
-    en: Catering and takeaway dishes from ARKA Restaurant in Koszalin.
-    de: Catering und Speisen zum Mitnehmen vom Restaurant ARKA in Koszalin.
+    pl: "Catering i dania na wynos w Koszalinie z kuchni Restauracji ARKA w Hotelu Gromada. Na przyjęcia: dania z obsługą kelnerską, słodki bufet, kawa i herbata."
+    en: "Catering and takeaway in Koszalin from the kitchen of ARKA Restaurant at Hotel Gromada. For receptions: dishes with table service, a dessert buffet, coffee and tea."
+    de: "Catering und Speisen zum Mitnehmen in Koszalin aus der Küche des Restaurants ARKA im Hotel Gromada. Für Feiern: Gerichte mit Service am Tisch, Dessertbuffet, Kaffee und Tee."
+  # Tylko fakty: adres i usługi z przyjęcia z listopada 2026. Zasady zamówień, odbiór i dowóz są w catering.yaml, gdy restauracja je poda.
+  tresc:
+    - pl: Catering i dania na wynos przygotowuje kuchnia Restauracji ARKA w Hotelu Gromada w Koszalinie.
+      en: Catering and takeaway dishes are prepared by the kitchen of ARKA Restaurant at Hotel Gromada in Koszalin.
+      de: Catering und Speisen zum Mitnehmen bereitet die Küche des Restaurants ARKA im Hotel Gromada in Koszalin zu.
+    - pl: Na przyjęcia w naszych salach przygotowujemy dania z obsługą kelnerską, słodki bufet z ciastami i tartaletkami, kawę i herbatę oraz nakrycie i dekorację stołów.
+      en: For receptions in our halls we prepare dishes with table service, a dessert buffet with cakes and tartlets, coffee and tea, and the table settings and decorations.
+      de: Für Feiern in unseren Sälen bereiten wir Gerichte mit Service am Tisch, ein Dessertbuffet mit Kuchen und Törtchen, Kaffee und Tee sowie das Eindecken und die Dekoration der Tische vor.
+    - pl: Co przygotujemy na wynos albo na Twoje przyjęcie, jak zamówić i jak odebrać zamówienie, ustalisz z nami telefonicznie lub e-mailem.
+      en: What we can prepare for takeaway or for your reception, how to order and how to collect your order can be arranged with us by phone or e-mail.
+      de: Was wir zum Mitnehmen oder für Ihre Feier zubereiten, wie Sie bestellen und wie Sie Ihre Bestellung abholen, besprechen Sie mit uns telefonisch oder per E-Mail.
 
 galeria:
   tytul:

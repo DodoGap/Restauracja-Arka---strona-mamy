@@ -1,4 +1,6 @@
 ---
+import { getImage } from 'astro:assets';
+import Cena from '../components/Cena.astro';
 import KartaPrzyjecia from '../components/KartaPrzyjecia.astro';
 import GodzinyOtwarcia from '../components/GodzinyOtwarcia.astro';
 import Ornament from '../components/Ornament.astro';
@@ -10,6 +12,9 @@ import Uklad from '../layouts/Uklad.astro';
 import zastawa from '../assets/zdjecia/zastawa-zblizenie.jpg';
 import stolWeselny from '../assets/zdjecia/stol-weselny.jpg';
 import salaOkragleStoly from '../assets/zdjecia/sala-okragle-stoly.jpg';
+import stolRoze from '../assets/zdjecia/stol-roze.jpg';
+import stolyKolumny from '../assets/zdjecia/stoly-kolumny.jpg';
+import bufetCiasta from '../assets/zdjecia/bufet-ciasta.jpg';
 import { trasaAktualnosci, trasy } from '../i18n/trasy';
 import { ui, type Jezyk } from '../i18n/ui';
 import { klipy } from '../lib/klipy';
@@ -17,11 +22,13 @@ import {
   aktualnosci,
   catering,
   formatujDate,
+  formatujGodzine,
   jestMenu,
   kontakt,
   przyjecia,
   strona,
   telefonLink,
+  wydarzenieNaGlownej,
 } from '../lib/tresci';
 
 interface Props {
@@ -41,12 +48,77 @@ const oferty = await przyjecia();
 const ofertaCateringu = await catering();
 const najnowsze = (await aktualnosci()).slice(0, 3);
 const pokazMenu = await jestMenu();
+
+// Wydarzenie reklamowane zamiast zwykłego nagłówka (src/content/wydarzenia/), np. Sylwester.
+const w = await wydarzenieNaGlownej();
+const adres = (sciezka: string) => new URL(sciezka, Astro.site).href;
+const terminWydarzenia = w
+  ? `${formatujDate(w.poczatek, jezyk)} · ${t.godzinaOd.replace('{godzina}', formatujGodzine(w.poczatek, jezyk))}`
+  : '';
+// Dane dla Google (schema.org Event): tylko fakty z pliku wydarzenia i z kontakt.yaml.
+const daneWydarzenia = w && {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: w.tytul[jezyk],
+  description: w.opis[jezyk],
+  startDate: w.poczatek.toISOString(),
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  image: [adres((await getImage({ src: stolRoze, width: 1200, format: 'jpg' })).src)],
+  location: {
+    '@type': 'Place',
+    name: k.adres.nazwa[jezyk],
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: k.adres.ulica,
+      postalCode: k.adres.kod,
+      addressLocality: k.adres.miasto,
+      addressCountry: 'PL',
+    },
+  },
+  offers: w.cena !== null && {
+    '@type': 'Offer',
+    price: w.cena,
+    priceCurrency: 'PLN',
+    availability: 'https://schema.org/InStock',
+    url: adres(`${trasy.glowna[jezyk]}#wydarzenie`),
+  },
+  organizer: { '@type': 'Restaurant', name: ui.pl.nazwa, url: adres(trasy.glowna.pl) },
+};
 ---
 
 <Uklad jezyk={jezyk} tytul={s.tytul[jezyk]} opis={s.opisSeo[jezyk]} alternatywy={trasy.glowna}>
-  <section class="bohater">
-    <PokazZdjec zdjecia={[zastawa, stolWeselny, salaOkragleStoly]} />
-    <div class="bohater__tresc kontener">
+  <section class:list={['bohater', { 'bohater--wydarzenie': w }]}>
+    {/* Przy wydarzeniu w tle są złote nakrycia i słodki bufet z listopadowego przyjęcia, żeby reklama odróżniała
+        się od zwykłej strony. Bez sala-dlugie-stoly.jpg: w pełnej szerokości zbyt wyraźnie widać na nim DJ-a. */}
+    <PokazZdjec zdjecia={w ? [stolRoze, stolyKolumny, bufetCiasta] : [zastawa, stolWeselny, salaOkragleStoly]} />
+    {
+      w && (
+        <div class="bohater__tresc kontener" data-reklama-do={w.reklamaDo.toISOString()}>
+          <p class="nadtytul nadtytul--jasny odznaka">{w.nadtytul[jezyk]}</p>
+          <h1>{w.tytul[jezyk]}</h1>
+          <Ornament jasny />
+          <p class="bohater__lead">
+            {terminWydarzenia}
+            {w.cena !== null && (
+              <>
+                {' · '}
+                <Cena cena={w.cena} jednostka={w.jednostka[jezyk]} jezyk={jezyk} />
+              </>
+            )}
+          </p>
+          <div class="przyciski przyciski--srodek">
+            <a class="przycisk przycisk--zloty" href={telefonLink(k.telefon)}>
+              {t.zadzwon}: {k.telefon}
+            </a>
+            <a class="przycisk przycisk--obrys-jasny" href="#wydarzenie">
+              {t.szczegolyICena}
+            </a>
+          </div>
+        </div>
+      )
+    }
+    <div class="bohater__tresc kontener" data-zwykly-naglowek hidden={Boolean(w)}>
       <p class="nadtytul nadtytul--jasny">{tekst('heroNadtytul')}</p>
       <h1>{tekst('heroTytul')}</h1>
       <Ornament jasny />
@@ -63,6 +135,44 @@ const pokazMenu = await jestMenu();
       </div>
     </div>
   </section>
+
+  {
+    w && (
+      <section class="sekcja wydarzenie" id="wydarzenie" data-reklama-do={w.reklamaDo.toISOString()}>
+        <div class="kontener">
+          <div class="naglowek-sekcji pojaw">
+            <p class="nadtytul gwiazdki">{w.nadtytul[jezyk]}</p>
+            <h2>{t.wCenie}</h2>
+            <Ornament jasny />
+            <p>{w.opis[jezyk]}</p>
+          </div>
+          <article class="pakiet wydarzenie__karta pojaw">
+            <h3>{w.tytul[jezyk]}</h3>
+            {w.cena !== null && (
+              <p class="pakiet__cena">
+                <Cena cena={w.cena} jednostka={w.jednostka[jezyk]} jezyk={jezyk} />
+              </p>
+            )}
+            <p class="wydarzenie__termin">{terminWydarzenia}</p>
+            <ul class="lista-romby">
+              {w.zawiera.map((pozycja) => (
+                <li>{pozycja[jezyk]}</li>
+              ))}
+            </ul>
+          </article>
+          <div class="przyciski przyciski--srodek pojaw">
+            <a class="przycisk przycisk--zloty" href={telefonLink(k.telefon)}>
+              {t.zadzwon}: {k.telefon}
+            </a>
+            <a class="przycisk przycisk--obrys-jasny" href={`mailto:${k.email}`}>
+              {t.napisz}
+            </a>
+          </div>
+        </div>
+        <script type="application/ld+json" set:html={JSON.stringify(daneWydarzenia)} />
+      </section>
+    )
+  }
 
   <section class="sekcja">
     <div class="kontener dwie-kolumny">
@@ -177,4 +287,21 @@ const pokazMenu = await jestMenu();
       <a class="przycisk przycisk--obrys-jasny" href={`mailto:${k.email}`}>{t.napisz}</a>
     </div>
   </PasWideo>
+
+  {
+    w && (
+      <script is:inline>
+        // Po chwili „reklamaDo” chowa reklamę wydarzenia i przywraca zwykły nagłówek strony głównej,
+        // nawet jeśli strony nikt jeszcze nie opublikował od nowa.
+        document.querySelectorAll('[data-reklama-do]').forEach(function (element) {
+          if (Date.now() < Date.parse(element.getAttribute('data-reklama-do'))) return;
+          element.hidden = true;
+          var zwykly = document.querySelector('[data-zwykly-naglowek]');
+          if (zwykly) zwykly.hidden = false;
+          var bohater = document.querySelector('.bohater--wydarzenie');
+          if (bohater) bohater.classList.remove('bohater--wydarzenie');
+        });
+      </script>
+    )
+  }
 </Uklad>

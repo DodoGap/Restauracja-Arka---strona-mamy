@@ -1,0 +1,33 @@
+# Wersje strony
+
+Jedna wersja to jedna sesja zmian. Każda ma w gicie znacznik (tag) `v1`, `v2`… i opis poniżej. Najnowsza jest na górze.
+
+## Jak wrócić do starszej wersji
+
+Najprościej napisz Claude, np. „wróć do wersji 1”. Claude:
+
+1. przywraca pliki z tej wersji jako nowy commit: `git revert --no-commit v1..HEAD`, a potem `git commit`. Historia zostaje cała, więc później można wrócić też do nowszej wersji;
+2. buduje stronę i pokazuje ją lokalnie (`npm run build`, `npm run preview`);
+3. po Twojej akceptacji publikuje ją (`npm run deploy`). Skrypt publikacji wgra zmienione pliki i usunie z serwera te, których w tej wersji nie było;
+4. oznacza wynik jako kolejną wersję (np. `v3` z treścią `v1`) i dopisuje ją tutaj.
+
+Samo podejrzenie starej wersji, bez zmieniania czegokolwiek: `git switch --detach v1`, `npm run build`, `npm run preview`, a na koniec powrót przez `git switch main`.
+
+## v2 – 23.11.2026
+
+- Galeria podzielona na miesiące, z 4 nowymi zdjęciami z listopadowego przyjęcia (jedno wyprostowane).
+- Pierwsza aktualność: relacja z listopadowego przyjęcia w bieli i złocie.
+- Menu z karty restauracji, z cenami „od …” dla każdej kategorii i kartą w PDF do pobrania.
+- Niemiecka wersja całej strony (`/de/`) i przełącznik trzech języków.
+- Wektorowe logo zamiast wyciętego z wizytówki, nowe ikonki strony.
+- Podstrony pod Google: nagłówki „… w Koszalinie”, sekcja „Sale i obsługa”, nowa treść podstrony Catering.
+- Reklama Sylwestra 2026/2027 na stronie głównej. Znika sama po 31.12.2026.
+- `archiwum/` na przetworzone pliki z `input/`, w `dokumenty/` pusty wzór listy rezerwacji na Sylwestra.
+
+## v1 – 6–7.11.2026
+
+- Pierwsza publikacja pod https://arkakoszalin.pl (6.11.2026). Wersja polska i angielska.
+- Strona główna, cztery podstrony przyjęć (wesela, bankiety, imprezy okolicznościowe, eventy firmowe) bez cenników, z prośbą o kontakt, i catering bez oferty.
+- Galeria z 4 zdjęciami sal i 4 klipami wideo, pusta lista aktualności, kontakt z godzinami otwarcia.
+- Logo wycięte z wizytówki, potwierdzenie strony w Google Search Console (7.11.2026).
+- Tag `v1` wskazuje commit `e6c25e7` z 7.11.2026.

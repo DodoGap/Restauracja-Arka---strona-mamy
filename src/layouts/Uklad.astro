@@ -21,7 +21,12 @@ interface Props {
 }
 
 const { jezyk, tytul, opis, alternatywy } = Astro.props;
-const pelnyTytul = tytul.includes('ARKA') ? tytul : `${tytul} – ${ui[jezyk].nazwa} Koszalin`;
+// Tytuł w karcie przeglądarki i w Google: „Wesela w Koszalinie – Restauracja ARKA”, bez podwójnego „Koszalin”.
+const pelnyTytul = tytul.includes('ARKA')
+  ? tytul
+  : tytul.includes('Koszalin')
+    ? `${tytul} – ${ui[jezyk].nazwa}`
+    : `${tytul} – ${ui[jezyk].nazwa} Koszalin`;
 const adres = (sciezka: string) => new URL(sciezka, Astro.site).href;
 const obrazUdostepniania = await getImage({ src: zdjecieUdostepniania, width: 1200, format: 'jpg' });
 ---

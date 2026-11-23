@@ -1,10 +1,12 @@
-# Kategoria menu z karty „ARKA MENU.pdf” (2026-11-23). Menu jest bez cen (pozycja bez pola „cena”).
+# Kategoria menu z karty „ARKA MENU.pdf” (2026-11-23). Ceny dań nie są podane (pozycja bez pola „cena”).
 # Opis farszu pierogów ruskich pochodzi z niemieckiej i angielskiej wersji karty. Format: README.md.
 kolejnosc: 6
 nazwa:
   pl: Pierogi
   en: Pierogi (dumplings)
   de: Pierogi (Teigtaschen)
+# cena najtańszego dania kategorii, na stronie „od … zł” (podana 2026-11-23)
+cenaOd: 28
 pozycje:
   - nazwa:
       pl: Pierogi ruskie podawane z cebulką

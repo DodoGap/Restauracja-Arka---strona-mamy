@@ -115,6 +115,22 @@ export function formatujRozmiar(bajty: number, jezyk: Jezyk): string {
   return `${new Intl.NumberFormat(locale[jezyk], { maximumFractionDigits: 1 }).format(bajty / 1024 / 1024)} MB`;
 }
 
+// Wydarzenie do reklamy na stronie głównej: najbliższe z src/content/wydarzenia/, którego reklama
+// jeszcze trwa w chwili buildu (po „reklamaDo” chowa je też skrypt na stronie głównej).
+export async function wydarzenieNaGlownej() {
+  const teraz = Date.now();
+  return (await getCollection('wydarzenia'))
+    .filter((w) => w.data.reklamaDo.getTime() > teraz)
+    .sort((a, b) => a.data.poczatek.getTime() - b.data.poczatek.getTime())[0]?.data;
+}
+
+// Godzina w czasie polskim, np. „19:00”, niezależnie od strefy czasowej komputera, na którym jest build.
+export function formatujGodzine(data: Date, jezyk: Jezyk): string {
+  return new Intl.DateTimeFormat(locale[jezyk], { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Warsaw' }).format(
+    data,
+  );
+}
+
 export function formatujLiczbe(liczba: number, jezyk: Jezyk): string {
   return new Intl.NumberFormat(locale[jezyk]).format(liczba);
 }

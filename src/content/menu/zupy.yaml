@@ -1,4 +1,4 @@
-# Kategoria menu z karty „ARKA MENU.pdf” (2026-11-23). Menu jest bez cen (pozycja bez pola „cena”).
+# Kategoria menu z karty „ARKA MENU.pdf” (2026-11-23). Ceny dań nie są podane (pozycja bez pola „cena”).
 # Format i kolejność kategorii: README.md („Menu, oferta przyjęć, catering, kontakt”).
 kolejnosc: 1
 nazwa:
@@ -9,6 +9,8 @@ opis:
   pl: Porcja 350 ml
   en: Portion 350 ml
   de: Portion 350 ml
+# cena najtańszego dania kategorii, na stronie „od … zł” (podana 2026-11-23)
+cenaOd: 15
 pozycje:
   - nazwa:
       pl: Rosół

@@ -27,18 +27,22 @@ const strony = defineCollection({
     tytul: tekst,
     opisSeo: tekst,
     wstep: tekst.optional(),
+    // akapity treści pod nagłówkiem strony (np. na podstronie Catering)
+    tresc: z.array(tekst).optional(),
     sekcje: z.record(z.string(), tekst).optional(),
   }),
 });
 
-// Kategoria menu: „opis” to np. porcja i dodatki do wszystkich dań kategorii. Pozycja bez pola „cena”
-// nie ma ceny na stronie (menu jest bez cen od 2026-11-23), a „cena: null” oznacza cenę do uzupełnienia.
+// Kategoria menu: „opis” to np. porcja i dodatki do wszystkich dań kategorii, a „cenaOd” to cena
+// najtańszego dania kategorii („od 15 zł” pod nagłówkiem). Pozycja bez pola „cena” nie ma ceny na stronie
+// (ceny pojedynczych dań nie są podane od 2026-11-23), a „cena: null” / „cenaOd: null” to cena do uzupełnienia.
 const menu = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/menu' }),
   schema: z.object({
     kolejnosc: z.number(),
     nazwa: tekst,
     opis: tekst.optional(),
+    cenaOd: cena.optional(),
     pozycje: z.array(z.object({ nazwa: tekst, opis: tekst.optional(), cena: cena.optional() })),
   }),
 });
@@ -48,7 +52,9 @@ const przyjecia = defineCollection({
   schema: ({ image }) =>
     z.object({
       kolejnosc: z.number(),
+      // tytul: krótka nazwa do nawigacji, stopki i kart; naglowek: nagłówek podstrony i tytuł w Google
       tytul: tekst,
+      naglowek: tekst.optional(),
       opisSeo: tekst,
       zajawka: tekst,
       wstep: tekst,
@@ -98,6 +104,22 @@ const galeria = defineCollection({
     }),
 });
 
+// Wydarzenie reklamowane na stronie głównej (np. Sylwester): zastępuje zwykły nagłówek i ma sekcję
+// z ceną i tym, co jest w cenie. Reklama znika po chwili „reklamaDo” (przy buildzie i w przeglądarce).
+const wydarzenia = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/wydarzenia' }),
+  schema: z.object({
+    poczatek: z.coerce.date(),
+    reklamaDo: z.coerce.date(),
+    nadtytul: tekst,
+    tytul: tekst,
+    opis: tekst,
+    cena,
+    jednostka: tekst,
+    zawiera: z.array(tekst),
+  }),
+});
+
 const aktualnosci = defineCollection({
   loader: glob({ pattern: '{pl,en,de}/*.md', base: './src/content/aktualnosci' }),
   schema: z.object({
@@ -107,4 +129,4 @@ const aktualnosci = defineCollection({
   }),
 });
 
-export const collections = { kontakt, strony, menu, przyjecia, catering, galeria, aktualnosci };
+export const collections = { kontakt, strony, menu, przyjecia, catering, galeria, wydarzenia, aktualnosci };

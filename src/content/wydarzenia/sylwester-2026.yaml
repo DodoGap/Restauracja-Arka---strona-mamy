@@ -1,0 +1,52 @@
+# Sylwester 2026/2027: reklama na stronie głównej (nagłówek i sekcja „Co jest w cenie”).
+# Fakty od użytkownika z 2026-11-23. Nie dopisuj niczego, czego restauracja nie podała (np. godziny
+# zakończenia, muzyki, sali). Reklama znika po „reklamaDo”: przy buildzie i w przeglądarce.
+poczatek: 2026-12-31T19:00:00+01:00
+reklamaDo: 2027-01-01T00:00:00+01:00
+nadtytul:
+  pl: Sylwester 2026/2027 · zapisy trwają
+  en: New Year's Eve 2026/2027 · bookings open
+  de: Silvester 2026/2027 · Anmeldung läuft
+#   to twarda spacja: jednoliterowe „w” nie zostaje samo na końcu linii.
+tytul:
+  pl: "Sylwester w Restauracji ARKA"
+  en: New Year's Eve at ARKA Restaurant
+  de: Silvester im Restaurant ARKA
+opis:
+  pl: "Zapraszamy na imprezę sylwestrową do Restauracji ARKA w Hotelu Gromada w Koszalinie. Zapisy trwają: zadzwoń albo napisz e-mail."
+  en: "Join us for our New Year's Eve party at ARKA Restaurant in Hotel Gromada, Koszalin. Bookings are open: call us or send an e-mail."
+  de: "Feiern Sie Silvester mit uns im Restaurant ARKA im Hotel Gromada in Koszalin. Anmeldungen nehmen wir telefonisch oder per E-Mail entgegen."
+cena: 550
+jednostka:
+  pl: zł / os.
+  en: PLN / person
+  de: zł / Person
+zawiera:
+  - pl: Lampka szampana
+    en: A glass of sparkling wine
+    de: Ein Glas Sekt
+  # „trunku” zamiast „wódki”: łagodniejsze słowo na prośbę użytkownika (2026-11-23)
+  - pl: 0,5 l trunku na parę
+    en: 0.5 l of spirits per couple
+    de: 0,5 l Spirituosen pro Paar
+  - pl: Wino
+    en: Wine
+    de: Wein
+  - pl: Przystawka
+    en: Starter
+    de: Vorspeise
+  - pl: Danie główne
+    en: Main course
+    de: Hauptgericht
+  - pl: 6 dodatkowych dań ciepłych
+    en: 6 additional hot dishes
+    de: 6 weitere warme Gerichte
+  - pl: Stół słodki – 6 rodzajów ciast
+    en: Dessert table – 6 kinds of cake
+    de: Süßer Tisch – 6 Kuchensorten
+  - pl: Stół wiejski
+    en: Rustic Polish country table (stół wiejski)
+    de: Rustikaler polnischer Tisch (stół wiejski)
+  - pl: Stół szwedzki i dania serwowane
+    en: Buffet and served dishes
+    de: Buffet und servierte Gerichte

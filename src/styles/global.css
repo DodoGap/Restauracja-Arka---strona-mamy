@@ -342,6 +342,116 @@ a:hover > .link-strzalka::after {
   transform: translateX(5px);
 }
 
+/* atrybut hidden ma wygrać z display ustawionym klasami (np. ukryty zwykły nagłówek strony głównej) */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- reklama wydarzenia na stronie głównej (np. Sylwester) ----------
+   Ma się wyraźnie odróżniać od reszty strony, ale w jej stylu: butelkowa zieleń, złote ramki
+   i gwiazdki jak w logo („★ ARKA ★”). */
+
+/* nagłówek: zielona nakładka na zdjęcia i podwójna złota rama jak na zaproszeniu */
+.bohater--wydarzenie::after {
+  background: linear-gradient(
+    180deg,
+    rgb(19 42 35 / 0.72) 0%,
+    rgb(19 42 35 / 0.5) 45%,
+    rgb(19 42 35 / 0.85) 100%
+  );
+}
+
+.bohater--wydarzenie::before {
+  content: '';
+  position: absolute;
+  inset: clamp(0.75rem, 2vw, 1.5rem);
+  border: 1px solid rgb(220 199 158 / 0.7);
+  outline: 1px solid rgb(220 199 158 / 0.35);
+  outline-offset: -7px;
+  pointer-events: none;
+}
+
+.bohater--wydarzenie .bohater__lead .cena {
+  font-family: var(--font-naglowki);
+  font-size: 1.15em;
+  font-weight: 600;
+  color: var(--zloto-jasne);
+}
+
+/* złota ramka z gwiazdkami wokół nadtytułu w nagłówku */
+.odznaka {
+  display: inline-block;
+  padding: 0.6em 1.3em;
+  border: 1px solid var(--zloto-jasne);
+}
+
+.odznaka::before,
+.odznaka::after,
+.gwiazdki::before,
+.gwiazdki::after {
+  content: '★';
+  color: var(--zloto-jasne);
+  letter-spacing: 0;
+}
+
+.odznaka::before,
+.gwiazdki::before {
+  margin-right: 0.9em;
+}
+
+.odznaka::after,
+.gwiazdki::after {
+  margin-left: 0.9em;
+}
+
+/* sekcja „Co jest w cenie”: butelkowa zieleń zamiast kremowego tła */
+.wydarzenie {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgb(220 199 158 / 0.14), transparent 70%),
+    linear-gradient(180deg, var(--zielen) 0%, var(--zielen-ciemna) 100%);
+  color: rgb(255 255 255 / 0.88);
+}
+
+.wydarzenie h2 {
+  color: #fff;
+}
+
+.wydarzenie .nadtytul {
+  color: var(--zloto-jasne);
+}
+
+/* biała karta z podwójną złotą ramką w środku */
+.wydarzenie__karta {
+  position: relative;
+  max-width: 34rem;
+  margin: 0 auto 2.5rem;
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.65);
+  color: var(--tekst);
+}
+
+.wydarzenie__karta::before {
+  content: '';
+  position: absolute;
+  inset: 0.65rem;
+  border: 1px solid var(--zloto);
+  outline: 1px solid rgb(164 125 56 / 0.35);
+  outline-offset: -5px;
+  pointer-events: none;
+}
+
+.wydarzenie__termin {
+  margin: -0.5rem 0 1.5rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tekst-cichy);
+}
+
+/* drugi nagłówek w tej samej kolumnie, np. „Oferta i ceny” pod „Sale i obsługa” */
+.odstep-gora {
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+}
+
 .link-wstecz {
   display: inline-block;
   margin-bottom: 2rem;
@@ -881,10 +991,18 @@ a:hover > .link-strzalka::after {
   box-shadow: var(--cien);
 }
 
-.ramka__obraz video {
+.ramka__obraz video,
+.ramka__obraz img {
   width: 100%;
+  height: auto; /* <img> z Astro ma atrybut height, który bez tego wymusza pełną wysokość zdjęcia */
   aspect-ratio: 16 / 9;
   object-fit: cover;
+}
+
+.linki-pod-tekstem {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 2rem;
 }
 
 .ramka figcaption {
@@ -1021,6 +1139,25 @@ a:hover > .link-strzalka::after {
   font-size: 1rem;
   font-style: italic;
   color: var(--tekst-cichy);
+}
+
+/* cena najtańszego dania kategorii („od 15 zł”) */
+.menu-kategoria__cena {
+  margin: -0.5rem auto 1.25rem;
+  font-size: 1.05rem;
+  color: var(--tekst-cichy);
+}
+
+.menu-kategoria__opis + .menu-kategoria__cena {
+  margin-top: -0.75rem;
+}
+
+.menu-kategoria__cena .cena {
+  font-family: var(--font-naglowki);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--zloto-ciemne);
+  white-space: nowrap;
 }
 
 .menu-lista {

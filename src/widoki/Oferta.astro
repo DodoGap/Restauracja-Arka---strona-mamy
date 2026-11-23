@@ -9,10 +9,10 @@ import Ornament from '../components/Ornament.astro';
 import Tekst from '../components/Tekst.astro';
 import Wideo from '../components/Wideo.astro';
 import Uklad from '../layouts/Uklad.astro';
-import { trasaPrzyjecia } from '../i18n/trasy';
+import { trasaPrzyjecia, trasy } from '../i18n/trasy';
 import { ui, type Jezyk } from '../i18n/ui';
 import { klipy } from '../lib/klipy';
-import { przyjecia } from '../lib/tresci';
+import { przyjecia, sekcja } from '../lib/tresci';
 
 interface Props {
   jezyk: Jezyk;
@@ -26,15 +26,26 @@ const oferta = oferty.find((o) => o.id === id);
 if (!oferta) throw new Error(`Brak oferty „${id}” w src/content/przyjecia/.`);
 const d = oferta.data;
 const pozostale = oferty.filter((o) => o.id !== id);
+// Nagłówek podstrony i tytuł w Google, np. „Wesela w Koszalinie”; krótki `tytul` zostaje w nawigacji.
+const naglowek = (d.naglowek ?? d.tytul)[jezyk];
+// Wspólny opis sal i obsługi dla wszystkich ofert (src/content/strony.yaml, glowna → sekcje).
+const saleOpis = await sekcja('glowna', 'saleOpis', jezyk);
+const obslugaOpis = await sekcja('glowna', 'obslugaOpis', jezyk);
 ---
 
-<Uklad jezyk={jezyk} tytul={d.tytul[jezyk]} opis={d.opisSeo[jezyk]} alternatywy={trasaPrzyjecia(id)}>
-  <NaglowekStrony nadtytul={t.przyjecia} tytul={d.tytul[jezyk]} wstep={d.wstep[jezyk]} zdjecie={d.zdjecie} />
+<Uklad jezyk={jezyk} tytul={naglowek} opis={d.opisSeo[jezyk]} alternatywy={trasaPrzyjecia(id)}>
+  <NaglowekStrony nadtytul={t.przyjecia} tytul={naglowek} wstep={d.wstep[jezyk]} zdjecie={d.zdjecie} />
 
   <section class="sekcja">
     <div class="kontener dwie-kolumny">
       <div class="pojaw">
-        <h2>{d.oferta.length === 0 ? t.ofertaICeny : t.coObejmuje}</h2>
+        <h2>{t.saleTytul}</h2>
+        <Ornament doLewej />
+        <p>{saleOpis}</p>
+        <p>{obslugaOpis}</p>
+        <p><a class="link-strzalka" href={trasy.galeria[jezyk]}>{t.zobaczGalerie}</a></p>
+
+        <h2 class="odstep-gora">{d.oferta.length === 0 ? t.ofertaICeny : t.coObejmuje}</h2>
         <Ornament doLewej />
         {
           d.oferta.length === 0 ? (

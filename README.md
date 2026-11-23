@@ -4,7 +4,7 @@ Strona internetowa restauracji **ARKA** w hotelu **Gromada** w Koszalinie. Pokaz
 
 Adres strony: **arkakoszalin.pl** (domena kupiona, hosting w seohost.pl).
 
-> **Stan projektu (23.11.2026):** wersja 1 jest opublikowana pod https://arkakoszalin.pl od 6.11.2026. 23.11.2026 doszły i zostały opublikowane: menu z karty restauracji (bez cen, z informacją, że aktualne ceny są w restauracji i przez telefon, oraz z kartą w PDF do pobrania), niemiecka wersja całej strony, wektorowe logo, pierwsza aktualność i podział galerii na miesiące. Cenników pakietów i listy cateringu nadal nie ma, więc w ich miejscu podstrony przyjęć i cateringu proszą o kontakt.
+> **Stan projektu (23.11.2026):** wersja 1 jest opublikowana pod https://arkakoszalin.pl od 6.11.2026. 23.11.2026 doszły i zostały opublikowane: menu z karty restauracji (z kartą w PDF do pobrania), niemiecka wersja całej strony, wektorowe logo, pierwsza aktualność i podział galerii na miesiące. Tego samego dnia przy każdej kategorii menu pojawiła się cena „od …” (np. „Zupy od 15 zł”), jeszcze nieopublikowana. Ceny poszczególnych dań są w restauracji i przez telefon. Cenników pakietów i listy cateringu nadal nie ma, więc w ich miejscu podstrony przyjęć i cateringu proszą o kontakt.
 
 ## Założenia
 
@@ -20,7 +20,7 @@ Adres strony: **arkakoszalin.pl** (domena kupiona, hosting w seohost.pl).
 | Sekcja | Adres PL | Adres EN | Adres DE | Zawartość |
 |---|---|---|---|---|
 | Strona główna | `/` | `/en/` | `/de/` | restauracja i przyjęcia na równi |
-| Menu | `/menu/` | `/en/menu/` | `/de/speisekarte/` | menu restauracji; na razie bez cen, z informacją, gdzie je poznać (adres powstaje dopiero, gdy jest menu) |
+| Menu | `/menu/` | `/en/menu/` | `/de/speisekarte/` | menu restauracji; przy każdej kategorii cena „od …”, a ceny poszczególnych dań w restauracji i przez telefon (adres powstaje dopiero, gdy jest menu) |
 | Wesela | `/wesela/` | `/en/weddings/` | `/de/hochzeiten/` | oferta i cennik pakietów (bez nich: prośba o kontakt) |
 | Bankiety | `/bankiety/` | `/en/banquets/` | `/de/bankette/` | oferta i cennik pakietów (bez nich: prośba o kontakt) |
 | Imprezy okolicznościowe | `/imprezy-okolicznosciowe/` | `/en/celebrations/` | `/de/feierlichkeiten/` | oferta i cennik pakietów (bez nich: prośba o kontakt) |
@@ -52,8 +52,11 @@ npm run deploy:proba  # build + lista plików do wgrania i usunięcia, bez zmian
 
 ```
 todo/zadania.md           zadania dla właściciela strony (dane od mamy, Google, hotel)
+WERSJE.md                 historia wersji strony (tagi gita v1, v2…) i jak wrócić do starszej
+dokumenty/                dokumenty dla restauracji, np. pusty wzór listy rezerwacji na Sylwestra (bez danych gości)
 input/                    tu wrzucasz nowe pliki od restauracji dla Claude (menu, cenniki, zdjęcia)
 archiwum/                 pliki z input/ już przejrzane przez Claude: wykorzystane albo odrzucone
+dokumenty/                dokumenty dla restauracji spoza strony, np. listy do wydruku (Word)
 photos_videos/            oryginalne materiały od restauracji (wizytówka, zdjęcia, filmy, logo)
   logo-arka.svg           wektorowe logo zamienione z „LOGO ARKA RESTAURANT.pdf” (źródło logo i ikonek)
 scripts/
@@ -75,6 +78,7 @@ src/
     przyjecia/            wesela, bankiety, imprezy okolicznościowe, eventy firmowe (YAML)
     catering.yaml         zasady zamówień i oferta cateringu
     galeria.yaml          zdjęcia galerii z miesiącem i opisami
+    wydarzenia/           wydarzenie reklamowane na stronie głównej (np. Sylwester), jeden plik YAML na wydarzenie
     aktualnosci/
       pl/                 aktualności po polsku (Markdown)
       en/                 te same aktualności po angielsku, pod tą samą nazwą pliku
@@ -116,11 +120,11 @@ pozycje:
 
 Schematy w `src/content.config.ts` wymagają wszystkich trzech wersji językowych. Jeśli brakuje tłumaczenia, `npm run build` kończy się błędem, więc strona nie trafi na serwer z lukami w wersji angielskiej ani niemieckiej.
 
-Nową kategorię menu dodaje się jako nowy plik w `src/content/menu/` (np. `zupy.yaml` z polami `kolejnosc`, `nazwa`, `pozycje` i opcjonalnym `opis`), a jej miejsce w menu ustala pole `kolejnosc`. `opis` kategorii mówi, co dotyczy wszystkich jej dań, np. porcja albo dodatki. Pierwsza kategoria włącza menu w całej witrynie: podstronę, link w nawigacji i stopce oraz przycisk na stronie głównej. Menu jest na razie bez cen (decyzja z 23.11.2026), więc pozycje nie mają pola `cena`. Pozycja bez tego pola nie pokazuje ceny, a nad menu pojawia się informacja, że aktualne ceny są w restauracji i pod numerem telefonu. Gdy restauracja zechce pokazać ceny, wystarczy dopisać każdej pozycji `cena: …`.
+Nową kategorię menu dodaje się jako nowy plik w `src/content/menu/` (np. `zupy.yaml` z polami `kolejnosc`, `nazwa`, `pozycje` i opcjonalnym `opis`), a jej miejsce w menu ustala pole `kolejnosc`. `opis` kategorii mówi, co dotyczy wszystkich jej dań, np. porcja albo dodatki. Pierwsza kategoria włącza menu w całej witrynie: podstronę, link w nawigacji i stopce oraz przycisk na stronie głównej. Kategoria może mieć pole `cenaOd` (w złotych, np. `cenaOd: 15`), czyli cenę najtańszego dania. Na stronie widać ją pod nagłówkiem kategorii jako „od 15 zł” (po angielsku „from 15 PLN”, po niemiecku „ab 15 zł”). Od 23.11.2026 każda kategoria ma taką cenę, a pojedyncze dania nie mają pola `cena`. Pozycja bez tego pola nie pokazuje ceny, a nad menu pojawia się informacja, że ceny poszczególnych dań są w restauracji i pod numerem telefonu. Gdy restauracja zechce pokazać ceny wszystkich dań, wystarczy dopisać każdej pozycji `cena: …`. Nieznana cena to `cena: null` albo `cenaOd: null`.
 
 Na górze podstrony Menu jest przycisk do pobrania karty w PDF (`public/pliki/menu-arka.pdf`, ta sama karta dla wszystkich języków). Rozmiar pliku na przycisku liczy się sam przy buildzie. Gdy restauracja przyśle nową kartę, podmień plik, ale wcześniej popraw jego metadane: tytuł „Menu – Restauracja ARKA”, bez autora. Bez pliku przycisk znika.
 
-Oferta przyjęć (`src/content/przyjecia/<oferta>.yaml`) ma listę `oferta` („Co obejmuje oferta”) i listę `pakiety`:
+Oferta przyjęć (`src/content/przyjecia/<oferta>.yaml`) ma krótki `tytul` (w menu nawigacji, stopce i na kartach, np. „Wesela”) i `naglowek` (nagłówek podstrony i tytuł w Google, np. „Wesela w Koszalinie”). Sekcja „Sale i obsługa” jest wspólna dla wszystkich ofert, a jej teksty leżą w `src/content/strony.yaml` (`glowna` → `sekcje` → `saleOpis` i `obslugaOpis`). Akapity podstrony Catering są w tym samym pliku (`catering` → `tresc`). Oferta ma też listę `oferta` („Co obejmuje oferta”) i listę `pakiety`:
 
 ```yaml
 oferta:
@@ -144,6 +148,10 @@ pakiety:
 ```
 
 Pusta lista (`oferta: []` i `pakiety: []`, a w `catering.yaml` `zasady: []` i `pozycje: []`) ukrywa tę część podstrony, a w miejscu oferty pojawia się prośba o kontakt. Tak jest na start (od 6.11.2026), dopóki mama nie przekaże cennika.
+
+### Wydarzenie na stronie głównej (np. Sylwester)
+
+Wydarzenie z pliku w `src/content/wydarzenia/` (np. `sylwester-2026.yaml`) zastępuje zwykły nagłówek strony głównej. Pod nagłówkiem dostaje sekcję „Co jest w cenie” z ceną, datą i godziną, listą `zawiera` i przyciskami do kontaktu. Pola: `poczatek` (data i godzina), `reklamaDo` (do kiedy reklamować), `nadtytul`, `tytul`, `opis`, `cena` (null = do uzupełnienia), `jednostka`, `zawiera`; każdy tekst w PL, EN i DE. Po `reklamaDo` reklama znika sama: przy najbliższym buildzie, a w przeglądarce od razu, nawet bez nowej publikacji. Strona wystawia też dla Google dane wydarzenia (schema.org `Event`). Gdy zapisy się skończą, zmień `nadtytul` i `opis`.
 
 ### Placeholdery
 
@@ -182,9 +190,13 @@ Logo w nagłówku, logo dla Google i ikonki (`favicon.png`, `apple-touch-icon.pn
 ### Kolejność kroków przy każdej zmianie
 
 1. Zmień treść w wersji polskiej, angielskiej i niemieckiej.
-2. Sprawdź wszystkie wersje lokalnie: `npm run dev`.
-3. Zrób commit i push na GitHub (kopia zapasowa).
-4. Opublikuj: `npm run deploy` (sam sprawdza placeholdery i buduje stronę).
+2. Sprawdź wszystkie wersje lokalnie (`npm run dev` albo `npm run build` i `npm run preview`). Przed publikacją właściciel ogląda stronę lokalnie i ją akceptuje.
+3. Opublikuj: `npm run deploy` (sam sprawdza placeholdery i buduje stronę).
+4. Zapisz wersję: commit, tag `vN` i wpis w [WERSJE.md](WERSJE.md). Jedna wersja to jedna sesja zmian. Potem push na GitHub („Sync Changes” w VS Code wysyła też tagi).
+
+### Wersje
+
+Historia wersji i sposób powrotu do starszej są w [WERSJE.md](WERSJE.md). Wersje to tagi gita `v1`, `v2`… W skrócie: napisz Claude „wróć do wersji N”, a Claude przywróci ją jako nowy commit, pokaże lokalnie i po akceptacji opublikuje.
 
 ## Zasady dotyczące treści
 
@@ -225,7 +237,7 @@ Logo w nagłówku, logo dla Google i ikonki (`favicon.png`, `apple-touch-icon.pn
 - [x] Uzupełnić albo usunąć placeholdery (`npm run sprawdz` bez błędów) i opublikować stronę (6.11.2026)
 - [x] Sprawdzić przekierowania z http i www na `https://arkakoszalin.pl` (6.11.2026)
 - [x] Otrzymać godziny otwarcia (6.11.2026)
-- [x] Otrzymać menu (23.11.2026, karta bez cen; na stronie menu jest bez cen)
+- [x] Otrzymać menu (23.11.2026, karta bez cen; tego samego dnia doszły ceny „od …” dla każdej kategorii)
 - [x] Otrzymać logo w wersji wektorowej (23.11.2026, PDF)
 - [x] Dodać niemiecką wersję strony (23.11.2026)
 - [ ] Otrzymać ofertę cateringu

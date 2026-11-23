@@ -1,6 +1,7 @@
 ---
-// Menu restauracji z src/content/menu/ (jedna kategoria na plik). Pozycja bez pola „cena” nie ma ceny
-// na stronie; gdy jest choć jedna taka pozycja, na górze menu pojawia się informacja, gdzie poznać ceny.
+// Menu restauracji z src/content/menu/ (jedna kategoria na plik). Kategoria z polem „cenaOd” ma pod
+// nagłówkiem cenę „od …”. Pozycja bez pola „cena” nie ma ceny na stronie; gdy jest choć jedna taka
+// pozycja, na górze menu pojawia się informacja, gdzie poznać ceny poszczególnych dań.
 // Pod nią jest przycisk do pobrania karty menu w PDF (public/pliki/, patrz kartaMenu() w lib/tresci.ts).
 import Cena from '../components/Cena.astro';
 import NaglowekStrony from '../components/NaglowekStrony.astro';
@@ -22,7 +23,9 @@ const s = await strona('menu');
 const k = await kontakt();
 const kategorie = await kategorieMenu();
 const pozycje = kategorie.flatMap((kategoria) => kategoria.data.pozycje);
-const saCeny = pozycje.some((pozycja) => pozycja.cena !== undefined);
+const saCeny =
+  pozycje.some((pozycja) => pozycja.cena !== undefined) ||
+  kategorie.some((kategoria) => kategoria.data.cenaOd !== undefined);
 const saPozycjeBezCen = pozycje.some((pozycja) => pozycja.cena === undefined);
 const karta = kartaMenu();
 ---
@@ -58,6 +61,11 @@ const karta = kartaMenu();
             {kategoria.data.opis && (
               <p class="menu-kategoria__opis">
                 <Tekst wartosc={kategoria.data.opis[jezyk]} />
+              </p>
+            )}
+            {kategoria.data.cenaOd !== undefined && (
+              <p class="menu-kategoria__cena">
+                {t.cenaOd} <Cena cena={kategoria.data.cenaOd} jednostka={t.walutaMenu} jezyk={jezyk} />
               </p>
             )}
             <ul class="menu-lista">
