@@ -53,6 +53,7 @@ npm run deploy:proba  # build + lista plików do wgrania i usunięcia, bez zmian
 ```
 todo/zadania.md           zadania dla właściciela strony (dane od mamy, Google, hotel)
 WERSJE.md                 historia wersji strony (tagi gita v1, v2…) i jak wrócić do starszej
+docs/historia.md          szczegółowa historia ustaleń i rozwiązań technicznych (CLAUDE.md jest krótki)
 dokumenty/                dokumenty dla restauracji, np. pusty wzór listy rezerwacji na Sylwestra (bez danych gości)
 input/                    tu wrzucasz nowe pliki od restauracji dla Claude (menu, cenniki, zdjęcia)
 archiwum/                 pliki z input/ już przejrzane przez Claude: wykorzystane albo odrzucone
@@ -248,4 +249,4 @@ Historia wersji i sposób powrotu do starszej są w [WERSJE.md](WERSJE.md). Wers
 
 ## Praca z Claude Code
 
-Ustalenia projektu i zasady dla Claude są w [CLAUDE.md](CLAUDE.md). Każdą nową decyzję dopisujemy tam od razu.
+Zasady dla Claude i najważniejsze ustalenia są w [CLAUDE.md](CLAUDE.md). Ten plik jest krótki, bo Claude wczytuje go przy każdej wiadomości. Szczegóły i historia ustaleń są w [docs/historia.md](docs/historia.md). Nową decyzję Claude zapisuje od razu: krótko w CLAUDE.md, a szczegóły w historii.
