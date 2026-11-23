@@ -125,10 +125,12 @@ export async function wydarzenieNaGlownej() {
 }
 
 // Godzina w czasie polskim, np. „19:00”, niezależnie od strefy czasowej komputera, na którym jest build.
-export function formatujGodzine(data: Date, jezyk: Jezyk): string {
-  return new Intl.DateTimeFormat(locale[jezyk], { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Warsaw' }).format(
-    data,
-  );
+// samaGodzina: bez minut, np. „19” (po angielsku „7 pm”), do zdań typu „Zaczynamy o 19!”.
+export function formatujGodzine(data: Date, jezyk: Jezyk, samaGodzina = false): string {
+  const opcje: Intl.DateTimeFormatOptions = samaGodzina
+    ? { hour: 'numeric', hour12: jezyk === 'en', timeZone: 'Europe/Warsaw' }
+    : { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Warsaw' };
+  return new Intl.DateTimeFormat(locale[jezyk], opcje).format(data);
 }
 
 export function formatujLiczbe(liczba: number, jezyk: Jezyk): string {

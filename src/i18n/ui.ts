@@ -55,7 +55,7 @@ export const ui = {
     cenyNaMiejscu: 'Ceny poszczególnych dań są dostępne w restauracji i pod numerem telefonu',
     pobierzMenu: 'Pobierz kartę menu',
     // wydarzenie na stronie głównej (np. Sylwester)
-    godzinaOd: 'od {godzina}',
+    godzinaOd: 'Zaczynamy o {godzina}!',
     wCenie: 'Co jest w cenie',
     szczegolyICena: 'Szczegóły i cena',
     jakZamowic: 'Jak zamówić',
@@ -116,7 +116,7 @@ export const ui = {
     cenyInfo: 'Prices in Polish zloty (PLN).',
     cenyNaMiejscu: 'Prices of individual dishes are available at the restaurant and by phone at',
     pobierzMenu: 'Download the menu',
-    godzinaOd: 'from {godzina}',
+    godzinaOd: 'We start at {godzina}!',
     wCenie: "What's included",
     szczegolyICena: 'Details and price',
     jakZamowic: 'How to order',
@@ -177,7 +177,7 @@ export const ui = {
     cenyInfo: 'Preise in Złoty (PLN).',
     cenyNaMiejscu: 'Die Preise der einzelnen Gerichte erfahren Sie im Restaurant und telefonisch unter',
     pobierzMenu: 'Speisekarte herunterladen',
-    godzinaOd: 'ab {godzina} Uhr',
+    godzinaOd: 'Los geht’s um {godzina}!', // „Uhr” dodaje sam niemiecki format godziny
     wCenie: 'Im Preis enthalten',
     szczegolyICena: 'Details und Preis',
     jakZamowic: 'So bestellen Sie',

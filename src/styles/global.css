@@ -492,6 +492,12 @@ a:hover > .link-strzalka::after {
   pointer-events: none;
 }
 
+/* dopisek w kolejnej linii pod punktem listy, np. „Stół szwedzki:” → „dodatkowe 6 dań ciepłych” */
+.lista-romby__pod {
+  display: block;
+  color: var(--tekst-cichy);
+}
+
 .wydarzenie__termin {
   margin: -0.5rem 0 1.5rem;
   font-size: 0.82rem;

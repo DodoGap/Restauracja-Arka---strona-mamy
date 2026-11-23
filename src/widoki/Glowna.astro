@@ -53,7 +53,7 @@ const pokazMenu = await jestMenu();
 const w = await wydarzenieNaGlownej();
 const adres = (sciezka: string) => new URL(sciezka, Astro.site).href;
 const terminWydarzenia = w
-  ? `${formatujDate(w.poczatek, jezyk)} · ${t.godzinaOd.replace('{godzina}', formatujGodzine(w.poczatek, jezyk))}`
+  ? `${formatujDate(w.poczatek, jezyk)} · ${t.godzinaOd.replace('{godzina}', formatujGodzine(w.poczatek, jezyk, true))}`
   : '';
 // Dane dla Google (schema.org Event): tylko fakty z pliku wydarzenia i z kontakt.yaml.
 const daneWydarzenia = w && {
@@ -156,7 +156,10 @@ const daneWydarzenia = w && {
             <p class="wydarzenie__termin">{terminWydarzenia}</p>
             <ul class="lista-romby">
               {w.zawiera.map((pozycja) => (
-                <li>{pozycja[jezyk]}</li>
+                <li>
+                  {pozycja[jezyk]}
+                  {pozycja.pod && <span class="lista-romby__pod">{pozycja.pod[jezyk]}</span>}
+                </li>
               ))}
             </ul>
           </article>
