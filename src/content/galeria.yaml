@@ -1,0 +1,41 @@
+# Zdjęcia w galerii. Strona dzieli je na miesiące i lata według pola „miesiac” (RRRR-MM), najnowszy miesiąc
+# na górze. W obrębie miesiąca kolejność jest taka jak w tym pliku. Za miesiąc przyjmujemy miesiąc, w którym
+# zdjęcie przyszło od restauracji (data w nazwie pliku z WhatsAppa), chyba że wiadomo, kiedy je zrobiono.
+# Zdjęcie oferty przyjęć wskazuje pole „oferta” (nazwa pliku z src/content/przyjecia/ bez .yaml): zdjęcie i opis
+# biorą się wtedy z oferty, żeby opisy nie rozjechały się w dwóch miejscach. Pozostałe zdjęcia mają pola
+# „zdjecie” (ścieżka liczona od położenia tego pliku) i „opis” (tekst alternatywny: tylko to, co widać na zdjęciu).
+# Jak dodać zdjęcie: README.md („Zdjęcia i filmy”).
+galeria:
+  zdjecia:
+    - miesiac: "2026-11"
+      zdjecie: ../assets/zdjecia/sala-dlugie-stoly.jpg
+      opis:
+        pl: Sala z długimi stołami w bieli i złocie oraz wiszącą dekoracją z białych kwiatów
+        en: A hall with long tables in white and gold and a hanging decoration of white flowers
+        de: Ein Saal mit langen Tischen in Weiß und Gold und einer hängenden Dekoration aus weißen Blumen
+    - miesiac: "2026-11"
+      zdjecie: ../assets/zdjecia/stol-roze.jpg
+      opis:
+        pl: Pomarańczowe róże w wysokim złotym wazonie na stole ze złotymi podtalerzami i serwetkami
+        en: Orange roses in a tall gold vase on a table with gold charger plates and napkins
+        de: Orangefarbene Rosen in einer hohen goldenen Vase auf einem Tisch mit goldenen Platztellern und Servietten
+    - miesiac: "2026-11"
+      zdjecie: ../assets/zdjecia/bufet-ciasta.jpg
+      opis:
+        pl: Słodki bufet z ciastami i tartaletkami oraz stanowisko z kawą i herbatą
+        en: A dessert buffet with cakes and tartlets, and a coffee and tea station
+        de: Ein Dessertbuffet mit Kuchen und Törtchen sowie eine Kaffee- und Teestation
+    - miesiac: "2026-11"
+      zdjecie: ../assets/zdjecia/stoly-kolumny.jpg
+      opis:
+        pl: Długie stoły ze złotymi podtalerzami i serwetkami, krzesła ze złotymi szarfami i białe kolumny sali
+        en: Long tables with gold charger plates and napkins, chairs with gold sashes and the white columns of the hall
+        de: Lange Tische mit goldenen Platztellern und Servietten, Stühle mit goldenen Schleifen und die weißen Säulen des Saals
+    - miesiac: "2026-10"
+      oferta: wesela
+    - miesiac: "2026-10"
+      oferta: bankiety
+    - miesiac: "2026-10"
+      oferta: imprezy-okolicznosciowe
+    - miesiac: "2026-10"
+      oferta: eventy-firmowe

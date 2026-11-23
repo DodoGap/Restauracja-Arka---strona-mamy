@@ -2,22 +2,31 @@
 
 Rzeczy, których Claude nie zrobi sam: dane od restauracji, konta w Google i ustalenia z mamą.
 Pliki od restauracji (cenniki, menu, zdjęcia, logo) wrzucaj do katalogu [`input/`](../input/), a potem napisz Claude, co tam jest.
-Claude odhacza zadania i dopisuje nowe. Stan na 6.11.2026.
+Claude odhacza zadania i dopisuje nowe. Stan na 23.11.2026.
+
+## Pilne
+
+- [ ] **Hasło FTP w `.env`** (od 23.11.2026): serwer odrzuca logowanie z `.env` („530 Login incorrect”), więc `npm run deploy` nie może opublikować zmian. Plik `.env` nie zmieniał się od 6.11.2026, więc hasło zmieniło się po stronie serwera.
+  1. Zaloguj się do panelu DirectAdmin: https://h110.seohost.pl:2222. Jeśli hasło do panelu nie działa, ustaw nowe w panelu klienta seohost.
+  2. W panelu otwórz „Konta FTP” (FTP Management) i przy koncie z `FTP_UZYTKOWNIK` z pliku `.env` ustaw nowe hasło.
+  3. Wpisz je w `.env` jako `FTP_HASLO='nowe hasło'` (w apostrofach). Nie wysyłaj hasła w czacie.
+  4. Napisz Claude, że hasło jest poprawione. Claude opublikuje zmiany.
 
 ## Dane od mamy
 
-Strona działa pod https://arkakoszalin.pl od 6.11.2026, na razie bez menu, cenników pakietów i listy cateringu. W ich miejscu podstrony proszą o kontakt telefoniczny albo mailowy. Gdy dostaniesz poniższe dane, Claude dopisze je na stronę.
+Strona działa pod https://arkakoszalin.pl od 6.11.2026, na razie bez cenników pakietów i listy cateringu. W ich miejscu podstrony proszą o kontakt telefoniczny albo mailowy. Gdy dostaniesz poniższe dane, Claude dopisze je na stronę.
 
 - [x] **Godziny otwarcia**: codziennie 14:00–21:00 (od Ciebie, 7.11.2026). Jeśli się zmienią, napisz Claude i popraw je też w Profilu Firmy w Google.
-- [ ] **Menu z cenami**: kategorie (np. zupy, dania główne), nazwy dań, krótkie opisy (nieobowiązkowe) i ceny. Wystarczy zdjęcie albo PDF karty menu. Podstrona Menu pojawi się na stronie, gdy Claude je dopisze. Przyda się też 1–2 zdania wstępu do menu (nieobowiązkowe, Claude może zaproponować tekst do akceptacji).
+- [x] **Menu**: karta „ARKA MENU.pdf” (23.11.2026) jest na stronie w trzech językach, bez cen, z informacją, że aktualne ceny są w restauracji i przez telefon. Jeśli zechcecie pokazać ceny, wyślij Claude cennik (np. zdjęcie karty z cenami). Gdy zmieni się karta, wyślij nową.
 - [x] **Krótki opis restauracji** na stronie głównej: na start tekst oparty na wizytówce (6.11.2026). Jeśli mama chce napisać coś o kuchni i charakterze lokalu, wyślij Claude 2–3 zdania.
 - [ ] **Oferta i cennik pakietów** dla każdej z czterech ofert: wesela, bankiety, imprezy okolicznościowe, eventy firmowe. Dla każdej oferty potrzebna jest krótka lista tego, co obejmuje (np. menu, dekoracje, napoje), a dla każdego pakietu nazwa, cena (za osobę czy za całość) i to, co zawiera.
 - [ ] **Catering i dania na wynos**: jak zamówić, odbiór czy dowóz, z jakim wyprzedzeniem, lista pozycji z cenami.
-- [x] **Pierwsza aktualność**: pusty wpis usunięty na start (6.11.2026). Gdy będzie o czym napisać (np. menu świąteczne albo wydarzenie), wyślij Claude treść.
+- [x] **Pierwsza aktualność**: relacja z listopadowego przyjęcia w bieli i złocie (23.11.2026). Gdy będzie o czym napisać (np. menu świąteczne albo kolejne przyjęcie), wyślij Claude treść albo zdjęcia z krótką informacją, co to było i co przygotowała ARKA.
 - [ ] **Fakty o salach i restauracji** do dłuższych opisów podstron, bo pomagają w wynikach na hasła typu „sala weselna Koszalin”: ile jest sal i ile osób mieszczą, czy jest parking, czy goście przyjęć mogą nocować w hotelu i jaka to kuchnia.
-- [ ] **Logo w wersji wektorowej** (SVG, AI, EPS lub PDF), jeśli istnieje: kolorowe i białe, plus sam znak bez napisu.
+- [x] **Logo w wersji wektorowej**: „LOGO ARKA RESTAURANT.pdf” (23.11.2026). Z niego są teraz logo na stronie i ikonki. Jeśli istnieje też wersja biała (do ciemnego tła), też się przyda.
+- [ ] (nieobowiązkowe) **Wersja niemiecka**: strona ma ją od 23.11.2026. Nazwy dań pochodzą z niemieckiej części karty menu, a resztę przetłumaczył Claude. Jeśli znacie kogoś, kto dobrze zna niemiecki, poproś o przejrzenie https://arkakoszalin.pl/de/ i wyślij Claude uwagi.
 - [ ] **Akceptacja wyglądu strony** albo wytyczne mamy, co zmienić. Strona jest już pod https://arkakoszalin.pl, więc mama może ją obejrzeć na swoim telefonie.
-- [ ] (nieobowiązkowe) Więcej zdjęć i filmów: sale, dania, przyjęcia. Tylko takie, do których restauracja ma prawa.
+- [ ] (nieobowiązkowe) Więcej zdjęć i filmów: sale, dania, przyjęcia. Tylko takie, do których restauracja ma prawa. Jeśli głównym tematem zdjęcia jest rozpoznawalna osoba (np. DJ albo gość), potrzebna jest jej zgoda na publikację. 20.11.2026 przyszły zdjęcia przyjęcia ze złotą zastawą. 4 z nich są w galerii (sekcja „Listopad 2026”) i w pierwszej aktualności (23.11.2026). Nadal nie ma zdjęć dań z karty restauracji.
 
 ## Google: wizytówka i pozycjonowanie
 
@@ -33,7 +42,7 @@ Strona działa pod https://arkakoszalin.pl od 6.11.2026, na razie bez menu, cenn
 - [ ] Po weryfikacji profilu dodaj:
   - godziny, te same co na stronie: codziennie 14:00–21:00;
   - zdjęcia sal i logo;
-  - link do menu (`https://arkakoszalin.pl/menu/`), ale dopiero wtedy, gdy menu pojawi się na stronie;
+  - link do menu (`https://arkakoszalin.pl/menu/`), gdy menu będzie już opublikowane na stronie;
   - opis:
     > Restauracja ARKA działa w Hotelu Gromada w Koszalinie. Prowadzimy restaurację na co dzień, organizujemy wesela, bankiety, imprezy okolicznościowe i eventy firmowe, a także przygotowujemy catering i dania na wynos. Zadbamy o wyjątkową atmosferę i niezapomniane wspomnienia z każdej uroczystości.
 - [ ] Wyślij Claude link do profilu w Mapach Google. Podepnie go pod przycisk „Wyznacz trasę” na stronie.

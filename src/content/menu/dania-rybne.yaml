@@ -1,0 +1,28 @@
+# Kategoria menu z karty „ARKA MENU.pdf” (2026-11-23). Menu jest bez cen (pozycja bez pola „cena”).
+# Porcja „200 g / 150 g / 100 g” jest przepisana z karty bez zmian. Format: README.md.
+kolejnosc: 3
+nazwa:
+  pl: Dania rybne
+  en: Fish dishes
+  de: Fischgerichte
+opis:
+  pl: W zestawie do każdego dania frytki lub ziemniaki i surówka. Porcja 200 g / 150 g / 100 g.
+  en: Each dish is served with French fries or potatoes and a salad. Portion 200 g / 150 g / 100 g.
+  de: Zu jedem Gericht gehören Pommes frites oder Kartoffeln sowie ein Salat. Portion 200 g / 150 g / 100 g.
+pozycje:
+  - nazwa:
+      pl: Dorsz filet smażony
+      en: Fried cod fillet
+      de: Gebratenes Dorschfilet
+  - nazwa:
+      pl: Dorsz filet opiekany w sosie śmietanowo-borowikowym
+      en: Pan-fried cod fillet in porcini cream sauce
+      de: Gebratenes Dorschfilet in Steinpilz-Sahnesoße
+  - nazwa:
+      pl: Halibut dzwonek opiekany
+      en: Pan-fried halibut steak
+      de: Gebratener Heilbutt (Steak)
+  - nazwa:
+      pl: Łosoś filet opiekany na maśle
+      en: Salmon fillet pan-fried in butter
+      de: Lachsfilet in Butter gebraten

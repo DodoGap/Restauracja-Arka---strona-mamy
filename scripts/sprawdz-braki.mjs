@@ -1,11 +1,11 @@
 // Wylicza treści do uzupełnienia przed publikacją: znaczniki „[DO UZUPEŁNIENIA: …]” /
-// „[TO BE COMPLETED: …]” i nieznane ceny („cena: null”).
+// „[TO BE COMPLETED: …]” / „[ZU ERGÄNZEN: …]” i nieznane ceny („cena: null”).
 // Uruchomienie: npm run sprawdz (kod wyjścia 1, gdy coś zostało do uzupełnienia).
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const KATALOG = 'src/content';
-const BRAK = /\[(DO UZUPEŁNIENIA|TO BE COMPLETED)[^\]]*\]|cena:\s*null/g;
+const BRAK = /\[(DO UZUPEŁNIENIA|TO BE COMPLETED|ZU ERGÄNZEN)[^\]]*\]|cena:\s*null/g;
 
 let braki = 0;
 for (const plik of readdirSync(KATALOG, { recursive: true }).map((p) => join(KATALOG, p))) {

@@ -5,19 +5,24 @@ kolejnosc: 4
 tytul:
   pl: Eventy firmowe
   en: Corporate events
+  de: Firmenveranstaltungen
 opisSeo:
   pl: "Eventy firmowe w Restauracji ARKA w Hotelu Gromada w Koszalinie. Zapytaj o wolny termin i ofertę."
   en: "Corporate events at ARKA Restaurant, Hotel Gromada, Koszalin. Ask about available dates and the offer."
+  de: "Firmenveranstaltungen im Restaurant ARKA im Hotel Gromada in Koszalin. Fragen Sie nach freien Terminen und unserem Angebot."
 zajawka:
   pl: Spotkania i przyjęcia firmowe.
   en: Company meetings and receptions.
+  de: Firmentreffen und Firmenfeiern.
 wstep:
   pl: Organizujemy eventy firmowe w salach Restauracji ARKA w Hotelu Gromada w Koszalinie.
   en: We host corporate events in the halls of ARKA Restaurant in Hotel Gromada, Koszalin.
+  de: Wir richten Firmenveranstaltungen in den Sälen des Restaurants ARKA im Hotel Gromada in Koszalin aus.
 zdjecie: ../../assets/zdjecia/sala-okragle-stoly.jpg
 zdjecieOpis:
   pl: Sala z okrągłymi stołami nakrytymi białymi obrusami i szarymi krzesłami
   en: A hall with round tables covered with white tablecloths and grey chairs
+  de: Ein Saal mit runden Tischen mit weißen Tischdecken und grauen Stühlen
 wideo: sala
 oferta: []
 pakiety: []

@@ -4,12 +4,12 @@ Strona internetowa restauracji **ARKA** w hotelu **Gromada** w Koszalinie. Pokaz
 
 Adres strony: **arkakoszalin.pl** (domena kupiona, hosting w seohost.pl).
 
-> **Stan projektu (6.11.2026):** wersja 1 jest opublikowana pod https://arkakoszalin.pl. Na start strona nie ma menu, cenników pakietów ani listy cateringu. W ich miejscu podstrony przyjęć i cateringu proszą o kontakt, a podstrona Menu pojawi się sama, gdy dopiszemy menu. Aktualności na razie nie ma.
+> **Stan projektu (23.11.2026):** wersja 1 jest opublikowana pod https://arkakoszalin.pl od 6.11.2026. 23.11.2026 doszły: menu z karty restauracji (bez cen, z informacją, że aktualne ceny są w restauracji i przez telefon), niemiecka wersja całej strony, wektorowe logo, pierwsza aktualność i podział galerii na miesiące. Cenników pakietów i listy cateringu nadal nie ma, więc w ich miejscu podstrony przyjęć i cateringu proszą o kontakt.
 
 ## Założenia
 
 - **Strona statyczna w [Astro](https://astro.build).** Nie ma bazy danych ani panelu administracyjnego, więc strona jest szybka, bezpieczna i tania w utrzymaniu.
-- **Dwie wersje językowe:** polska (domyślna) i angielska, zawsze z tą samą treścią.
+- **Trzy wersje językowe:** polska (domyślna), angielska i niemiecka (od 23.11.2026), zawsze z tą samą treścią.
 - **Treści oddzielone od wyglądu.** Menu, ceny, aktualności i dane kontaktowe edytuje się w plikach tekstowych w `src/content/`, bez ruszania kodu stron.
 - **Kontakt tylko telefoniczny i mailowy.** Na razie strona nie ma formularza.
 - **Wygląd w stylu wizytówki ARKI:** biel, złote ozdobniki i szeryfowe litery, akcenty butelkowej zieleni z dekoracji sal. Ostateczne wytyczne ustala mama.
@@ -17,18 +17,18 @@ Adres strony: **arkakoszalin.pl** (domena kupiona, hosting w seohost.pl).
 
 ## Podstrony
 
-| Sekcja | Adres PL | Adres EN | Zawartość |
-|---|---|---|---|
-| Strona główna | `/` | `/en/` | restauracja i przyjęcia na równi |
-| Menu | `/menu/` | `/en/menu/` | menu restauracji z cenami (adres powstaje dopiero, gdy jest menu) |
-| Wesela | `/wesela/` | `/en/weddings/` | oferta i cennik pakietów (bez nich: prośba o kontakt) |
-| Bankiety | `/bankiety/` | `/en/banquets/` | oferta i cennik pakietów (bez nich: prośba o kontakt) |
-| Imprezy okolicznościowe | `/imprezy-okolicznosciowe/` | `/en/celebrations/` | oferta i cennik pakietów (bez nich: prośba o kontakt) |
-| Eventy firmowe | `/eventy-firmowe/` | `/en/corporate-events/` | oferta i cennik pakietów (bez nich: prośba o kontakt) |
-| Catering | `/catering/` | `/en/catering/` | zasady zamówień i oferta (bez nich: prośba o kontakt) |
-| Galeria | `/galeria/` | `/en/gallery/` | zdjęcia i filmy z sal |
-| Aktualności | `/aktualnosci/` | `/en/news/` | wydarzenia i oferty sezonowe |
-| Kontakt | `/kontakt/` | `/en/contact/` | managerka, telefon, e-mail, adres, godziny, dojazd |
+| Sekcja | Adres PL | Adres EN | Adres DE | Zawartość |
+|---|---|---|---|---|
+| Strona główna | `/` | `/en/` | `/de/` | restauracja i przyjęcia na równi |
+| Menu | `/menu/` | `/en/menu/` | `/de/speisekarte/` | menu restauracji; na razie bez cen, z informacją, gdzie je poznać (adres powstaje dopiero, gdy jest menu) |
+| Wesela | `/wesela/` | `/en/weddings/` | `/de/hochzeiten/` | oferta i cennik pakietów (bez nich: prośba o kontakt) |
+| Bankiety | `/bankiety/` | `/en/banquets/` | `/de/bankette/` | oferta i cennik pakietów (bez nich: prośba o kontakt) |
+| Imprezy okolicznościowe | `/imprezy-okolicznosciowe/` | `/en/celebrations/` | `/de/feierlichkeiten/` | oferta i cennik pakietów (bez nich: prośba o kontakt) |
+| Eventy firmowe | `/eventy-firmowe/` | `/en/corporate-events/` | `/de/firmenveranstaltungen/` | oferta i cennik pakietów (bez nich: prośba o kontakt) |
+| Catering | `/catering/` | `/en/catering/` | `/de/catering/` | zasady zamówień i oferta (bez nich: prośba o kontakt) |
+| Galeria | `/galeria/` | `/en/gallery/` | `/de/galerie/` | zdjęcia w sekcjach według miesięcy (najnowszy na górze) oraz filmy |
+| Aktualności | `/aktualnosci/` | `/en/news/` | `/de/aktuelles/` | wydarzenia i oferty sezonowe |
+| Kontakt | `/kontakt/` | `/en/contact/` | `/de/kontakt/` | managerka, telefon, e-mail, adres, godziny, dojazd |
 
 ## Wymagania
 
@@ -53,7 +53,9 @@ npm run deploy:proba  # build + lista plików do wgrania i usunięcia, bez zmian
 ```
 todo/zadania.md           zadania dla właściciela strony (dane od mamy, Google, hotel)
 input/                    tu wrzucasz nowe pliki od restauracji dla Claude (menu, cenniki, zdjęcia)
-photos_videos/            oryginalne materiały od restauracji (wizytówka, zdjęcia, filmy)
+archiwum/                 pliki z input/ już przejrzane przez Claude: wykorzystane albo odrzucone
+photos_videos/            oryginalne materiały od restauracji (wizytówka, zdjęcia, filmy, logo)
+  logo-arka.svg           wektorowe logo zamienione z „LOGO ARKA RESTAURANT.pdf” (źródło logo i ikonek)
 scripts/
   przygotuj-media.mjs     obróbka oryginałów (npm run media)
   sprawdz-braki.mjs       lista placeholderów (npm run sprawdz)
@@ -61,31 +63,34 @@ scripts/
 public/
   .htaccess               przekierowania na https bez www, strona błędu 404
   wideo/                  zapętlone klipy .mp4 i ich kadry startowe .jpg (generowane)
-  favicon.png             ikonka strony wycięta z logo (generowana)
+  favicon.png             ikonka strony ze znaku z logo (generowana)
+  pliki/menu-arka.pdf     karta menu do pobrania (kopia „ARKA MENU.pdf” z poprawionymi metadanymi)
   google….html            plik weryfikacyjny Google Search Console (nie usuwać)
 src/
-  content.config.ts       kolekcje treści i ich schematy (każdy tekst w PL i EN)
+  content.config.ts       kolekcje treści i ich schematy (każdy tekst w PL, EN i DE)
   content/
     kontakt.yaml          managerka, telefon, e-mail, adres, godziny otwarcia
     strony.yaml           tytuły, opisy dla wyszukiwarek i teksty wstępne podstron
     menu/                 jedna kategoria menu na plik (YAML)
     przyjecia/            wesela, bankiety, imprezy okolicznościowe, eventy firmowe (YAML)
     catering.yaml         zasady zamówień i oferta cateringu
+    galeria.yaml          zdjęcia galerii z miesiącem i opisami
     aktualnosci/
       pl/                 aktualności po polsku (Markdown)
       en/                 te same aktualności po angielsku, pod tą samą nazwą pliku
+      de/                 te same aktualności po niemiecku, pod tą samą nazwą pliku
   assets/
-    zdjecia/              zdjęcia sal (generowane z photos_videos/)
-    logo/                 logo wycięte z wizytówki (generowane)
+    zdjecia/              zdjęcia sal i przyjęć (generowane z photos_videos/)
+    logo/                 logo do nagłówka i danych dla Google (generowane z logo-arka.svg)
   i18n/
-    ui.ts                 teksty interfejsu (nawigacja, przyciski) PL i EN
-    trasy.ts              adresy podstron PL i EN
+    ui.ts                 teksty interfejsu (nawigacja, przyciski) w PL, EN i DE
+    trasy.ts              adresy podstron w PL, EN i DE
   lib/                    pobieranie treści i lista klipów wideo
   components/             wspólne elementy: nagłówek, stopka, ozdobnik, wideo, karty
   layouts/Uklad.astro     szkielet strony, meta tagi, skrypty nawigacji i animacji
-  widoki/                 treść podstron, wspólna dla obu języków
-  pages/                  krótkie pliki adresów: polskie w pages/, angielskie w pages/en/
-    menu/                 adres Menu: powstaje tylko, gdy w content/menu/ jest kategoria
+  widoki/                 treść podstron, wspólna dla wszystkich języków
+  pages/                  krótkie pliki adresów: polskie w pages/, angielskie w pages/en/, niemieckie w pages/de/
+    menu/                 adres Menu: powstaje tylko, gdy w content/menu/ jest kategoria (tak samo en/menu/ i de/speisekarte/)
     robots.txt.ts         robots.txt ze wskazaniem mapy witryny (adres z astro.config.mjs)
   styles/global.css       wszystkie style
 ```
@@ -94,20 +99,26 @@ src/
 
 ### Menu, oferta przyjęć, catering, kontakt
 
-Dane są w plikach YAML, a każdy tekst ma wersję polską i angielską:
+Dane są w plikach YAML, a każdy tekst ma wersję polską, angielską i niemiecką:
 
 ```yaml
 pozycje:
   - nazwa:
       pl: "[nazwa dania po polsku]"
       en: "[nazwa dania po angielsku]"
+      de: "[nazwa dania po niemiecku]"
     opis:              # opcjonalnie
       pl: "[opis po polsku]"
       en: "[opis po angielsku]"
+      de: "[opis po niemiecku]"
     cena: 0            # w złotych; null = cena jeszcze nieznana
 ```
 
-Schematy w `src/content.config.ts` wymagają obu wersji językowych. Jeśli brakuje tłumaczenia, `npm run build` kończy się błędem, więc strona nie trafi na serwer z lukami w wersji angielskiej. Nową kategorię menu dodaje się jako nowy plik w `src/content/menu/` (np. `zupy.yaml` z polami `kolejnosc`, `nazwa` i `pozycje`), a jej miejsce w menu ustala pole `kolejnosc`. Pierwsza kategoria włącza menu w całej witrynie: podstronę, link w nawigacji i stopce oraz przycisk na stronie głównej.
+Schematy w `src/content.config.ts` wymagają wszystkich trzech wersji językowych. Jeśli brakuje tłumaczenia, `npm run build` kończy się błędem, więc strona nie trafi na serwer z lukami w wersji angielskiej ani niemieckiej.
+
+Nową kategorię menu dodaje się jako nowy plik w `src/content/menu/` (np. `zupy.yaml` z polami `kolejnosc`, `nazwa`, `pozycje` i opcjonalnym `opis`), a jej miejsce w menu ustala pole `kolejnosc`. `opis` kategorii mówi, co dotyczy wszystkich jej dań, np. porcja albo dodatki. Pierwsza kategoria włącza menu w całej witrynie: podstronę, link w nawigacji i stopce oraz przycisk na stronie głównej. Menu jest na razie bez cen (decyzja z 23.11.2026), więc pozycje nie mają pola `cena`. Pozycja bez tego pola nie pokazuje ceny, a nad menu pojawia się informacja, że aktualne ceny są w restauracji i pod numerem telefonu. Gdy restauracja zechce pokazać ceny, wystarczy dopisać każdej pozycji `cena: …`.
+
+Na górze podstrony Menu jest przycisk do pobrania karty w PDF (`public/pliki/menu-arka.pdf`, ta sama karta dla wszystkich języków). Rozmiar pliku na przycisku liczy się sam przy buildzie. Gdy restauracja przyśle nową kartę, podmień plik, ale wcześniej popraw jego metadane: tytuł „Menu – Restauracja ARKA”, bez autora. Bez pliku przycisk znika.
 
 Oferta przyjęć (`src/content/przyjecia/<oferta>.yaml`) ma listę `oferta` („Co obejmuje oferta”) i listę `pakiety`:
 
@@ -115,41 +126,63 @@ Oferta przyjęć (`src/content/przyjecia/<oferta>.yaml`) ma listę `oferta` („
 oferta:
   - pl: "[element oferty po polsku]"
     en: "[element oferty po angielsku]"
+    de: "[element oferty po niemiecku]"
 pakiety:
   - nazwa:
       pl: "[nazwa pakietu po polsku]"
       en: "[nazwa pakietu po angielsku]"
+      de: "[nazwa pakietu po niemiecku]"
     cena: 0            # w złotych; null = cena jeszcze nieznana
     jednostka:         # za co jest cena
       pl: zł / os.
       en: PLN / person
+      de: zł / Person
     zawiera:
       - pl: "[co zawiera pakiet, po polsku]"
         en: "[co zawiera pakiet, po angielsku]"
+        de: "[co zawiera pakiet, po niemiecku]"
 ```
 
 Pusta lista (`oferta: []` i `pakiety: []`, a w `catering.yaml` `zasady: []` i `pozycje: []`) ukrywa tę część podstrony, a w miejscu oferty pojawia się prośba o kontakt. Tak jest na start (od 6.11.2026), dopóki mama nie przekaże cennika.
 
 ### Placeholdery
 
-Brakujące dane mają postać `[DO UZUPEŁNIENIA: …]` (po angielsku `[TO BE COMPLETED: …]`), a nieznane ceny to `cena: null`. Na stronie są wyróżnione na żółto. `npm run sprawdz` wypisuje każde takie miejsce z nazwą pliku i numerem linii.
+Brakujące dane mają postać `[DO UZUPEŁNIENIA: …]` (po angielsku `[TO BE COMPLETED: …]`, po niemiecku `[ZU ERGÄNZEN: …]`), a nieznane ceny to `cena: null`. Na stronie są wyróżnione na żółto. `npm run sprawdz` wypisuje każde takie miejsce z nazwą pliku i numerem linii.
 
 ### Aktualności
 
-Każda aktualność to dwa pliki Markdown o tej samej nazwie, np. `2026-12-01-menu-swiateczne.md`. Jeden leży w `src/content/aktualnosci/pl/`, a drugi w `src/content/aktualnosci/en/`. Na górze pliku są pola `tytul`, `opublikowano` (data) i `zajawka`. Jeśli któregoś z pary brakuje, build kończy się błędem. Gdy nie ma żadnej aktualności, strona Aktualności pokazuje komunikat „Wkrótce pojawią się tu aktualności”.
+Każda aktualność to trzy pliki Markdown o tej samej nazwie, np. `2026-12-01-menu-swiateczne.md`: w `src/content/aktualnosci/pl/`, `en/` i `de/`. Na górze pliku są pola `tytul`, `opublikowano` (data) i `zajawka`. Jeśli któregoś z trzech plików brakuje, build kończy się błędem. Gdy nie ma żadnej aktualności, strona Aktualności pokazuje komunikat „Wkrótce pojawią się tu aktualności”.
+
+Zdjęcie we wpisie wstawia się zwykłą składnią Markdown ze ścieżką liczoną od pliku wpisu, np. `![co widać na zdjęciu](../../../assets/zdjecia/bufet-ciasta.jpg)`. Na stronie jest przycięte do kadru 4:3, tak jak w galerii. Do zdjęć z danego miesiąca w galerii prowadzi link `/galeria/#zdjecia-RRRR-MM` (po angielsku `/en/gallery/#zdjecia-RRRR-MM`, po niemiecku `/de/galerie/#zdjecia-RRRR-MM`).
 
 ### Zdjęcia i filmy
 
 1. Oryginały wrzuć do `photos_videos/`.
-2. W `scripts/przygotuj-media.mjs` dopisz je do listy `ZDJECIA` albo `KLIPY`. Dla klipu podaj początek i długość fragmentu w sekundach.
+2. W `scripts/przygotuj-media.mjs` dopisz je do listy `ZDJECIA` albo `KLIPY`. Dla klipu podaj początek i długość fragmentu w sekundach. Przechylone zdjęcie wyprostujesz, gdy jako trzeci element wpisu w `ZDJECIA` podasz kąt obrotu w stopniach (dodatni obraca zgodnie z ruchem wskazówek zegara). Skrypt odetnie wtedy puste rogi, a proporcje zdjęcia zostaną takie same.
 3. Uruchom `npm run media`.
+4. Żeby zdjęcie pojawiło się w galerii, dopisz je w `src/content/galeria.yaml` z miesiącem (`miesiac`, w postaci RRRR-MM), ścieżką i opisem we wszystkich trzech językach. Opis jest tekstem alternatywnym zdjęcia, więc mówi tylko o tym, co na nim widać. Galeria dzieli zdjęcia na miesiące, z najnowszym na górze, a w obrębie miesiąca zachowuje kolejność z pliku. Za miesiąc przyjmujemy miesiąc, w którym zdjęcie przyszło od restauracji, chyba że wiadomo, kiedy je zrobiono. Zdjęcie którejś z ofert przyjęć dodajesz polem `oferta` z nazwą pliku z `src/content/przyjecia/`. Zdjęcie i opis biorą się wtedy z oferty.
 
-Klipy są zwalniane dwukrotnie, nie mają dźwięku, a ich koniec płynnie przechodzi w początek, więc pętla jest niewidoczna. Publikujemy tylko zdjęcia i filmy, do których restauracja ma prawa.
+```yaml
+galeria:
+  zdjecia:
+    - miesiac: "2026-12"
+      zdjecie: ../assets/zdjecia/nazwa-pliku.jpg
+      opis:
+        pl: "[co widać na zdjęciu, po polsku]"
+        en: "[co widać na zdjęciu, po angielsku]"
+        de: "[co widać na zdjęciu, po niemiecku]"
+    - miesiac: "2026-10"
+      oferta: wesela   # zdjęcie i opis z src/content/przyjecia/wesela.yaml
+```
+
+Klipy są zwalniane dwukrotnie, nie mają dźwięku, a ich koniec płynnie przechodzi w początek, więc pętla jest niewidoczna. Publikujemy tylko zdjęcia i filmy, do których restauracja ma prawa. Zdjęć, na których głównym tematem jest rozpoznawalna osoba, nie publikujemy bez jej zgody.
+
+Logo w nagłówku, logo dla Google i ikonki (`favicon.png`, `apple-touch-icon.png`) powstają w `npm run media` z `photos_videos/logo-arka.svg`. To wektorowe logo z pliku „LOGO ARKA RESTAURANT.pdf” (oryginał też leży w `photos_videos/`), zamienione raz na SVG programem mupdf.
 
 ### Kolejność kroków przy każdej zmianie
 
-1. Zmień treść w wersji polskiej i angielskiej.
-2. Sprawdź obie wersje lokalnie: `npm run dev`.
+1. Zmień treść w wersji polskiej, angielskiej i niemieckiej.
+2. Sprawdź wszystkie wersje lokalnie: `npm run dev`.
 3. Zrób commit i push na GitHub (kopia zapasowa).
 4. Opublikuj: `npm run deploy` (sam sprawdza placeholdery i buduje stronę).
 
@@ -157,14 +190,14 @@ Klipy są zwalniane dwukrotnie, nie mają dźwięku, a ich koniec płynnie przec
 
 - Godziny otwarcia, ceny, menu, pojemność sal i dane kontaktowe muszą pochodzić od restauracji. Goście traktują je jako wiążące, więc nie wpisujemy niczego „na oko”.
 - Dane kontaktowe pochodzą z wizytówki restauracji. Managerka jest podana z imienia, nazwiska i funkcji, za zgodą.
-- Logo jest na razie wycięte z wizytówki (247 px wysokości), więc do druku i dużych formatów potrzebny jest plik wektorowy.
+- Menu pochodzi z karty restauracji „ARKA MENU.pdf” (23.11.2026, w zipie w `archiwum/`). Karta jest po polsku, niemiecku i angielsku, więc niemieckie i angielskie nazwy dań są z karty, a poprawione są tylko oczywiste błędy (np. „Spagetti”, angielski opis pierogów z mięsem).
 
 ## Kto za co odpowiada
 
 | Obszar | Kto |
 |---|---|
 | Wygląd strony, cennik wesel i przyjęć | mama |
-| Kod strony, aktualizacje treści, tłumaczenia na angielski | właściciel repozytorium z pomocą Claude Code |
+| Kod strony, aktualizacje treści, tłumaczenia na angielski i niemiecki | właściciel repozytorium z pomocą Claude Code |
 | Hosting i serwer | seohost.pl (pakiet HOSTING SH 1) |
 | Domena i hosting: zakup i odnowienia (domena na firmę restauracji) | właściciel repozytorium |
 
@@ -174,12 +207,12 @@ Klipy są zwalniane dwukrotnie, nie mają dźwięku, a ich koniec płynnie przec
 - Domena **arkakoszalin.pl** jest kupiona przez seohost. Abonentem (właścicielem) jest firma prowadząca restaurację. DNS: `ns1.seohost.pl` i `ns2.seohost.pl`.
 - HTTPS zapewnia certyfikat Let's Encrypt z panelu, który odnawia się sam. Główny adres to `https://arkakoszalin.pl` (bez www). Wersje z www i http przekierowują na niego (`public/.htaccess`).
 - Publikacja: `npm run deploy`. Polecenie sprawdza placeholdery, buduje stronę i wgrywa `dist/` przez FTP z szyfrowaniem TLS (FTPS). SSH na tym hostingu jest zamknięty, więc SFTP nie działa. Wysyłane są tylko pliki zmienione od ostatniej publikacji. Spis wgranych plików (`wgrane.json`) leży na serwerze poza katalogiem strony. Z serwera znikają tylko pliki, które skrypt sam wcześniej wgrał. Przed pierwszą publikacją albo w razie wątpliwości uruchom `npm run deploy:proba`, które pokaże zmiany i niczego nie wgra.
-- Dane dostępowe FTP są w pliku `.env` w katalogu głównym (wzór w `.env.example`). Ten plik nigdy nie trafia do repozytorium (jest w `.gitignore`). Na nowym komputerze skopiuj `.env.example` jako `.env` i wpisz login i hasło z panelu seohost.
+- Dane dostępowe FTP są w pliku `.env` w katalogu głównym (wzór w `.env.example`). Ten plik nigdy nie trafia do repozytorium (jest w `.gitignore`). Na nowym komputerze skopiuj `.env.example` jako `.env` i wpisz login i hasło z panelu seohost. Gdy publikacja kończy się błędem „530 Login incorrect”, hasło w `.env` jest nieaktualne: ustaw nowe w DirectAdmin („Konta FTP”) i wpisz je do `.env`.
 - Poczty w domenie nie zakładamy. Na stronie podajemy obecny adres e-mail restauracji.
 
 ## Widoczność w Google
 
-- **Strona sama dostarcza Google dane.** Na każdej podstronie są dane strukturalne schema.org (`src/components/DaneStrukturalne.astro`): nazwa witryny oraz restauracja w Hotelu Gromada z adresem, telefonem, e-mailem, logo, zdjęciami i linkiem do menu (gdy menu jest na stronie). Wszystko pochodzi z `kontakt.yaml`, więc zmiana danych kontaktowych nie wymaga zmian w kodzie. Mapę witryny `/sitemap-index.xml` buduje `@astrojs/sitemap`, a wskazuje ją `/robots.txt`.
+- **Strona sama dostarcza Google dane.** Na każdej podstronie są dane strukturalne schema.org (`src/components/DaneStrukturalne.astro`): nazwa witryny oraz restauracja w Hotelu Gromada z adresem, telefonem, e-mailem, logo, zdjęciami i linkiem do menu (gdy menu jest na stronie). Wszystko pochodzi z `kontakt.yaml`, więc zmiana danych kontaktowych nie wymaga zmian w kodzie. Mapę witryny `/sitemap-index.xml` buduje `@astrojs/sitemap`, a wskazuje ją `/robots.txt`. Każda podstrona wskazuje swoje wersje językowe znacznikami hreflang (pl, en, de).
 - **Mapa, godziny, zdjęcia i opinie w wynikach Google pochodzą z Profilu Firmy w Google** (business.google.com), a nie ze strony. Profil prowadzi właściciel repozytorium. Nazwa („Restauracja ARKA”), adres i telefon muszą w nim być dokładnie takie jak w `kontakt.yaml`, a godziny takie jak na stronie. Gdy zmieniasz je na stronie, zmień je też w profilu.
 - **Google Search Console** (search.google.com/search-console) to usługa typu „Prefiks URL” dla `https://arkakoszalin.pl/`, potwierdzona plikiem HTML od Google w `public/` (pliku nie usuwamy). Zgłasza się w niej mapę witryny: `https://arkakoszalin.pl/sitemap-index.xml`.
 
@@ -192,9 +225,11 @@ Klipy są zwalniane dwukrotnie, nie mają dźwięku, a ich koniec płynnie przec
 - [x] Uzupełnić albo usunąć placeholdery (`npm run sprawdz` bez błędów) i opublikować stronę (6.11.2026)
 - [x] Sprawdzić przekierowania z http i www na `https://arkakoszalin.pl` (6.11.2026)
 - [x] Otrzymać godziny otwarcia (6.11.2026)
-- [ ] Otrzymać menu z cenami i ofertę cateringu
+- [x] Otrzymać menu (23.11.2026, karta bez cen; na stronie menu jest bez cen)
+- [x] Otrzymać logo w wersji wektorowej (23.11.2026, PDF)
+- [x] Dodać niemiecką wersję strony (23.11.2026)
+- [ ] Otrzymać ofertę cateringu
 - [ ] Otrzymać cennik pakietów wesel, bankietów, imprez okolicznościowych i eventów firmowych
-- [ ] Otrzymać logo w wersji wektorowej (SVG, AI, EPS lub PDF; w wersji kolorowej i białej, plus sam znak bez napisu, jeśli istnieje)
 - [ ] Otrzymać od mamy wytyczne wyglądu albo akceptację stylu z wersji 1
 - [ ] Założyć i zweryfikować Profil Firmy w Google (nazwa, adres, telefon jak w `kontakt.yaml`), a po publikacji dodać w nim adres strony
 - [x] Potwierdzić stronę w Google Search Console (plik HTML w `public/`) i zgłosić mapę witryny (7.11.2026)

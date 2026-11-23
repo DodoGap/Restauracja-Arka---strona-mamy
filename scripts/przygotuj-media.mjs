@@ -1,6 +1,6 @@
 // Przygotowuje media strony z oryginałów w photos_videos/:
 // - zdjęcia sal → src/assets/zdjecia/ (Astro optymalizuje je przy buildzie),
-// - logo i ikonka wycięte z wizytówki → src/assets/logo/ i public/,
+// - logo i ikonki z wektorowego logo → src/assets/logo/ i public/,
 // - zapętlone klipy wideo bez dźwięku, zwolnione 2× → public/wideo/ (wraz z kadrem startowym .jpg).
 // Uruchomienie: npm run media
 import { execFileSync } from 'node:child_process';
@@ -9,15 +9,24 @@ import ffmpeg from 'ffmpeg-static';
 import sharp from 'sharp';
 
 const ZRODLA = 'photos_videos';
-const WIZYTOWKA = `${ZRODLA}/wizytówka ARKA.jpg`;
+// Wektorowe logo z „LOGO ARKA RESTAURANT.pdf”, zamienione raz na SVG programem mupdf (tekst jako ścieżki).
+// To cała strona A4 (595×842 pt) z logo na środku i przezroczystym tłem.
+const LOGO = `${ZRODLA}/logo-arka.svg`;
 const FILM_SALA = `${ZRODLA}/WhatsApp Video 2026-10-29 at 20.45.14.mp4`;
 const FILM_BUFET = `${ZRODLA}/WhatsApp Video 2026-10-29 at 20.45.37.mp4`;
 
+// [oryginał, plik w src/assets/zdjecia/, opcjonalnie obrót w stopniach].
+// Obrót prostuje przechylone zdjęcie: dodatni kąt obraca zgodnie z ruchem wskazówek zegara,
+// a puste rogi są odcinane z zachowaniem proporcji oryginału. Zdjęcia bez obrotu są kopiowane bez zmian.
 const ZDJECIA = [
   ['WhatsApp Image 2026-10-29 at 20.45.13.jpeg', 'zastawa-zblizenie.jpg'],
   ['WhatsApp Image 2026-10-29 at 20.45.13 (2).jpeg', 'stol-weselny.jpg'],
   ['WhatsApp Image 2026-10-29 at 20.45.13 (1).jpeg', 'sala-okragle-stoly.jpg'],
   ['WhatsApp Image 2026-10-29 at 20.45.14.jpeg', 'sala-kwiaty.jpg'],
+  ['WhatsApp Image 2026-11-20 at 18.38.21.jpeg', 'sala-dlugie-stoly.jpg', 7],
+  ['WhatsApp Image 2026-11-20 at 18.38.22.jpeg', 'stol-roze.jpg'],
+  ['WhatsApp Image 2026-11-20 at 18.38.22 (1).jpeg', 'bufet-ciasta.jpg'],
+  ['WhatsApp Image 2026-11-20 at 18.38.20.jpeg', 'stoly-kolumny.jpg'],
 ];
 
 // start i dlugosc w sekundach oryginalnego filmu; gotowy klip jest 2× dłuższy (zwolnienie),
@@ -34,24 +43,49 @@ mkdirSync('src/assets/zdjecia', { recursive: true });
 mkdirSync('src/assets/logo', { recursive: true });
 mkdirSync('public/wideo', { recursive: true });
 
-for (const [zrodlo, cel] of ZDJECIA) {
-  copyFileSync(`${ZRODLA}/${zrodlo}`, `src/assets/zdjecia/${cel}`);
+// Obraca zdjęcie i wycina ze środka największy prostokąt o proporcjach oryginału, w którym nie ma pustych rogów.
+async function wyprostuj(zrodlo, cel, kat) {
+  const { width: w, height: h } = await sharp(zrodlo).metadata();
+  const r = (Math.abs(kat) * Math.PI) / 180;
+  const skala = Math.min(w / (w * Math.cos(r) + h * Math.sin(r)), h / (w * Math.sin(r) + h * Math.cos(r)));
+  // 4 px zapasu, żeby w kadr nie weszły wygładzone krawędzie obróconego obrazu
+  const szerokosc = Math.floor(w * skala) - 4;
+  const wysokosc = Math.floor(h * skala) - 4;
+  const { data, info } = await sharp(zrodlo).rotate(kat).toBuffer({ resolveWithObject: true });
+  await sharp(data)
+    .extract({
+      left: Math.floor((info.width - szerokosc) / 2),
+      top: Math.floor((info.height - wysokosc) / 2),
+      width: szerokosc,
+      height: wysokosc,
+    })
+    .jpeg({ quality: 92, mozjpeg: true })
+    .toFile(cel);
 }
 
-await sharp(WIZYTOWKA)
-  .extract({ left: 40, top: 50, width: 215, height: 296 })
-  .trim({ threshold: 18 })
-  .extend({ top: 6, bottom: 6, left: 6, right: 6, background: '#ffffff' })
+for (const [zrodlo, cel, obrot] of ZDJECIA) {
+  if (obrot) await wyprostuj(`${ZRODLA}/${zrodlo}`, `src/assets/zdjecia/${cel}`, obrot);
+  else copyFileSync(`${ZRODLA}/${zrodlo}`, `src/assets/zdjecia/${cel}`);
+}
+
+// Logo renderowane w 4× (288 dpi). Każdy krok ma osobny potok, bo sharp w jednym potoku robi trim przed extract.
+const logo4x = await sharp(LOGO, { density: 288 }).png().toBuffer();
+await sharp(await sharp(logo4x).trim().toBuffer())
+  .resize({ height: 400 })
   .png()
   .toFile('src/assets/logo/logo-arka.png');
 
-const ikona = sharp(WIZYTOWKA)
-  .extract({ left: 97, top: 87, width: 122, height: 112 })
-  .trim({ threshold: 18 })
+// Ikonki: sam znak ze sztućcami i kieliszkiem (pas między górnym ornamentem a banerem RESTAURANT,
+// we współrzędnych renderu 4×), na białym kwadracie 180×180 z marginesem.
+const znak = await sharp(logo4x).extract({ left: 740, top: 630, width: 860, height: 900 }).png().toBuffer();
+const ikona = await sharp(await sharp(znak).trim().toBuffer())
   .resize(160, 160, { fit: 'contain', background: '#ffffff' })
-  .extend({ top: 10, bottom: 10, left: 10, right: 10, background: '#ffffff' });
-await ikona.clone().resize(64, 64).png().toFile('public/favicon.png');
-await ikona.clone().resize(180, 180).png().toFile('public/apple-touch-icon.png');
+  .flatten({ background: '#ffffff' })
+  .extend({ top: 10, bottom: 10, left: 10, right: 10, background: '#ffffff' })
+  .png()
+  .toBuffer();
+await sharp(ikona).resize(64, 64).png().toFile('public/favicon.png');
+await sharp(ikona).png().toFile('public/apple-touch-icon.png');
 
 for (const k of KLIPY) {
   const dlugoscPoZwolnieniu = k.dlugosc * 2;

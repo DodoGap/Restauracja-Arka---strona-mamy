@@ -1,0 +1,20 @@
+# Kategoria menu z karty „ARKA MENU.pdf” (2026-11-23). Menu jest bez cen (pozycja bez pola „cena”).
+# Format i kolejność kategorii: README.md („Menu, oferta przyjęć, catering, kontakt”).
+kolejnosc: 7
+nazwa:
+  pl: Placki i racuchy
+  en: Pancakes and potato pancakes
+  de: Pfannkuchen und Kartoffelpuffer
+opis:
+  pl: 4 sztuki
+  en: 4 pieces
+  de: 4 Stück
+pozycje:
+  - nazwa:
+      pl: Placki ziemniaczane z cukrem lub śmietaną
+      en: Potato pancakes with sugar or sour cream
+      de: Kartoffelpuffer mit Zucker oder saurer Sahne
+  - nazwa:
+      pl: Racuchy z jabłkami / z bitą śmietaną i czekoladą
+      en: Pancakes with apples / with whipped cream and chocolate
+      de: Apfelpfannkuchen / Apfelküchlein mit Schlagsahne und Schokolade

@@ -1,9 +1,11 @@
+import { existsSync, statSync } from 'node:fs';
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import { locale, type Jezyk } from '../i18n/ui';
+import { jezyki, locale, type Jezyk } from '../i18n/ui';
 
 // Teksty, których restauracja jeszcze nie dostarczyła, mają postać „[DO UZUPEŁNIENIA: …]”
-// (po angielsku „[TO BE COMPLETED: …]”). Na stronie są wyróżnione, a `npm run sprawdz` je wylicza.
-const ZNACZNIK_BRAKU = /\[(DO UZUPEŁNIENIA|TO BE COMPLETED)/;
+// (po angielsku „[TO BE COMPLETED: …]”, po niemiecku „[ZU ERGÄNZEN: …]”). Na stronie są wyróżnione,
+// a `npm run sprawdz` je wylicza.
+const ZNACZNIK_BRAKU = /\[(DO UZUPEŁNIENIA|TO BE COMPLETED|ZU ERGÄNZEN)/;
 
 export function jestDoUzupelnienia(tekst: string): boolean {
   return ZNACZNIK_BRAKU.test(tekst);
@@ -44,38 +46,73 @@ export async function jestMenu(): Promise<boolean> {
   return (await kategorieMenu()).length > 0;
 }
 
+// Karta menu do pobrania: PDF w public/pliki/, ten sam we wszystkich językach.
+// Gdy pliku nie ma, przycisk na podstronie Menu znika.
+const KARTA_MENU = 'pliki/menu-arka.pdf';
+
+export function kartaMenu(): { adres: string; rozmiar: number } | undefined {
+  const sciezka = `public/${KARTA_MENU}`;
+  if (!existsSync(sciezka)) return undefined;
+  return { adres: `/${KARTA_MENU}`, rozmiar: statSync(sciezka).size };
+}
+
 export async function catering() {
   const wpis = await getEntry('catering', 'oferta');
   if (!wpis) throw new Error('Brak oferty cateringu w src/content/catering.yaml (klucz „oferta”).');
   return wpis.data;
 }
 
-export interface Aktualnosc {
-  slug: string;
-  pl: CollectionEntry<'aktualnosci'>;
-  en: CollectionEntry<'aktualnosci'>;
+// Zdjęcia galerii (src/content/galeria.yaml) pogrupowane według miesięcy, od najnowszego.
+// W miesiącu kolejność jest taka jak w pliku. Wpis z polem „oferta” bierze zdjęcie i opis z oferty przyjęć.
+export async function zdjeciaGalerii() {
+  const wpis = await getEntry('galeria', 'galeria');
+  if (!wpis) throw new Error('Brak listy zdjęć w src/content/galeria.yaml (klucz „galeria”).');
+  const zdjecia = await Promise.all(
+    wpis.data.zdjecia.map(async ({ miesiac, oferta, zdjecie, opis }) => {
+      if (!oferta) return { miesiac, zdjecie: zdjecie!, opis: opis! };
+      const o = await getEntry(oferta);
+      if (!o) throw new Error(`Galeria: nie ma oferty „${oferta.id}” w src/content/przyjecia/.`);
+      return { miesiac, zdjecie: o.data.zdjecie, opis: o.data.zdjecieOpis };
+    }),
+  );
+  const miesiace = [...new Set(zdjecia.map((z) => z.miesiac))].sort().reverse();
+  return miesiace.map((miesiac) => ({ miesiac, zdjecia: zdjecia.filter((z) => z.miesiac === miesiac) }));
 }
 
-// Każda aktualność istnieje w obu językach pod tą samą nazwą pliku; brak pary przerywa build.
+// „2026-11” → „Listopad 2026” albo „November 2026”.
+export function formatujMiesiac(miesiac: string, jezyk: Jezyk): string {
+  const [rok, numer] = miesiac.split('-').map(Number);
+  const tekst = new Intl.DateTimeFormat(locale[jezyk], { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+    new Date(Date.UTC(rok, numer - 1, 1)),
+  );
+  return tekst.charAt(0).toLocaleUpperCase(locale[jezyk]) + tekst.slice(1);
+}
+
+export type Aktualnosc = { slug: string } & Record<Jezyk, CollectionEntry<'aktualnosci'>>;
+
+// Każda aktualność istnieje we wszystkich językach pod tą samą nazwą pliku; brak któregoś pliku przerywa build.
 export async function aktualnosci(): Promise<Aktualnosc[]> {
-  const pary = new Map<string, Partial<Record<Jezyk, CollectionEntry<'aktualnosci'>>>>();
+  const wersje = new Map<string, Partial<Record<Jezyk, CollectionEntry<'aktualnosci'>>>>();
   for (const wpis of await getCollection('aktualnosci')) {
     const [jezyk, slug] = wpis.id.split('/') as [Jezyk, string];
-    pary.set(slug, { ...pary.get(slug), [jezyk]: wpis });
+    wersje.set(slug, { ...wersje.get(slug), [jezyk]: wpis });
   }
-  return [...pary]
-    .map(([slug, { pl, en }]) => {
-      if (!pl || !en) {
-        const brak = pl ? 'en' : 'pl';
-        throw new Error(`Aktualność „${slug}” nie ma pliku w src/content/aktualnosci/${brak}/.`);
-      }
-      return { slug, pl, en };
+  return [...wersje]
+    .map(([slug, pliki]) => {
+      const brak = jezyki.find((j) => !pliki[j]);
+      if (brak) throw new Error(`Aktualność „${slug}” nie ma pliku w src/content/aktualnosci/${brak}/.`);
+      return { slug, ...pliki } as Aktualnosc;
     })
     .sort((a, b) => b.pl.data.opublikowano.getTime() - a.pl.data.opublikowano.getTime());
 }
 
 export function formatujDate(data: Date, jezyk: Jezyk): string {
   return new Intl.DateTimeFormat(locale[jezyk], { day: 'numeric', month: 'long', year: 'numeric' }).format(data);
+}
+
+// Rozmiar pliku w MB z jednym miejscem po przecinku, np. „1,4 MB” (po angielsku „1.4 MB”).
+export function formatujRozmiar(bajty: number, jezyk: Jezyk): string {
+  return `${new Intl.NumberFormat(locale[jezyk], { maximumFractionDigits: 1 }).format(bajty / 1024 / 1024)} MB`;
 }
 
 export function formatujLiczbe(liczba: number, jezyk: Jezyk): string {

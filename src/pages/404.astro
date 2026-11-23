@@ -15,7 +15,10 @@ const s = await strona('nie-znaleziono');
       <h1>{s.tytul.pl}</h1>
       <Ornament />
       <p><a class="przycisk przycisk--zielony" href={trasy.glowna.pl}>{ui.pl.wrocNaGlowna}</a></p>
-      <p class="przypis" lang="en">{s.tytul.en} · <a href={trasy.glowna.en}>{ui.en.wrocNaGlowna}</a></p>
+      <p class="przypis">
+        <span lang="en">{s.tytul.en} · <a href={trasy.glowna.en}>{ui.en.wrocNaGlowna}</a></span><br />
+        <span lang="de">{s.tytul.de} · <a href={trasy.glowna.de}>{ui.de.wrocNaGlowna}</a></span>
+      </p>
     </div>
   </section>
 </Uklad>

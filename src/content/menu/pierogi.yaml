@@ -1,0 +1,40 @@
+# Kategoria menu z karty „ARKA MENU.pdf” (2026-11-23). Menu jest bez cen (pozycja bez pola „cena”).
+# Opis farszu pierogów ruskich pochodzi z niemieckiej i angielskiej wersji karty. Format: README.md.
+kolejnosc: 6
+nazwa:
+  pl: Pierogi
+  en: Pierogi (dumplings)
+  de: Pierogi (Teigtaschen)
+pozycje:
+  - nazwa:
+      pl: Pierogi ruskie podawane z cebulką
+      en: Pierogi ruskie with fried onions
+      de: Pierogi ruskie mit gebratenen Zwiebeln
+    opis:
+      pl: Z farszem z ziemniaków, twarogu i cebuli. 6 sztuk
+      en: Traditional Polish dumplings filled with potatoes, cottage cheese and onions. 6 pieces
+      de: Traditionelle polnische Teigtaschen, gefüllt mit Kartoffeln, Quark und Zwiebeln. 6 Stück
+  - nazwa:
+      pl: Pierogi z kapustą i grzybami
+      en: Pierogi with sauerkraut and mushrooms
+      de: Pierogi mit Sauerkraut und Pilzen
+    opis:
+      pl: 6 sztuk
+      en: 6 pieces
+      de: 6 Stück
+  - nazwa:
+      pl: Pierogi z mięsem drobiowo-wieprzowym
+      en: Pierogi with poultry and pork
+      de: Pierogi mit Geflügel- und Schweinefleisch
+    opis:
+      pl: 6 sztuk
+      en: 6 pieces
+      de: 6 Stück
+  - nazwa:
+      pl: Mix pierogów
+      en: Mixed pierogi
+      de: Pierogi-Mix
+    opis:
+      pl: 8 sztuk
+      en: 8 pieces
+      de: 8 Stück

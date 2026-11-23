@@ -1,6 +1,9 @@
-// Teksty interfejsu (nawigacja, przyciski, etykiety) w obu językach.
+// Teksty interfejsu (nawigacja, przyciski, etykiety) we wszystkich językach strony.
 // Treści o restauracji są w src/content/, nie tutaj.
-export type Jezyk = 'pl' | 'en';
+export type Jezyk = 'pl' | 'en' | 'de';
+
+// Kolejność języków w przełączniku i w znacznikach hreflang. Polski jest domyślny.
+export const jezyki = ['pl', 'en', 'de'] as const satisfies readonly Jezyk[];
 
 export const ui = {
   pl: {
@@ -15,8 +18,9 @@ export const ui = {
     galeria: 'Galeria',
     aktualnosci: 'Aktualności',
     kontakt: 'Kontakt',
-    innyJezyk: 'EN',
-    innyJezykOpis: 'English version',
+    // jak ten język przedstawia się w przełączniku języków na stronach w innych językach
+    jezykSkrot: 'PL',
+    jezykWersja: 'Wersja polska',
     restauracja: 'Restauracja',
     restauracjaTytul: 'Restauracja na co dzień',
     przyjeciaTytul: 'Przyjęcia i uroczystości',
@@ -45,6 +49,8 @@ export const ui = {
     cenaBrak: '[DO UZUPEŁNIENIA: cena]',
     walutaMenu: 'zł',
     cenyInfo: 'Ceny w złotych.',
+    cenyNaMiejscu: 'Aktualne ceny są dostępne w restauracji i pod numerem telefonu',
+    pobierzMenu: 'Pobierz kartę menu',
     jakZamowic: 'Jak zamówić',
     cateringOferta: 'Oferta',
     zamowCatering: 'Zamów catering',
@@ -68,8 +74,8 @@ export const ui = {
     galeria: 'Gallery',
     aktualnosci: 'News',
     kontakt: 'Contact',
-    innyJezyk: 'PL',
-    innyJezykOpis: 'Wersja polska',
+    jezykSkrot: 'EN',
+    jezykWersja: 'English version',
     restauracja: 'Restaurant',
     restauracjaTytul: 'Our restaurant',
     przyjeciaTytul: 'Celebrations and events',
@@ -98,6 +104,8 @@ export const ui = {
     cenaBrak: '[TO BE COMPLETED: price]',
     walutaMenu: 'PLN',
     cenyInfo: 'Prices in Polish zloty (PLN).',
+    cenyNaMiejscu: 'Current prices are available at the restaurant and by phone at',
+    pobierzMenu: 'Download the menu',
     jakZamowic: 'How to order',
     cateringOferta: 'Offer',
     zamowCatering: 'Order catering',
@@ -109,6 +117,61 @@ export const ui = {
     wrocNaGlowna: 'Back to the home page',
     stopkaOpis: 'Restaurant at Hotel Gromada in Koszalin',
   },
+  de: {
+    nazwa: 'Restaurant ARKA',
+    przejdzDoTresci: 'Zum Inhalt springen',
+    nawigacja: 'Hauptnavigation',
+    otworzNawigacje: 'Navigationsmenü öffnen',
+    stronaGlowna: 'Restaurant ARKA – Startseite',
+    menu: 'Speisekarte',
+    przyjecia: 'Feiern',
+    catering: 'Catering',
+    galeria: 'Galerie',
+    aktualnosci: 'Aktuelles',
+    kontakt: 'Kontakt',
+    jezykSkrot: 'DE',
+    jezykWersja: 'Deutsche Version',
+    restauracja: 'Restaurant',
+    restauracjaTytul: 'Unser Restaurant',
+    przyjeciaTytul: 'Feiern und Veranstaltungen',
+    cateringTytul: 'Catering und Speisen zum Mitnehmen',
+    aktualnosciTytul: 'Aktuelles',
+    kontaktTytul: 'Fragen Sie nach einem freien Termin',
+    zadzwon: 'Anrufen',
+    napisz: 'E-Mail schreiben',
+    zobaczMenu: 'Zur Speisekarte',
+    zobaczOferte: 'Zum Angebot',
+    zobaczCatering: 'Catering-Angebot',
+    wszystkieAktualnosci: 'Alle Neuigkeiten',
+    czytajDalej: 'Weiterlesen',
+    wrocDoAktualnosci: 'Alle Neuigkeiten',
+    brakAktualnosci: 'Neuigkeiten erscheinen hier in Kürze.',
+    godzinyOtwarcia: 'Öffnungszeiten',
+    adres: 'Adresse',
+    telefon: 'Telefon',
+    email: 'E-Mail',
+    dojazd: 'Route in Google Maps planen',
+    coObejmuje: 'Was das Angebot umfasst',
+    ofertaICeny: 'Angebot und Preise',
+    ofertaNaZapytanie: 'Details zum Angebot und Preise erfahren Sie telefonisch oder per E-Mail.',
+    pakietyTytul: 'Pakete und Preise',
+    pozostalePrzyjecia: 'Weitere Feiern',
+    cenaBrak: '[ZU ERGÄNZEN: Preis]',
+    walutaMenu: 'zł',
+    cenyInfo: 'Preise in Złoty (PLN).',
+    cenyNaMiejscu: 'Aktuelle Preise erfahren Sie im Restaurant und telefonisch unter',
+    pobierzMenu: 'Speisekarte herunterladen',
+    jakZamowic: 'So bestellen Sie',
+    cateringOferta: 'Angebot',
+    zamowCatering: 'Catering bestellen',
+    osobaKontaktowa: 'Kontaktperson',
+    zdjecia: 'Fotos',
+    filmy: 'Videos',
+    powiekszZdjecie: 'Foto vergrößern',
+    zamknij: 'Schließen',
+    wrocNaGlowna: 'Zurück zur Startseite',
+    stopkaOpis: 'Restaurant im Hotel Gromada in Koszalin',
+  },
 } satisfies Record<Jezyk, Record<string, string>>;
 
-export const locale: Record<Jezyk, string> = { pl: 'pl-PL', en: 'en-GB' };
+export const locale: Record<Jezyk, string> = { pl: 'pl-PL', en: 'en-GB', de: 'de-DE' };

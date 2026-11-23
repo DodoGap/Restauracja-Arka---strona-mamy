@@ -1,0 +1,36 @@
+# Kategoria menu z karty „ARKA MENU.pdf” (2026-11-23). Menu jest bez cen (pozycja bez pola „cena”).
+# Format i kolejność kategorii: README.md („Menu, oferta przyjęć, catering, kontakt”).
+kolejnosc: 5
+nazwa:
+  pl: Sałatki
+  en: Salads
+  de: Salate
+opis:
+  pl: Porcja 300 g
+  en: Portion 300 g
+  de: Portion 300 g
+pozycje:
+  - nazwa:
+      pl: Insalata Greca / Sałatka grecka
+      en: Insalata Greca / Greek salad
+      de: Insalata Greca / Griechischer Salat
+    opis:
+      pl: Mix sałat, ser feta, pomidorki, ogórki, oliwki, kukurydza, papryka czerwona, sos vinaigrette
+      en: Mixed salad leaves, feta cheese, cherry tomatoes, cucumbers, olives, sweetcorn, red bell pepper, vinaigrette dressing
+      de: Salatmix, Feta-Käse, Cherrytomaten, Gurken, Oliven, Mais, rote Paprika, Vinaigrette-Dressing
+  - nazwa:
+      pl: Insalata di Pollo / Sałatka Cezar z kurczakiem
+      en: Insalata di Pollo / Caesar salad with chicken
+      de: Insalata di Pollo / Caesar-Salat mit Hähnchen
+    opis:
+      pl: Mix sałat, kurczak, pomidorki, ogórki, kukurydza, papryka czerwona, sos czosnkowy
+      en: Mixed salad leaves, chicken, cherry tomatoes, cucumbers, sweetcorn, red bell pepper, garlic dressing
+      de: Salatmix, Hähnchen, Cherrytomaten, Gurken, Mais, rote Paprika, Knoblauch-Dressing
+  - nazwa:
+      pl: Insalata di Salmone / Sałatka z łososiem i krewetkami
+      en: Insalata di Salmone / Salad with salmon and prawns
+      de: Insalata di Salmone / Salat mit Lachs und Garnelen
+    opis:
+      pl: Mix sałat, łosoś wędzony, krewetki królewskie, pomidorki, ogórki, oliwki, kukurydza, papryka czerwona, sos vinaigrette
+      en: Mixed salad leaves, smoked salmon, king prawns, cherry tomatoes, cucumbers, olives, sweetcorn, red bell pepper, vinaigrette dressing
+      de: Salatmix, Räucherlachs, Riesengarnelen, Cherrytomaten, Gurken, Oliven, Mais, rote Paprika, Vinaigrette-Dressing

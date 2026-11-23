@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo/logo-arka.png';
 import { trasaPrzyjecia, trasy } from '../i18n/trasy';
-import { ui, type Jezyk } from '../i18n/ui';
+import { jezyki, ui, type Jezyk } from '../i18n/ui';
 import { jestMenu, przyjecia } from '../lib/tresci';
 
 interface Props {
@@ -12,7 +12,8 @@ interface Props {
 
 const { jezyk, alternatywy } = Astro.props;
 const t = ui[jezyk];
-const innyJezyk: Jezyk = jezyk === 'pl' ? 'en' : 'pl';
+// Przełącznik prowadzi do tej samej podstrony w pozostałych językach.
+const inneJezyki = jezyki.filter((j) => j !== jezyk);
 
 const sciezka = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const aktywna = (adres: string) => (sciezka.startsWith(adres) ? 'page' : undefined);
@@ -78,10 +79,14 @@ const pozycje = [
           ))
         }
         <li class="nawigacja__jezyk">
-          <a href={alternatywy[innyJezyk]} hreflang={innyJezyk} lang={innyJezyk} title={t.innyJezykOpis}>
-            <span aria-hidden="true">{t.innyJezyk}</span>
-            <span class="sr-only">{t.innyJezykOpis}</span>
-          </a>
+          {
+            inneJezyki.map((j) => (
+              <a href={alternatywy[j]} hreflang={j} lang={j} title={ui[j].jezykWersja}>
+                <span aria-hidden="true">{ui[j].jezykSkrot}</span>
+                <span class="sr-only">{ui[j].jezykWersja}</span>
+              </a>
+            ))
+          }
         </li>
       </ul>
     </nav>

@@ -1,0 +1,24 @@
+# Kategoria menu z karty „ARKA MENU.pdf” (2026-11-23). Menu jest bez cen (pozycja bez pola „cena”).
+# Format i kolejność kategorii: README.md („Menu, oferta przyjęć, catering, kontakt”).
+kolejnosc: 8
+nazwa:
+  pl: Naleśniki
+  en: Crêpes
+  de: Crêpes
+opis:
+  pl: 2 sztuki
+  en: 2 pieces
+  de: 2 Stück
+pozycje:
+  - nazwa:
+      pl: Naleśniki z dżemem i cukrem pudrem
+      en: Crêpes with jam and powdered sugar
+      de: Crêpes mit Marmelade und Puderzucker
+  - nazwa:
+      pl: Naleśniki z twarogiem polane czekoladą
+      en: Crêpes with cottage cheese and chocolate sauce
+      de: Crêpes mit Quark und Schokoladensoße
+  - nazwa:
+      pl: Naleśniki z nutellą i bananem
+      en: Crêpes with Nutella and banana
+      de: Crêpes mit Nutella und Banane

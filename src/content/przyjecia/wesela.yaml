@@ -5,19 +5,24 @@ kolejnosc: 1
 tytul:
   pl: Wesela
   en: Weddings
+  de: Hochzeiten
 opisSeo:
   pl: "Wesela w Restauracji ARKA w Hotelu Gromada w Koszalinie. Zapytaj o wolny termin i ofertę."
   en: "Weddings at ARKA Restaurant, Hotel Gromada, Koszalin. Ask about available dates and the offer."
+  de: "Hochzeiten im Restaurant ARKA im Hotel Gromada in Koszalin. Fragen Sie nach freien Terminen und unserem Angebot."
 zajawka:
   pl: Przyjęcie weselne w jasnych salach Restauracji ARKA.
   en: Your wedding reception in the bright halls of ARKA Restaurant.
+  de: Ihre Hochzeitsfeier in den hellen Sälen des Restaurants ARKA.
 wstep:
   pl: Organizujemy przyjęcia weselne w Restauracji ARKA w Hotelu Gromada w Koszalinie. Zadbamy o wyjątkową atmosferę i niezapomniane wspomnienia z tego dnia.
   en: We host wedding receptions at ARKA Restaurant in Hotel Gromada, Koszalin. We will take care of a unique atmosphere and unforgettable memories of your day.
+  de: Wir richten Hochzeitsfeiern im Restaurant ARKA im Hotel Gromada in Koszalin aus. Wir sorgen für eine einzigartige Atmosphäre und unvergessliche Erinnerungen an diesen Tag.
 zdjecie: ../../assets/zdjecia/stol-weselny.jpg
 zdjecieOpis:
   pl: Długi stół weselny z białym obrusem, srebrnymi podtalerzami i zielonym bieżnikiem
   en: A long wedding table with a white tablecloth, silver charger plates and a green runner
+  de: Eine lange Hochzeitstafel mit weißer Tischdecke, silbernen Platztellern und grünem Tischläufer
 wideo: zastawa
 oferta: []
 pakiety: []

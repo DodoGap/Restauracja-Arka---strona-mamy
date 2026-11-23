@@ -4,82 +4,110 @@ glowna:
   tytul:
     pl: Restauracja ARKA w Hotelu Gromada – Koszalin
     en: ARKA Restaurant at Hotel Gromada – Koszalin
+    de: Restaurant ARKA im Hotel Gromada – Koszalin
   opisSeo:
     pl: "Restauracja ARKA w Hotelu Gromada w Koszalinie: restauracja, wesela, bankiety, imprezy okolicznościowe i eventy firmowe."
     en: "ARKA Restaurant at Hotel Gromada in Koszalin: restaurant, weddings, banquets, celebrations and corporate events."
+    de: "Restaurant ARKA im Hotel Gromada in Koszalin: Restaurant, Hochzeiten, Bankette, Feierlichkeiten und Firmenveranstaltungen."
   sekcje:
     heroNadtytul:
       pl: Restauracja w Hotelu Gromada · Koszalin
       en: Restaurant at Hotel Gromada · Koszalin
+      de: Restaurant im Hotel Gromada · Koszalin
     heroTytul:
       pl: Restauracja ARKA
       en: ARKA Restaurant
+      de: Restaurant ARKA
     heroLead:
       pl: Bankiety, wesela, imprezy okolicznościowe i eventy firmowe oraz restauracja na co dzień.
       en: Banquets, weddings, celebrations and corporate events, as well as our everyday restaurant.
+      de: Bankette, Hochzeiten, Feierlichkeiten und Firmenveranstaltungen sowie unser Restaurant für jeden Tag.
     restauracjaOpis:
       pl: Restauracja ARKA mieści się w Hotelu Gromada w Koszalinie. Zapraszamy na posiłki z naszej kuchni, a na rodzinne uroczystości, wesela i spotkania firmowe przygotowujemy przyjęcia w naszych salach.
       en: ARKA Restaurant is located in Hotel Gromada in Koszalin. We welcome you to enjoy meals from our kitchen, and we host family celebrations, weddings and company gatherings in our halls.
+      de: Das Restaurant ARKA befindet sich im Hotel Gromada in Koszalin. Wir laden Sie zu Gerichten aus unserer Küche ein und richten in unseren Sälen Familienfeiern, Hochzeiten und Firmentreffen aus.
     przyjeciaOpis:
       pl: Bankiety, wesela, imprezy okolicznościowe i eventy firmowe w jasnych salach Restauracji ARKA.
       en: Banquets, weddings, celebrations and corporate events in the bright halls of ARKA Restaurant.
+      de: Bankette, Hochzeiten, Feierlichkeiten und Firmenveranstaltungen in den hellen Sälen des Restaurants ARKA.
     haslo:
       pl: Zadbamy o wyjątkową atmosferę i niezapomniane wspomnienia z każdej uroczystości
       en: We will take care of a unique atmosphere and unforgettable memories of every celebration
+      de: Wir sorgen für eine einzigartige Atmosphäre und unvergessliche Erinnerungen an jede Feier
     kontaktOpis:
       pl: Termin, liczbę gości i szczegóły przyjęcia najlepiej omówić bezpośrednio.
       en: The best way to discuss the date, number of guests and details of your event is to contact us directly.
+      de: Termin, Gästezahl und Einzelheiten Ihrer Feier besprechen Sie am besten direkt mit uns.
 
 menu:
   tytul:
     pl: Menu
     en: Menu
+    de: Speisekarte
   opisSeo:
     pl: Menu Restauracji ARKA w Hotelu Gromada w Koszalinie.
     en: The menu of ARKA Restaurant at Hotel Gromada in Koszalin.
+    de: Die Speisekarte des Restaurants ARKA im Hotel Gromada in Koszalin.
+  # Wstęp oparty na kategoriach z karty menu („ARKA MENU.pdf”, 2026-11-23).
+  wstep:
+    pl: Zupy, dania obiadowe i rybne, makarony, sałatki, pierogi, placki i naleśniki oraz dania dla dzieci.
+    en: Soups, lunch and fish dishes, pasta, salads, pierogi, pancakes and crêpes, and kids' meals.
+    de: Suppen, Mittags- und Fischgerichte, Pasta, Salate, Pierogi, Pfannkuchen und Crêpes sowie Kindergerichte.
 
 catering:
   tytul:
     pl: Catering i dania na wynos
     en: Catering and takeaway
+    de: Catering und Speisen zum Mitnehmen
   opisSeo:
     pl: Catering i dania na wynos z Restauracji ARKA w Koszalinie.
     en: Catering and takeaway dishes from ARKA Restaurant in Koszalin.
+    de: Catering und Speisen zum Mitnehmen vom Restaurant ARKA in Koszalin.
 
 galeria:
   tytul:
     pl: Galeria
     en: Gallery
+    de: Galerie
   opisSeo:
     pl: Zdjęcia i filmy z sal Restauracji ARKA w Hotelu Gromada w Koszalinie.
     en: Photos and videos of the halls of ARKA Restaurant at Hotel Gromada in Koszalin.
+    de: Fotos und Videos aus den Sälen des Restaurants ARKA im Hotel Gromada in Koszalin.
   wstep:
     pl: Sale, nakryte stoły i przyjęcia w Restauracji ARKA.
     en: The halls, table settings and receptions at ARKA Restaurant.
+    de: Säle, gedeckte Tische und Feiern im Restaurant ARKA.
 
 aktualnosci:
   tytul:
     pl: Aktualności
     en: News
+    de: Aktuelles
   opisSeo:
     pl: Aktualności i wydarzenia w Restauracji ARKA w Koszalinie.
     en: News and events at ARKA Restaurant in Koszalin.
+    de: Neuigkeiten und Veranstaltungen im Restaurant ARKA in Koszalin.
 
 kontakt:
   tytul:
     pl: Kontakt
     en: Contact
+    de: Kontakt
   opisSeo:
     pl: "Kontakt z Restauracją ARKA: telefon, e-mail, adres i dojazd do Hotelu Gromada w Koszalinie."
     en: "Contact ARKA Restaurant: phone, e-mail, address and directions to Hotel Gromada in Koszalin."
+    de: "Kontakt zum Restaurant ARKA: Telefon, E-Mail, Adresse und Anfahrt zum Hotel Gromada in Koszalin."
   wstep:
     pl: Zapraszamy do kontaktu w sprawie rezerwacji, przyjęć i cateringu.
     en: Get in touch about reservations, events and catering.
+    de: Kontaktieren Sie uns gern zu Reservierungen, Feiern und Catering.
 
 nie-znaleziono:
   tytul:
     pl: Nie ma takiej strony
     en: Page not found
+    de: Seite nicht gefunden
   opisSeo:
     pl: Strona nie istnieje.
     en: This page does not exist.
+    de: Diese Seite existiert nicht.

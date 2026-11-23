@@ -7,6 +7,7 @@ arka:
     funkcja:
       pl: manager Restauracji ARKA
       en: Manager of ARKA Restaurant
+      de: Managerin des Restaurants ARKA
   telefon: "+48 601 652 642"
   email: restauracja.arka.koszalin@wp.pl
   # „nazwa” to pierwsza linia adresu na stronie (ustalenie z 2026-11-07). Mapy Google i dane
@@ -15,6 +16,7 @@ arka:
     nazwa:
       pl: Restauracja ARKA w Hotelu Gromada
       en: ARKA Restaurant at Hotel Gromada
+      de: Restaurant ARKA im Hotel Gromada
     ulica: ul. Zwycięstwa 20-24
     kod: 75-035
     miasto: Koszalin
@@ -24,6 +26,8 @@ arka:
     - dni:
         pl: Poniedziałek–niedziela
         en: Monday–Sunday
+        de: Montag–Sonntag
       godziny:
         pl: "14:00–21:00"
         en: "14:00–21:00"
+        de: "14:00–21:00 Uhr"

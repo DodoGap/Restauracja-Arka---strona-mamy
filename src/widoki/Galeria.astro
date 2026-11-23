@@ -8,7 +8,7 @@ import salaKwiaty from '../assets/zdjecia/sala-kwiaty.jpg';
 import { trasy } from '../i18n/trasy';
 import { ui, type Jezyk } from '../i18n/ui';
 import { klipy, type Klip } from '../lib/klipy';
-import { przyjecia, strona } from '../lib/tresci';
+import { formatujMiesiac, strona, zdjeciaGalerii } from '../lib/tresci';
 
 interface Props {
   jezyk: Jezyk;
@@ -18,12 +18,19 @@ const { jezyk } = Astro.props;
 const t = ui[jezyk];
 const s = await strona('galeria');
 
-// Zdjęcia i ich opisy pochodzą z ofert przyjęć, żeby opisy nie rozjechały się w dwóch miejscach.
-const zdjecia = await Promise.all(
-  (await przyjecia()).map(async (o) => ({
-    src: o.data.zdjecie,
-    opis: o.data.zdjecieOpis[jezyk],
-    duze: (await getImage({ src: o.data.zdjecie, width: 1600 })).src,
+// Zdjęcia z src/content/galeria.yaml w sekcjach miesięcy, od najnowszego. Kotwica sekcji (#zdjecia-RRRR-MM)
+// jest taka sama w obu językach, więc aktualności mogą linkować do zdjęć z danego miesiąca.
+const albumy = await Promise.all(
+  (await zdjeciaGalerii()).map(async ({ miesiac, zdjecia }) => ({
+    kotwica: `zdjecia-${miesiac}`,
+    tytul: formatujMiesiac(miesiac, jezyk),
+    zdjecia: await Promise.all(
+      zdjecia.map(async ({ zdjecie, opis }) => ({
+        src: zdjecie,
+        opis: opis[jezyk],
+        duze: (await getImage({ src: zdjecie, width: 1600 })).src,
+      })),
+    ),
   })),
 );
 const filmy = Object.keys(klipy) as Klip[];
@@ -38,17 +45,31 @@ const filmy = Object.keys(klipy) as Klip[];
         <h2>{t.zdjecia}</h2>
         <Ornament />
       </div>
-      <ul class="galeria">
+      <div class="albumy">
         {
-          zdjecia.map((z) => (
-            <li class="pojaw">
-              <a href={z.duze} data-powiekszenie data-opis={z.opis} aria-label={`${t.powiekszZdjecie}: ${z.opis}`}>
-                <Image src={z.src} alt={z.opis} widths={[400, 800]} sizes="(min-width: 64rem) 25vw, (min-width: 40rem) 50vw, 100vw" />
-              </a>
-            </li>
+          albumy.map((album) => (
+            <section class="album" id={album.kotwica} aria-labelledby={`${album.kotwica}-tytul`}>
+              <h3 class="album__tytul pojaw" id={`${album.kotwica}-tytul`}>
+                {album.tytul}
+              </h3>
+              <ul class="galeria">
+                {album.zdjecia.map((z) => (
+                  <li class="pojaw">
+                    <a href={z.duze} data-powiekszenie data-opis={z.opis} aria-label={`${t.powiekszZdjecie}: ${z.opis}`}>
+                      <Image
+                        src={z.src}
+                        alt={z.opis}
+                        widths={[400, 800]}
+                        sizes="(min-width: 64rem) 25vw, (min-width: 40rem) 50vw, 100vw"
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))
         }
-      </ul>
+      </div>
 
       <div class="naglowek-sekcji pojaw">
         <h2>{t.filmy}</h2>

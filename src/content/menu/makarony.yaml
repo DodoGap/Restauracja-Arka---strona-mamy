@@ -1,0 +1,52 @@
+# Kategoria menu z karty „ARKA MENU.pdf” (2026-11-23). Menu jest bez cen (pozycja bez pola „cena”).
+# Format i kolejność kategorii: README.md („Menu, oferta przyjęć, catering, kontakt”).
+kolejnosc: 4
+nazwa:
+  pl: Makarony
+  en: Pasta
+  de: Pasta
+opis:
+  pl: Porcja 350 g
+  en: Portion 350 g
+  de: Portion 350 g
+pozycje:
+  - nazwa:
+      pl: Spaghetti Bolognese
+      en: Spaghetti Bolognese
+      de: Spaghetti Bolognese
+    opis:
+      pl: Mięso wieprzowe, sos pomidorowy, ser
+      en: Pork, tomato sauce, cheese
+      de: Schweinefleisch, Tomatensoße, Käse
+  - nazwa:
+      pl: Spaghetti à la Carbonara
+      en: Spaghetti à la Carbonara
+      de: Spaghetti à la Carbonara
+    opis:
+      pl: Boczek wędzony, szynka, sos śmietanowy
+      en: Smoked bacon, ham, cream sauce
+      de: Geräucherter Speck, Schinken, Sahnesoße
+  - nazwa:
+      pl: Panna Rosso
+      en: Panna Rosso
+      de: Panna Rosso
+    opis:
+      pl: Sos śmietanowo-pomidorowy, kurczak, cebula, pieczarki, czosnek, zapiekane serem
+      en: Creamy tomato sauce, chicken, onions, mushrooms, garlic, topped with melted cheese
+      de: Sahne-Tomatensoße, Hähnchen, Zwiebeln, Champignons, Knoblauch, mit Käse überbacken
+  - nazwa:
+      pl: Penne Broccoli con Pollo
+      en: Penne Broccoli con Pollo
+      de: Penne Broccoli con Pollo
+    opis:
+      pl: Kurczak, brokuły, czosnek, cebula, zapiekany z serem
+      en: Chicken, broccoli, garlic, onions, topped with melted cheese
+      de: Hähnchen, Brokkoli, Knoblauch, Zwiebeln, mit Käse überbacken
+  - nazwa:
+      pl: Penne Spinaci
+      en: Penne Spinaci
+      de: Penne Spinaci
+    opis:
+      pl: Kurczak, czosnek, szpinak, sos śmietanowy
+      en: Chicken, garlic, spinach, cream sauce
+      de: Hähnchen, Knoblauch, Spinat, Sahnesoße

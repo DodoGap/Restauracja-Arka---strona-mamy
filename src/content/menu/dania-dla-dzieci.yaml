@@ -1,0 +1,28 @@
+# Kategoria menu z karty „ARKA MENU.pdf” (2026-11-23). Menu jest bez cen (pozycja bez pola „cena”).
+# Format i kolejność kategorii: README.md („Menu, oferta przyjęć, catering, kontakt”).
+kolejnosc: 9
+nazwa:
+  pl: Dania dla dzieci
+  en: Kids' meals
+  de: Kindergerichte
+opis:
+  pl: Porcja 450 g
+  en: Portion 450 g
+  de: Portion 450 g
+pozycje:
+  - nazwa:
+      pl: Nuggetsy z kurczaka
+      en: Chicken nuggets
+      de: Hähnchen-Nuggets
+    opis:
+      pl: Frytki lub ziemniaki gotowane i surówka
+      en: French fries or boiled potatoes and salad
+      de: Pommes frites oder gekochte Kartoffeln und Salat
+  - nazwa:
+      pl: Paluszki rybne lub filecik z dorsza
+      en: Fish fingers or cod fillet
+      de: Fischstäbchen oder Kabeljaufilet
+    opis:
+      pl: Frytki lub ziemniaki gotowane i surówka
+      en: French fries or boiled potatoes and salad
+      de: Pommes frites oder gekochte Kartoffeln und Salat

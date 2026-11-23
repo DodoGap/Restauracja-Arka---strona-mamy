@@ -1,10 +1,10 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// Każdy tekst widoczny na stronie ma wersję polską i angielską.
-// Brak którejkolwiek przerywa build, więc wersja EN nie może zostać w tyle.
-const tekst = z.object({ pl: z.string(), en: z.string() });
+// Każdy tekst widoczny na stronie ma wersję polską, angielską i niemiecką.
+// Brak którejkolwiek przerywa build, więc wersje EN i DE nie mogą zostać w tyle.
+const tekst = z.object({ pl: z.string(), en: z.string(), de: z.string() });
 
 // Cena w złotych; null oznacza cenę jeszcze nieznaną (na stronie pojawia się placeholder).
 const cena = z.number().nullable();
@@ -31,12 +31,15 @@ const strony = defineCollection({
   }),
 });
 
+// Kategoria menu: „opis” to np. porcja i dodatki do wszystkich dań kategorii. Pozycja bez pola „cena”
+// nie ma ceny na stronie (menu jest bez cen od 2026-11-23), a „cena: null” oznacza cenę do uzupełnienia.
 const menu = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/menu' }),
   schema: z.object({
     kolejnosc: z.number(),
     nazwa: tekst,
-    pozycje: z.array(z.object({ nazwa: tekst, opis: tekst.optional(), cena })),
+    opis: tekst.optional(),
+    pozycje: z.array(z.object({ nazwa: tekst, opis: tekst.optional(), cena: cena.optional() })),
   }),
 });
 
@@ -73,8 +76,30 @@ const catering = defineCollection({
   }),
 });
 
+// Zdjęcia galerii w kolejności z pliku. „miesiac” (RRRR-MM) wyznacza sekcję galerii. Zdjęcie oferty przyjęć
+// wskazuje pole „oferta” (zdjęcie i opis pochodzą wtedy z oferty), a pozostałe zdjęcia mają „zdjecie” i „opis”.
+const galeria = defineCollection({
+  loader: file('src/content/galeria.yaml'),
+  schema: ({ image }) =>
+    z.object({
+      zdjecia: z.array(
+        z
+          .object({
+            miesiac: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Pole „miesiac” ma postać RRRR-MM, np. "2026-11".'),
+            oferta: reference('przyjecia').optional(),
+            zdjecie: image().optional(),
+            opis: tekst.optional(),
+          })
+          .refine(
+            (w) => (w.oferta ? !w.zdjecie && !w.opis : Boolean(w.zdjecie && w.opis)),
+            'Zdjęcie w galerii ma albo pole „oferta”, albo pola „zdjecie” i „opis”.',
+          ),
+      ),
+    }),
+});
+
 const aktualnosci = defineCollection({
-  loader: glob({ pattern: '{pl,en}/*.md', base: './src/content/aktualnosci' }),
+  loader: glob({ pattern: '{pl,en,de}/*.md', base: './src/content/aktualnosci' }),
   schema: z.object({
     tytul: z.string(),
     opublikowano: z.coerce.date(),
@@ -82,4 +107,4 @@ const aktualnosci = defineCollection({
   }),
 });
 
-export const collections = { kontakt, strony, menu, przyjecia, catering, aktualnosci };
+export const collections = { kontakt, strony, menu, przyjecia, catering, galeria, aktualnosci };

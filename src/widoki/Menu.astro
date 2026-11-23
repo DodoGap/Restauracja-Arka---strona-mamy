@@ -1,4 +1,7 @@
 ---
+// Menu restauracji z src/content/menu/ (jedna kategoria na plik). Pozycja bez pola „cena” nie ma ceny
+// na stronie; gdy jest choć jedna taka pozycja, na górze menu pojawia się informacja, gdzie poznać ceny.
+// Pod nią jest przycisk do pobrania karty menu w PDF (public/pliki/, patrz kartaMenu() w lib/tresci.ts).
 import Cena from '../components/Cena.astro';
 import NaglowekStrony from '../components/NaglowekStrony.astro';
 import Ornament from '../components/Ornament.astro';
@@ -7,7 +10,7 @@ import Uklad from '../layouts/Uklad.astro';
 import zastawa from '../assets/zdjecia/zastawa-zblizenie.jpg';
 import { trasy } from '../i18n/trasy';
 import { ui, type Jezyk } from '../i18n/ui';
-import { kategorieMenu, strona } from '../lib/tresci';
+import { formatujRozmiar, kartaMenu, kategorieMenu, kontakt, strona, telefonLink } from '../lib/tresci';
 
 interface Props {
   jezyk: Jezyk;
@@ -16,7 +19,12 @@ interface Props {
 const { jezyk } = Astro.props;
 const t = ui[jezyk];
 const s = await strona('menu');
+const k = await kontakt();
 const kategorie = await kategorieMenu();
+const pozycje = kategorie.flatMap((kategoria) => kategoria.data.pozycje);
+const saCeny = pozycje.some((pozycja) => pozycja.cena !== undefined);
+const saPozycjeBezCen = pozycje.some((pozycja) => pozycja.cena === undefined);
+const karta = kartaMenu();
 ---
 
 <Uklad jezyk={jezyk} tytul={s.tytul[jezyk]} opis={s.opisSeo[jezyk]} alternatywy={trasy.menu}>
@@ -25,12 +33,33 @@ const kategorie = await kategorieMenu();
   <section class="sekcja">
     <div class="kontener kontener--waski">
       {
+        (saPozycjeBezCen || karta) && (
+          <div class="menu-wstep">
+            {saPozycjeBezCen && (
+              <p class="przypis">
+                {t.cenyNaMiejscu} <a href={telefonLink(k.telefon)}>{k.telefon}</a>.
+              </p>
+            )}
+            {karta && (
+              <a class="przycisk przycisk--obrys" href={karta.adres} download="Menu-ARKA.pdf" type="application/pdf">
+                {t.pobierzMenu} (PDF, {formatujRozmiar(karta.rozmiar, jezyk)})
+              </a>
+            )}
+          </div>
+        )
+      }
+      {
         kategorie.map((kategoria) => (
           <section class="menu-kategoria pojaw">
             <h2>
               <Tekst wartosc={kategoria.data.nazwa[jezyk]} />
             </h2>
             <Ornament />
+            {kategoria.data.opis && (
+              <p class="menu-kategoria__opis">
+                <Tekst wartosc={kategoria.data.opis[jezyk]} />
+              </p>
+            )}
             <ul class="menu-lista">
               {kategoria.data.pozycje.map((pozycja) => (
                 <li class="menu-pozycja">
@@ -38,8 +67,12 @@ const kategorie = await kategorieMenu();
                     <span class="menu-pozycja__nazwa">
                       <Tekst wartosc={pozycja.nazwa[jezyk]} />
                     </span>
-                    <span class="menu-pozycja__kropki" aria-hidden="true" />
-                    <Cena cena={pozycja.cena} jednostka={t.walutaMenu} jezyk={jezyk} />
+                    {pozycja.cena !== undefined && (
+                      <>
+                        <span class="menu-pozycja__kropki" aria-hidden="true" />
+                        <Cena cena={pozycja.cena} jednostka={t.walutaMenu} jezyk={jezyk} />
+                      </>
+                    )}
                   </div>
                   {pozycja.opis && (
                     <p class="menu-pozycja__opis">
@@ -52,7 +85,7 @@ const kategorie = await kategorieMenu();
           </section>
         ))
       }
-      <p class="przypis">{t.cenyInfo}</p>
+      {saCeny && <p class="przypis">{t.cenyInfo}</p>}
     </div>
   </section>
 </Uklad>

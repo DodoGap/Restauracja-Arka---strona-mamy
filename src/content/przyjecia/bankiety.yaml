@@ -5,19 +5,24 @@ kolejnosc: 2
 tytul:
   pl: Bankiety
   en: Banquets
+  de: Bankette
 opisSeo:
   pl: "Bankiety w Restauracji ARKA w Hotelu Gromada w Koszalinie. Zapytaj o wolny termin i ofertę."
   en: "Banquets at ARKA Restaurant, Hotel Gromada, Koszalin. Ask about available dates and the offer."
+  de: "Bankette im Restaurant ARKA im Hotel Gromada in Koszalin. Fragen Sie nach freien Terminen und unserem Angebot."
 zajawka:
   pl: Uroczyste bankiety w salach Restauracji ARKA.
   en: Formal banquets in the halls of ARKA Restaurant.
+  de: Festliche Bankette in den Sälen des Restaurants ARKA.
 wstep:
   pl: Organizujemy bankiety w salach Restauracji ARKA w Hotelu Gromada w Koszalinie.
   en: We host banquets in the halls of ARKA Restaurant in Hotel Gromada, Koszalin.
+  de: Wir richten Bankette in den Sälen des Restaurants ARKA im Hotel Gromada in Koszalin aus.
 zdjecie: ../../assets/zdjecia/zastawa-zblizenie.jpg
 zdjecieOpis:
   pl: Nakryty stół ze srebrnymi podtalerzami, szarymi serwetkami i kieliszkami
   en: A set table with silver charger plates, grey napkins and glasses
+  de: Ein gedeckter Tisch mit silbernen Platztellern, grauen Servietten und Gläsern
 wideo: przekaski
 oferta: []
 pakiety: []

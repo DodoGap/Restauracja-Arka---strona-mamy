@@ -11,7 +11,7 @@ import DaneStrukturalne from '../components/DaneStrukturalne.astro';
 import Naglowek from '../components/Naglowek.astro';
 import Stopka from '../components/Stopka.astro';
 import zdjecieUdostepniania from '../assets/zdjecia/zastawa-zblizenie.jpg';
-import { ui, type Jezyk } from '../i18n/ui';
+import { jezyki, locale, ui, type Jezyk } from '../i18n/ui';
 
 interface Props {
   jezyk: Jezyk;
@@ -34,15 +34,14 @@ const obrazUdostepniania = await getImage({ src: zdjecieUdostepniania, width: 12
     <title>{pelnyTytul}</title>
     <meta name="description" content={opis} />
     <link rel="canonical" href={adres(alternatywy[jezyk])} />
-    <link rel="alternate" hreflang="pl" href={adres(alternatywy.pl)} />
-    <link rel="alternate" hreflang="en" href={adres(alternatywy.en)} />
+    {jezyki.map((j) => <link rel="alternate" hreflang={j} href={adres(alternatywy[j])} />)}
     <link rel="alternate" hreflang="x-default" href={adres(alternatywy.pl)} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pelnyTytul} />
     <meta property="og:description" content={opis} />
     <meta property="og:url" content={adres(alternatywy[jezyk])} />
     <meta property="og:image" content={adres(obrazUdostepniania.src)} />
-    <meta property="og:locale" content={jezyk === 'pl' ? 'pl_PL' : 'en_GB'} />
+    <meta property="og:locale" content={locale[jezyk].replace('-', '_')} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1e3f35" />

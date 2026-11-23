@@ -1,0 +1,32 @@
+# Kategoria menu z karty „ARKA MENU.pdf” (2026-11-23). Menu jest bez cen (pozycja bez pola „cena”).
+# Format i kolejność kategorii: README.md („Menu, oferta przyjęć, catering, kontakt”).
+kolejnosc: 1
+nazwa:
+  pl: Zupy
+  en: Soups
+  de: Suppen
+opis:
+  pl: Porcja 350 ml
+  en: Portion 350 ml
+  de: Portion 350 ml
+pozycje:
+  - nazwa:
+      pl: Rosół
+      en: Chicken soup
+      de: Hühnersuppe
+  - nazwa:
+      pl: Pomidorowa
+      en: Tomato soup
+      de: Tomatensuppe
+  - nazwa:
+      pl: Żurek z jajkiem i kiełbasą
+      en: Sour rye soup with egg and sausage
+      de: Saure Mehlsuppe mit Ei und Wurst
+  - nazwa:
+      pl: Flaki z pieczywem
+      en: Tripe soup with bread
+      de: Kuttelsuppe mit Brot
+  - nazwa:
+      pl: Rybna z łososia i dorsza
+      en: Fish soup with salmon and cod
+      de: Fischsuppe mit Lachs und Kabeljau

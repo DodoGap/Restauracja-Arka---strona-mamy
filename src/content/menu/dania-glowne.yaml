@@ -1,0 +1,41 @@
+# Kategoria menu z karty „ARKA MENU.pdf” (2026-11-23). Menu jest bez cen (pozycja bez pola „cena”).
+# Format i kolejność kategorii: README.md („Menu, oferta przyjęć, catering, kontakt”).
+kolejnosc: 2
+#   to twarda spacja: półpauza nie przechodzi na początek nowej linii.
+nazwa:
+  pl: "Dania główne – obiadowe"
+  en: "Main courses – lunch"
+  de: "Hauptgerichte – Mittagessen"
+opis:
+  pl: W zestawie do każdego dania frytki lub ziemniaki i surówka. Porcja 450 g.
+  en: Each dish is served with French fries or potatoes and a salad. Portion 450 g.
+  de: Zu jedem Gericht gehören Pommes frites oder Kartoffeln sowie ein Salat. Portion 450 g.
+pozycje:
+  - nazwa:
+      pl: Schab z pieczarkami i serem
+      en: Pork loin with mushrooms and cheese
+      de: Schweinelende mit Champignons und Käse
+  - nazwa:
+      pl: Pierś drobiowa z pieczarkami i serem
+      en: Chicken breast with mushrooms and cheese
+      de: Hähnchenbrust mit Champignons und Käse
+  - nazwa:
+      pl: De Volaille z drobiu
+      en: Chicken De Volaille
+      de: Hähnchen à la De Volaille
+  - nazwa:
+      pl: Schab duszony w sosie śmietanowo-borowikowym
+      en: Braised pork loin in porcini cream sauce
+      de: Geschmortes Schweinelendchen in Steinpilz-Sahnesoße
+  - nazwa:
+      pl: Polędwiczki wieprzowe z cebulką i pieczarkami
+      en: Pork tenderloin with onions and mushrooms
+      de: Schweinefilet mit Zwiebeln und Champignons
+  - nazwa:
+      pl: Placki po węgiersku z surówką
+      en: Hungarian-style potato pancakes with salad
+      de: Ungarische Kartoffelpuffer mit Salat
+    opis:
+      pl: 4 sztuki
+      en: 4 pieces
+      de: 4 Stück

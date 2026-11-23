@@ -5,19 +5,24 @@ kolejnosc: 3
 tytul:
   pl: Imprezy okolicznościowe
   en: Celebrations
+  de: Feierlichkeiten
 opisSeo:
   pl: "Imprezy okolicznościowe w Restauracji ARKA w Hotelu Gromada w Koszalinie. Zapytaj o wolny termin i ofertę."
   en: "Celebrations at ARKA Restaurant, Hotel Gromada, Koszalin. Ask about available dates and the offer."
+  de: "Feierlichkeiten im Restaurant ARKA im Hotel Gromada in Koszalin. Fragen Sie nach freien Terminen und unserem Angebot."
 zajawka:
   pl: Uroczystości rodzinne i spotkania z ważnych okazji.
   en: Family celebrations and gatherings for special occasions.
+  de: Familienfeiern und Treffen zu besonderen Anlässen.
 wstep:
   pl: Organizujemy imprezy okolicznościowe w salach Restauracji ARKA w Hotelu Gromada w Koszalinie.
   en: We host celebrations in the halls of ARKA Restaurant in Hotel Gromada, Koszalin.
+  de: Wir richten Feierlichkeiten in den Sälen des Restaurants ARKA im Hotel Gromada in Koszalin aus.
 zdjecie: ../../assets/zdjecia/sala-kwiaty.jpg
 zdjecieOpis:
   pl: Sala z okrągłymi stołami pod przeszklonym dachem i wiszącą dekoracją z białych kwiatów
   en: A hall with round tables under a glass roof and a hanging decoration of white flowers
+  de: Ein Saal mit runden Tischen unter einem Glasdach und einer hängenden Dekoration aus weißen Blumen
 wideo: desery
 oferta: []
 pakiety: []
