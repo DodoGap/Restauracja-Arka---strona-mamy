@@ -165,7 +165,37 @@ const daneWydarzenia = w && {
                 </li>
               ))}
             </ul>
+            {w.menu && (
+              <p class="wydarzenie__menu-przycisk">
+                <button type="button" class="przycisk przycisk--obrys" data-otworz-menu>
+                  {w.menu.przycisk[jezyk]}
+                </button>
+              </p>
+            )}
           </article>
+          {w.menu && (
+            <dialog class="menu-okno" aria-labelledby="menu-okno-tytul">
+              <button type="button" class="menu-okno__zamknij" aria-label={t.zamknij}>
+                ×
+              </button>
+              <div class="menu-okno__tresc">
+                <p class="nadtytul">{w.tytul[jezyk]}</p>
+                <h2 id="menu-okno-tytul">{w.menu.tytul[jezyk]}</h2>
+                <Ornament />
+                {w.menu.sekcje.map((sekcja) => (
+                  <section class="menu-okno__sekcja">
+                    <h3>{sekcja.naglowek[jezyk]}</h3>
+                    {sekcja.uwaga && <p class="menu-okno__uwaga">{sekcja.uwaga[jezyk]}</p>}
+                    <ul>
+                      {sekcja.pozycje.map((pozycja) => (
+                        <li>{pozycja[jezyk]}</li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            </dialog>
+          )}
           <div class="przyciski przyciski--srodek pojaw">
             <a class="przycisk przycisk--zloty" href={telefonLink(k.telefon)}>
               {t.zadzwon}: {k.telefon}
@@ -307,6 +337,24 @@ const daneWydarzenia = w && {
           var bohater = document.querySelector('.bohater--wydarzenie');
           if (bohater) bohater.classList.remove('bohater--wydarzenie');
         });
+
+        // Menu wydarzenia w oknie nad stroną: przycisk w karcie, zamykanie krzyżykiem, Esc albo kliknięciem w tło.
+        var oknoMenu = document.querySelector('.menu-okno');
+        var otworzMenu = document.querySelector('[data-otworz-menu]');
+        if (oknoMenu && otworzMenu) {
+          otworzMenu.addEventListener('click', function () {
+            oknoMenu.showModal();
+          });
+          oknoMenu.querySelector('.menu-okno__zamknij').addEventListener('click', function () {
+            oknoMenu.close();
+          });
+          oknoMenu.addEventListener('click', function (zdarzenie) {
+            var r = oknoMenu.getBoundingClientRect();
+            var x = zdarzenie.clientX;
+            var y = zdarzenie.clientY;
+            if (x < r.left || x > r.right || y < r.top || y > r.bottom) oknoMenu.close();
+          });
+        }
       </script>
     )
   }

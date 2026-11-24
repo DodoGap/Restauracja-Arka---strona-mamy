@@ -24,9 +24,10 @@ jednostka:
   en: PLN / person
   de: zł / Person
 zawiera:
-  - pl: Lampka szampana
-    en: A glass of sparkling wine
-    de: Ein Glas Sekt
+  # sam „Szampan” zamiast „Lampka szampana” na prośbę użytkownika (2026-11-24)
+  - pl: Szampan
+    en: Sparkling wine
+    de: Sekt
   # „trunku” zamiast „wódki”: łagodniejsze słowo na prośbę użytkownika (2026-11-23)
   - pl: 0,5 l trunku na parę
     en: 0.5 l of spirits per couple
@@ -58,3 +59,102 @@ zawiera:
   - pl: Dania serwowane
     en: Served dishes
     de: Servierte Gerichte
+# Menu z pliku „MENU SYLWESTROWE 2026.docx” od restauracji (2026-11-24), otwierane przyciskiem w karcie.
+# Pisownia jak w oryginale, poprawione tylko literówki i wielkie litery („chrzanowym”, „non limit” → „bez limitu”).
+menu:
+  przycisk:
+    pl: Zobacz menu sylwestrowe
+    en: See the New Year's Eve menu
+    de: Silvester-Menü ansehen
+  tytul:
+    pl: Menu sylwestrowe 2026/2027
+    en: New Year's Eve menu 2026/2027
+    de: Silvester-Menü 2026/2027
+  sekcje:
+    - naglowek: { pl: Przystawka, en: Starter, de: Vorspeise }
+      pozycje:
+        - pl: Łosoś wędzony z serkiem chrzanowym z kaparami
+          en: Smoked salmon with horseradish cream cheese and capers
+          de: Räucherlachs mit Meerrettich-Frischkäse und Kapern
+    - naglowek: { pl: Danie główne, en: Main course, de: Hauptgericht }
+      pozycje:
+        - pl: "Roladka z polędwiczki wieprzowej opiekana w szynce szwarcwaldzkiej z borowikami, z puree ziemniaczanym i bukietem warzyw"
+          en: Pork tenderloin roulade wrapped in Black Forest ham with porcini mushrooms, served with mashed potatoes and a selection of vegetables
+          de: Schweinefilet-Roulade im Schwarzwälder Schinken gebraten, mit Steinpilzen, Kartoffelpüree und Gemüsebouquet
+    - naglowek: { pl: Dania gorące, en: Hot dishes, de: Warme Gerichte }
+      uwaga:
+        pl: "forma podania: stół szwedzki"
+        en: "served as a buffet"
+        de: "als Buffet serviert"
+      pozycje:
+        - pl: Mini de volaille
+          en: Mini chicken de volaille
+          de: Mini-Hähnchen de volaille
+        - pl: Szaszłyki drobiowe z cebulką i boczkiem
+          en: Chicken skewers with onion and bacon
+          de: Hähnchenspieße mit Zwiebeln und Speck
+        - pl: "Łosoś, halibut, sandacz – opiekane na maśle"
+          en: Salmon, halibut and pike-perch, pan-fried in butter
+          de: Lachs, Heilbutt und Zander, in Butter gebraten
+        - pl: Barszczyk czerwony z pasztecikiem
+          en: Red borscht with a savoury pastry
+          de: Roter Borschtsch mit Pastetchen
+        - pl: Zupa meksykańska
+          en: Mexican soup
+          de: Mexikanische Suppe
+        - pl: Frykadelki z serem i pieczarkami
+          en: Meatballs with cheese and mushrooms
+          de: Frikadellen mit Käse und Champignons
+    - naglowek: { pl: Przystawki zimne, en: Cold starters, de: Kalte Vorspeisen }
+      pozycje:
+        - pl: Kulki z tatara wołowego sypane cebulką i ogórkiem
+          en: Beef tartare balls sprinkled with onion and cucumber
+          de: Rindertatar-Bällchen mit Zwiebeln und Gurke
+        - pl: Galaretki wiejskie z drobiem i jajeczkiem
+          en: Country-style aspic with chicken and egg
+          de: Sülze nach Landart mit Geflügel und Ei
+        - pl: "Koreczki w 3 smakach"
+          en: Canapé skewers in 3 flavours
+          de: Häppchen-Spieße in 3 Geschmacksrichtungen
+        - pl: Zawijańce z mozzarellą z szynki parmeńskiej sypane rukolą
+          en: Parma ham rolls with mozzarella, topped with rocket
+          de: Parmaschinken-Röllchen mit Mozzarella und Rucola
+        - pl: Carpaccio z buraka z burratą, orzechami i granatem
+          en: Beetroot carpaccio with burrata, nuts and pomegranate
+          de: Rote-Bete-Carpaccio mit Burrata, Nüssen und Granatapfel
+        - pl: "Sałatki: cezar, greckie, z krewetkami królewskimi"
+          en: "Salads: Caesar, Greek, with king prawns"
+          de: "Salate: Caesar, griechischer Salat, mit Königsgarnelen"
+        - pl: Krewetki w panko na sałacie lodowej
+          en: Panko prawns on iceberg lettuce
+          de: Garnelen im Panko-Mantel auf Eisbergsalat
+        - pl: Deski wędlin staropolskich
+          en: Boards of traditional Polish cold cuts
+          de: Platten mit traditionellem polnischem Aufschnitt
+    - naglowek: { pl: Stół słodki, en: Dessert table, de: Süßer Tisch }
+      # „między innymi” na prośbę użytkownika (2026-11-24): w cenie jest 6 rodzajów ciast, menu wymienia 4
+      uwaga:
+        pl: "między innymi:"
+        en: "including:"
+        de: "unter anderem:"
+      pozycje:
+        - pl: Malinowa chmurka
+          en: Raspberry cloud cake
+          de: Himbeer-Wölkchen
+        - pl: Kajmakowa delicja
+          en: Caramel (kajmak) delight
+          de: Karamell-Köstlichkeit (Kajmak)
+        - pl: Czekoladowiec z wiśniami
+          en: Chocolate cake with cherries
+          de: Schokoladenkuchen mit Sauerkirschen
+        - pl: Sernik z czekoladą i bezą
+          en: Cheesecake with chocolate and meringue
+          de: Käsekuchen mit Schokolade und Baiser
+        - pl: Patery z owocami
+          en: Fruit platters
+          de: Obstplatten
+    - naglowek: { pl: Napoje, en: Drinks, de: Getränke }
+      pozycje:
+        - pl: "Kawa, herbata, woda, soki – bez limitu"
+          en: Coffee, tea, water, juices – unlimited
+          de: Kaffee, Tee, Wasser, Säfte – unbegrenzt

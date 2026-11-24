@@ -13,6 +13,11 @@ Najprościej napisz Claude, np. „wróć do wersji 1”. Claude:
 
 Samo podejrzenie starej wersji, bez zmieniania czegokolwiek: `git switch --detach v1`, `npm run build`, `npm run preview`, a na koniec powrót przez `git switch main`.
 
+## v4 – 24.11.2026
+
+- Sylwester: przycisk „Zobacz menu sylwestrowe” w karcie z ceną otwiera menu sylwestrowe w oknie nad stroną (z pliku Word od restauracji, po polsku, angielsku i niemiecku), przy stole słodkim dopisek „między innymi”.
+- Sylwester: „Szampan” zamiast „Lampka szampana”.
+
 ## v3 – 23.11.2026
 
 - Sylwester: „Dania serwowane” jako osobny punkt, „Stół szwedzki:” z dopiskiem „dodatkowe 6 dań ciepłych”, „IMPREZĘ SYLWESTROWĄ” wielkimi literami (złote, z odstępami między literami, w czytelniejszym akapicie), „Zaczynamy o 19!” zamiast „od 19:00”.

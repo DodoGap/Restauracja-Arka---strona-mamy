@@ -523,6 +523,103 @@ a:hover > .link-strzalka::after {
   color: var(--tekst-cichy);
 }
 
+.wydarzenie__menu-przycisk {
+  margin: 1.75rem 0 0;
+  text-align: center;
+}
+
+.wydarzenie__menu-przycisk .przycisk {
+  background: transparent;
+}
+
+.wydarzenie__menu-przycisk .przycisk:hover {
+  background: var(--zloto-ciemne);
+}
+
+/* okno leży w zielonej sekcji „Co jest w cenie”, więc nagłówki wracają do kolorów z białego tła */
+.wydarzenie .menu-okno h2 {
+  color: var(--czern);
+}
+
+.wydarzenie .menu-okno .nadtytul {
+  color: var(--zloto-ciemne);
+}
+
+/* menu wydarzenia w oknie nad stroną: biała karta z podwójną złotą ramką, treść przewija się w ramce */
+.menu-okno {
+  width: min(40rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  padding: 0.65rem;
+  overflow: visible;
+  border: 0;
+  background: var(--bialy);
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.7);
+  color: var(--tekst);
+}
+
+.menu-okno::backdrop {
+  background: rgb(10 24 19 / 0.88);
+}
+
+.menu-okno__tresc {
+  max-height: calc(100dvh - 3.3rem);
+  overflow-y: auto;
+  padding: clamp(2.25rem, 5vw, 3rem) clamp(1.25rem, 5vw, 3rem) 2.5rem;
+  border: 1px solid var(--zloto);
+  outline: 1px solid rgb(164 125 56 / 0.35);
+  outline-offset: -5px;
+  text-align: center;
+}
+
+.menu-okno__tresc h2 {
+  margin-bottom: 0.25rem;
+}
+
+.menu-okno__sekcja + .menu-okno__sekcja {
+  margin-top: 1.75rem;
+}
+
+.menu-okno__sekcja h3 {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--zloto-ciemne);
+}
+
+.menu-okno__uwaga {
+  margin: -0.4rem 0 0.6rem;
+  font-style: italic;
+  color: var(--tekst-cichy);
+}
+
+.menu-okno__sekcja ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-okno__sekcja li {
+  margin-bottom: 0.35rem;
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.menu-okno__zamknij {
+  position: absolute;
+  top: 1rem;
+  right: 1.1rem;
+  z-index: 1;
+  padding: 0.1rem 0.45rem;
+  border: 0;
+  background: var(--bialy);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--zloto-ciemne);
+  cursor: pointer;
+}
+
 /* drugi nagłówek w tej samej kolumnie, np. „Oferta i ceny” pod „Sale i obsługa” */
 .odstep-gora {
   margin-top: clamp(2rem, 4vw, 2.75rem);

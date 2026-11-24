@@ -118,6 +118,21 @@ const wydarzenia = defineCollection({
     jednostka: tekst,
     // „pod”: dopisek w kolejnej linii pod punktem, np. „Stół szwedzki:” → „dodatkowe 6 dań ciepłych”
     zawiera: z.array(tekst.extend({ pod: tekst.optional() })),
+    // menu wydarzenia w oknie nad stroną (przycisk w karcie „Co jest w cenie”); bez cen
+    menu: z
+      .object({
+        przycisk: tekst,
+        tytul: tekst,
+        sekcje: z.array(
+          z.object({
+            naglowek: tekst,
+            // dopisek pod nagłówkiem, np. „forma podania: stół szwedzki”
+            uwaga: tekst.optional(),
+            pozycje: z.array(tekst),
+          }),
+        ),
+      })
+      .optional(),
   }),
 });
 
