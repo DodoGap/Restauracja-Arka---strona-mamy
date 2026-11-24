@@ -418,6 +418,18 @@ a:hover > .link-strzalka::after {
   color: var(--zielen-ciemna);
 }
 
+/* wstęga jako przycisk (otwiera menu wydarzenia): wygląda jak zwykła wstęga, po najechaniu lekko się rozjaśnia */
+button.odznaka {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+button.odznaka:hover {
+  filter: brightness(1.1);
+}
+
 @keyframes polysk {
   0%,
   100% {
@@ -545,12 +557,14 @@ a:hover > .link-strzalka::after {
   color: var(--zloto-ciemne);
 }
 
-/* menu wydarzenia w oknie nad stroną: biała karta z podwójną złotą ramką, treść przewija się w ramce */
+/* menu wydarzenia w oknie nad stroną: biała karta z podwójną złotą ramką (jak karta z ceną). Treść przewija się
+   wewnątrz ramki, a krzyżyk jest nad kartą, na ciemnym tle (jak w galerii), żeby niczego nie zasłaniał. */
 .menu-okno {
   width: min(40rem, calc(100% - 2rem));
   max-width: none;
-  max-height: calc(100dvh - 2rem);
-  padding: 0.65rem;
+  max-height: calc(100vh - 7rem);
+  max-height: calc(100dvh - 7rem);
+  padding: 1.3rem;
   overflow: visible;
   border: 0;
   background: var(--bialy);
@@ -558,17 +572,27 @@ a:hover > .link-strzalka::after {
   color: var(--tekst);
 }
 
+.menu-okno::before {
+  content: '';
+  position: absolute;
+  inset: 0.65rem;
+  border: 1px solid var(--zloto);
+  outline: 1px solid rgb(164 125 56 / 0.35);
+  outline-offset: -5px;
+  pointer-events: none;
+}
+
 .menu-okno::backdrop {
   background: rgb(10 24 19 / 0.88);
 }
 
 .menu-okno__tresc {
-  max-height: calc(100dvh - 3.3rem);
+  max-height: calc(100vh - 9.6rem);
+  max-height: calc(100dvh - 9.6rem);
   overflow-y: auto;
-  padding: clamp(2.25rem, 5vw, 3rem) clamp(1.25rem, 5vw, 3rem) 2.5rem;
-  border: 1px solid var(--zloto);
-  outline: 1px solid rgb(164 125 56 / 0.35);
-  outline-offset: -5px;
+  padding: clamp(1.75rem, 4vw, 2.5rem) clamp(0.75rem, 4vw, 2.5rem) 2rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(164 125 56 / 0.55) transparent;
   text-align: center;
 }
 
@@ -608,16 +632,19 @@ a:hover > .link-strzalka::after {
 
 .menu-okno__zamknij {
   position: absolute;
-  top: 1rem;
-  right: 1.1rem;
-  z-index: 1;
-  padding: 0.1rem 0.45rem;
+  top: -3rem;
+  right: -0.35rem;
+  padding: 0.1rem 0.5rem;
   border: 0;
-  background: var(--bialy);
-  font-size: 2rem;
+  background: none;
+  font-size: 2.4rem;
   line-height: 1;
-  color: var(--zloto-ciemne);
+  color: #fff;
   cursor: pointer;
+}
+
+.menu-okno__zamknij:hover {
+  color: var(--zloto-jasne);
 }
 
 /* drugi nagłówek w tej samej kolumnie, np. „Oferta i ceny” pod „Sale i obsługa” */

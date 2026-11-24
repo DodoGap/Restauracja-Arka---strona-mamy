@@ -59,7 +59,7 @@ zawiera:
   - pl: Dania serwowane
     en: Served dishes
     de: Servierte Gerichte
-# Menu z pliku „MENU SYLWESTROWE 2026.docx” od restauracji (2026-11-24), otwierane przyciskiem w karcie.
+# Menu z pliku „MENU SYLWESTROWE 2026.docx” od restauracji (2026-11-24), otwierane przyciskiem w karcie i złotą wstęgą z nadtytułem.
 # Pisownia jak w oryginale, poprawione tylko literówki i wielkie litery („chrzanowym”, „non limit” → „bez limitu”).
 menu:
   przycisk:

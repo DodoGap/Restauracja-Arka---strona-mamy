@@ -51,6 +51,9 @@ const pokazMenu = await jestMenu();
 
 // Wydarzenie reklamowane zamiast zwykłego nagłówka (src/content/wydarzenia/), np. Sylwester.
 const w = await wydarzenieNaGlownej();
+// Złota wstęga z nadtytułem (w nagłówku i w sekcji „Co jest w cenie”) otwiera menu wydarzenia, jeśli wydarzenie je ma.
+const Wstega = w?.menu ? 'button' : 'p';
+const wstegaAtrybuty = w?.menu ? { type: 'button', 'data-otworz-menu': '', 'aria-haspopup': 'dialog' } : {};
 const adres = (sciezka: string) => new URL(sciezka, Astro.site).href;
 const terminWydarzenia = w
   ? `${formatujDate(w.poczatek, jezyk)} · ${t.godzinaOd.replace('{godzina}', formatujGodzine(w.poczatek, jezyk, true))}`
@@ -95,7 +98,7 @@ const daneWydarzenia = w && {
     {
       w && (
         <div class="bohater__tresc kontener" data-reklama-do={w.reklamaDo.toISOString()}>
-          <p class="nadtytul nadtytul--jasny odznaka">{w.nadtytul[jezyk]}</p>
+          <Wstega class="nadtytul nadtytul--jasny odznaka" {...wstegaAtrybuty}>{w.nadtytul[jezyk]}</Wstega>
           <h1>{w.tytul[jezyk]}</h1>
           <Ornament jasny />
           <p class="bohater__lead">
@@ -141,7 +144,7 @@ const daneWydarzenia = w && {
       <section class="sekcja wydarzenie" id="wydarzenie" data-reklama-do={w.reklamaDo.toISOString()}>
         <div class="kontener">
           <div class="naglowek-sekcji pojaw">
-            <p class="nadtytul odznaka">{w.nadtytul[jezyk]}</p>
+            <Wstega class="nadtytul odznaka" {...wstegaAtrybuty}>{w.nadtytul[jezyk]}</Wstega>
             <h2>{t.wCenie}</h2>
             <Ornament jasny />
             {/* fragment w **…** jest wyróżniony (złote litery z odstępami) */}
@@ -167,7 +170,7 @@ const daneWydarzenia = w && {
             </ul>
             {w.menu && (
               <p class="wydarzenie__menu-przycisk">
-                <button type="button" class="przycisk przycisk--obrys" data-otworz-menu>
+                <button type="button" class="przycisk przycisk--obrys" data-otworz-menu aria-haspopup="dialog">
                   {w.menu.przycisk[jezyk]}
                 </button>
               </p>
@@ -338,12 +341,14 @@ const daneWydarzenia = w && {
           if (bohater) bohater.classList.remove('bohater--wydarzenie');
         });
 
-        // Menu wydarzenia w oknie nad stroną: przycisk w karcie, zamykanie krzyżykiem, Esc albo kliknięciem w tło.
+        // Menu wydarzenia w oknie nad stroną: otwiera je przycisk w karcie i złota wstęga,
+        // zamyka krzyżyk, Esc albo kliknięcie w tło.
         var oknoMenu = document.querySelector('.menu-okno');
-        var otworzMenu = document.querySelector('[data-otworz-menu]');
-        if (oknoMenu && otworzMenu) {
-          otworzMenu.addEventListener('click', function () {
-            oknoMenu.showModal();
+        if (oknoMenu) {
+          document.querySelectorAll('[data-otworz-menu]').forEach(function (przycisk) {
+            przycisk.addEventListener('click', function () {
+              oknoMenu.showModal();
+            });
           });
           oknoMenu.querySelector('.menu-okno__zamknij').addEventListener('click', function () {
             oknoMenu.close();

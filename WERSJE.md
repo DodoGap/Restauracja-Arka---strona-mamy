@@ -16,6 +16,7 @@ Samo podejrzenie starej wersji, bez zmieniania czegokolwiek: `git switch --detac
 ## v4 – 24.11.2026
 
 - Sylwester: przycisk „Zobacz menu sylwestrowe” w karcie z ceną otwiera menu sylwestrowe w oknie nad stroną (z pliku Word od restauracji, po polsku, angielsku i niemiecku), przy stole słodkim dopisek „między innymi”.
+- Sylwester: złota wstęga „Sylwester 2026/2027 · zapisy trwają” (na górze strony i nad „Co jest w cenie”) też otwiera menu, a krzyżyk zamykający okno jest nad kartą, żeby nie zasłaniał ramki.
 - Sylwester: „Szampan” zamiast „Lampka szampana”.
 
 ## v3 – 23.11.2026

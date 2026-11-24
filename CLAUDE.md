@@ -41,7 +41,7 @@ Strona restauracji **ARKA** w Hotelu Gromada w Koszalinie: https://arkakoszalin.
   - catering: `catering.yaml`;
   - menu: `menu/*.yaml` (kategoria ma `cenaOd`, pozycje są bez `cena`);
   - galeria: `galeria.yaml` (`miesiac` i albo `zdjecie` z `opis`, albo `oferta`, czyli zdjęcie z oferty przyjęć);
-  - reklama na stronie głównej: `wydarzenia/*.yaml` (znika po `reklamaDo`; `**…**` wyróżnia fragment opisu, `pod` to dopisek pod punktem, opcjonalne `menu` to przycisk w karcie z menu w oknie).
+  - reklama na stronie głównej: `wydarzenia/*.yaml` (znika po `reklamaDo`; `**…**` wyróżnia fragment opisu, `pod` to dopisek pod punktem, opcjonalne `menu` to menu w oknie, otwierane przyciskiem w karcie i złotą wstęgą).
 - **Teksty interfejsu:** `src/i18n/ui.ts`, adresy: `src/i18n/trasy.ts`.
 - **Zdjęcia:** oryginał do `photos_videos/`, wpis w `ZDJECIA` w `scripts/przygotuj-media.mjs` (oryginał, plik w `src/assets/zdjecia/`, opcjonalnie kąt obrotu), `npm run media`, wpis w `galeria.yaml`.
 - **Karta menu PDF:** `public/pliki/menu-arka.pdf`. Nową oczyść z metadanych (tytuł „Menu – Restauracja ARKA”, bez autora); jak to zrobić, opisuje historia.
