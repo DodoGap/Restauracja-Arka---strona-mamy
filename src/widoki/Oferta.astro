@@ -34,7 +34,7 @@ const obslugaOpis = await sekcja('glowna', 'obslugaOpis', jezyk);
 ---
 
 <Uklad jezyk={jezyk} tytul={naglowek} opis={d.opisSeo[jezyk]} alternatywy={trasaPrzyjecia(id)}>
-  <NaglowekStrony nadtytul={t.przyjecia} tytul={naglowek} wstep={d.wstep[jezyk]} zdjecie={d.zdjecie} />
+  <NaglowekStrony jezyk={jezyk} nadtytul={t.przyjecia} tytul={naglowek} wstep={d.wstep[jezyk]} zdjecie={d.zdjecie} />
 
   <section class="sekcja">
     <div class="kontener dwie-kolumny">

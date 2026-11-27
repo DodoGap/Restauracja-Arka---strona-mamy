@@ -13,6 +13,12 @@ Najprościej napisz Claude, np. „wróć do wersji 1”. Claude:
 
 Samo podejrzenie starej wersji, bez zmieniania czegokolwiek: `git switch --detach v1`, `npm run build`, `npm run preview`, a na koniec powrót przez `git switch main`.
 
+## v5 – 27.11.2026
+
+- Galeria: 6 nowych zdjęć w albumie „Listopad 2026” (stoły w czerni i srebrze, długi stół w bieli, złocie i butelkowej zieleni, parkiet ze stanowiskiem DJ-a, bufet z podgrzewaczami bez napisu z nazwą klienta) i 2 nowe klipy bez dźwięku na początku sekcji filmów.
+- Aktualność „Nowe zdjęcia w galerii”.
+- Złota wstęga „Sylwester 2026/2027 · zapisy trwają” także na podstronach, nad tytułem w nagłówku ze zdjęciem (bez pojedynczych aktualności). Prowadzi do sekcji „Co jest w cenie” na stronie głównej.
+
 ## v4 – 24.11.2026
 
 - Sylwester: przycisk „Zobacz menu sylwestrowe” w karcie z ceną otwiera menu sylwestrowe w oknie nad stroną (z pliku Word od restauracji, po polsku, angielsku i niemiecku), przy stole słodkim dopisek „między innymi”.

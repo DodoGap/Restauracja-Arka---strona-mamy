@@ -14,10 +14,13 @@ const ZRODLA = 'photos_videos';
 const LOGO = `${ZRODLA}/logo-arka.svg`;
 const FILM_SALA = `${ZRODLA}/WhatsApp Video 2026-10-29 at 20.45.14.mp4`;
 const FILM_BUFET = `${ZRODLA}/WhatsApp Video 2026-10-29 at 20.45.37.mp4`;
+const FILM_DLUGI_STOL = `${ZRODLA}/WhatsApp Video 2026-11-26 at 22.21.41.mp4`;
+const FILM_CZARNE_STOLY = `${ZRODLA}/WhatsApp Video 2026-11-27 at 18.39.30.mp4`;
 
-// [oryginał, plik w src/assets/zdjecia/, opcjonalnie obrót w stopniach].
+// [oryginał, plik w src/assets/zdjecia/, opcjonalnie obrót w stopniach albo { odetnijGore: piksele }].
 // Obrót prostuje przechylone zdjęcie: dodatni kąt obraca zgodnie z ruchem wskazówek zegara,
-// a puste rogi są odcinane z zachowaniem proporcji oryginału. Zdjęcia bez obrotu są kopiowane bez zmian.
+// a puste rogi są odcinane z zachowaniem proporcji oryginału. odetnijGore usuwa górny pasek zdjęcia
+// (np. napis z nazwą klienta). Pozostałe zdjęcia są kopiowane bez zmian.
 const ZDJECIA = [
   ['WhatsApp Image 2026-10-29 at 20.45.13.jpeg', 'zastawa-zblizenie.jpg'],
   ['WhatsApp Image 2026-10-29 at 20.45.13 (2).jpeg', 'stol-weselny.jpg'],
@@ -27,6 +30,13 @@ const ZDJECIA = [
   ['WhatsApp Image 2026-11-20 at 18.38.22.jpeg', 'stol-roze.jpg'],
   ['WhatsApp Image 2026-11-20 at 18.38.22 (1).jpeg', 'bufet-ciasta.jpg'],
   ['WhatsApp Image 2026-11-20 at 18.38.20.jpeg', 'stoly-kolumny.jpg'],
+  ['WhatsApp Image 2026-11-26 at 22.17.19.jpeg', 'parkiet-dj.jpg'],
+  ['WhatsApp Image 2026-11-26 at 22.17.20.jpeg', 'stol-zielen-zloto.jpg'],
+  // u góry był napis „60 LAT ZS 7” (nazwa klienta cateringu), decyzja użytkownika z 2026-11-27
+  ['WhatsApp Image 2026-11-26 at 22.52.22.jpeg', 'bufet-podgrzewacze.jpg', { odetnijGore: 290 }],
+  ['WhatsApp Image 2026-11-27 at 18.39.30 (1).jpeg', 'stoly-czern-srebro.jpg'],
+  ['WhatsApp Image 2026-11-27 at 18.39.30.jpeg', 'stol-czarny-swieca.jpg'],
+  ['WhatsApp Image 2026-11-27 at 18.39.31.jpeg', 'stoly-bufet.jpg'],
 ];
 
 // start i dlugosc w sekundach oryginalnego filmu; gotowy klip jest 2× dłuższy (zwolnienie),
@@ -36,6 +46,8 @@ const KLIPY = [
   { nazwa: 'sala', film: FILM_SALA, start: 0.2, dlugosc: 4 },
   { nazwa: 'przekaski', film: FILM_BUFET, start: 2, dlugosc: 7 },
   { nazwa: 'desery', film: FILM_BUFET, start: 17, dlugosc: 5.2 },
+  { nazwa: 'dlugi-stol', film: FILM_DLUGI_STOL, start: 11.3, dlugosc: 4 },
+  { nazwa: 'czarne-stoly', film: FILM_CZARNE_STOLY, start: 9.5, dlugosc: 5 },
 ];
 const PRZENIKANIE = 1.5;
 
@@ -63,9 +75,20 @@ async function wyprostuj(zrodlo, cel, kat) {
     .toFile(cel);
 }
 
-for (const [zrodlo, cel, obrot] of ZDJECIA) {
-  if (obrot) await wyprostuj(`${ZRODLA}/${zrodlo}`, `src/assets/zdjecia/${cel}`, obrot);
-  else copyFileSync(`${ZRODLA}/${zrodlo}`, `src/assets/zdjecia/${cel}`);
+async function odetnijGore(zrodlo, cel, piksele) {
+  const { width, height } = await sharp(zrodlo).metadata();
+  await sharp(zrodlo)
+    .extract({ left: 0, top: piksele, width, height: height - piksele })
+    .jpeg({ quality: 92, mozjpeg: true })
+    .toFile(cel);
+}
+
+for (const [zrodlo, cel, zmiana] of ZDJECIA) {
+  const oryginal = `${ZRODLA}/${zrodlo}`;
+  const plik = `src/assets/zdjecia/${cel}`;
+  if (typeof zmiana === 'number') await wyprostuj(oryginal, plik, zmiana);
+  else if (zmiana?.odetnijGore) await odetnijGore(oryginal, plik, zmiana.odetnijGore);
+  else copyFileSync(oryginal, plik);
 }
 
 // Logo renderowane w 4× (288 dpi). Każdy krok ma osobny potok, bo sharp w jednym potoku robi trim przed extract.

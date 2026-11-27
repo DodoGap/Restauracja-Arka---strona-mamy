@@ -152,7 +152,7 @@ Pusta lista (`oferta: []` i `pakiety: []`, a w `catering.yaml` `zasady: []` i `p
 
 ### Wydarzenie na stronie głównej (np. Sylwester)
 
-Wydarzenie z pliku w `src/content/wydarzenia/` (np. `sylwester-2026.yaml`) zastępuje zwykły nagłówek strony głównej. Pod nagłówkiem dostaje sekcję „Co jest w cenie” z ceną, datą i godziną, listą `zawiera` i przyciskami do kontaktu. Pola: `poczatek` (data i godzina), `reklamaDo` (do kiedy reklamować), `nadtytul`, `tytul`, `opis`, `cena` (null = do uzupełnienia), `jednostka`, `zawiera`, opcjonalnie `menu` (`przycisk`, `tytul`, `sekcje` z `naglowek`, `uwaga` i `pozycje`: menu w oknie nad stroną otwiera przycisk w karcie „Co jest w cenie” i złota wstęga z `nadtytul`); każdy tekst w PL, EN i DE. Po `reklamaDo` reklama znika sama: przy najbliższym buildzie, a w przeglądarce od razu, nawet bez nowej publikacji. Strona wystawia też dla Google dane wydarzenia (schema.org `Event`). Gdy zapisy się skończą, zmień `nadtytul` i `opis`.
+Wydarzenie z pliku w `src/content/wydarzenia/` (np. `sylwester-2026.yaml`) zastępuje zwykły nagłówek strony głównej. Pod nagłówkiem dostaje sekcję „Co jest w cenie” z ceną, datą i godziną, listą `zawiera` i przyciskami do kontaktu. Pola: `poczatek` (data i godzina), `reklamaDo` (do kiedy reklamować), `nadtytul`, `tytul`, `opis`, `cena` (null = do uzupełnienia), `jednostka`, `zawiera`, opcjonalnie `menu` (`przycisk`, `tytul`, `sekcje` z `naglowek`, `uwaga` i `pozycje`: menu w oknie nad stroną otwiera przycisk w karcie „Co jest w cenie” i złota wstęga z `nadtytul`); każdy tekst w PL, EN i DE. Ta sama złota wstęga jest nad tytułem podstron z nagłówkiem ze zdjęciem (`components/NaglowekStrony.astro`, bez pojedynczych aktualności) i prowadzi do sekcji „Co jest w cenie” na stronie głównej (`#wydarzenie`). Po `reklamaDo` reklama znika sama: przy najbliższym buildzie, a w przeglądarce od razu, nawet bez nowej publikacji. Strona wystawia też dla Google dane wydarzenia (schema.org `Event`). Gdy zapisy się skończą, zmień `nadtytul` i `opis`.
 
 ### Placeholdery
 
@@ -167,7 +167,7 @@ Zdjęcie we wpisie wstawia się zwykłą składnią Markdown ze ścieżką liczo
 ### Zdjęcia i filmy
 
 1. Oryginały wrzuć do `photos_videos/`.
-2. W `scripts/przygotuj-media.mjs` dopisz je do listy `ZDJECIA` albo `KLIPY`. Dla klipu podaj początek i długość fragmentu w sekundach. Przechylone zdjęcie wyprostujesz, gdy jako trzeci element wpisu w `ZDJECIA` podasz kąt obrotu w stopniach (dodatni obraca zgodnie z ruchem wskazówek zegara). Skrypt odetnie wtedy puste rogi, a proporcje zdjęcia zostaną takie same.
+2. W `scripts/przygotuj-media.mjs` dopisz je do listy `ZDJECIA` albo `KLIPY`. Dla klipu podaj początek i długość fragmentu w sekundach, a podpis klipu po polsku, angielsku i niemiecku dopisz na górze `src/lib/klipy.ts` (w tej kolejności galeria pokazuje filmy). Przechylone zdjęcie wyprostujesz, gdy jako trzeci element wpisu w `ZDJECIA` podasz kąt obrotu w stopniach (dodatni obraca zgodnie z ruchem wskazówek zegara). Skrypt odetnie wtedy puste rogi, a proporcje zdjęcia zostaną takie same. Trzeci element `{ odetnijGore: 290 }` odcina z kolei górny pasek zdjęcia o podanej wysokości w pikselach, np. napis z nazwą klienta.
 3. Uruchom `npm run media`.
 4. Żeby zdjęcie pojawiło się w galerii, dopisz je w `src/content/galeria.yaml` z miesiącem (`miesiac`, w postaci RRRR-MM), ścieżką i opisem we wszystkich trzech językach. Opis jest tekstem alternatywnym zdjęcia, więc mówi tylko o tym, co na nim widać. Galeria dzieli zdjęcia na miesiące, z najnowszym na górze, a w obrębie miesiąca zachowuje kolejność z pliku. Za miesiąc przyjmujemy miesiąc, w którym zdjęcie przyszło od restauracji, chyba że wiadomo, kiedy je zrobiono. Zdjęcie którejś z ofert przyjęć dodajesz polem `oferta` z nazwą pliku z `src/content/przyjecia/`. Zdjęcie i opis biorą się wtedy z oferty.
 
@@ -184,7 +184,7 @@ galeria:
       oferta: wesela   # zdjęcie i opis z src/content/przyjecia/wesela.yaml
 ```
 
-Klipy są zwalniane dwukrotnie, nie mają dźwięku, a ich koniec płynnie przechodzi w początek, więc pętla jest niewidoczna. Publikujemy tylko zdjęcia i filmy, do których restauracja ma prawa. Zdjęć, na których głównym tematem jest rozpoznawalna osoba, nie publikujemy bez jej zgody.
+Klipy są zwalniane dwukrotnie, nie mają dźwięku, a ich koniec płynnie przechodzi w początek, więc pętla jest niewidoczna. Strona pokazuje je w poziomym kadrze 16:9, dlatego klipy robimy tylko z poziomych filmów. Publikujemy tylko zdjęcia i filmy, do których restauracja ma prawa. Zdjęć, na których głównym tematem jest rozpoznawalna osoba, nie publikujemy bez jej zgody.
 
 Logo w nagłówku, logo dla Google i ikonki (`favicon.png`, `apple-touch-icon.png`) powstają w `npm run media` z `photos_videos/logo-arka.svg`. To wektorowe logo z pliku „LOGO ARKA RESTAURANT.pdf” (oryginał też leży w `photos_videos/`), zamienione raz na SVG programem mupdf.
 

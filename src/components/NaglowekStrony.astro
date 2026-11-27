@@ -1,12 +1,18 @@
 ---
 // Nagłówek podstrony: zdjęcie z powolnym oddalaniem albo klip wideo w tle, tytuł i wstęp.
+// Gdy trwa reklama wydarzenia (src/content/wydarzenia/, np. Sylwester), nad tytułem jest ta sama złota wstęga
+// co na stronie głównej. Na podstronach to link do sekcji wydarzenia na stronie głównej (#wydarzenie).
 import { Image } from 'astro:assets';
 import Ornament from './Ornament.astro';
 import Tekst from './Tekst.astro';
 import Wideo from './Wideo.astro';
+import { trasy } from '../i18n/trasy';
+import type { Jezyk } from '../i18n/ui';
 import type { Klip } from '../lib/klipy';
+import { wydarzenieNaGlownej } from '../lib/tresci';
 
 interface Props {
+  jezyk: Jezyk;
   tytul: string;
   nadtytul?: string;
   wstep?: string;
@@ -14,7 +20,8 @@ interface Props {
   klip?: Klip;
 }
 
-const { tytul, nadtytul, wstep, zdjecie, klip } = Astro.props;
+const { jezyk, tytul, nadtytul, wstep, zdjecie, klip } = Astro.props;
+const w = await wydarzenieNaGlownej();
 ---
 
 <section class="naglowek-strony">
@@ -38,6 +45,17 @@ const { tytul, nadtytul, wstep, zdjecie, klip } = Astro.props;
     }
   </div>
   <div class="naglowek-strony__tresc kontener">
+    {
+      w && (
+        <a
+          class="nadtytul nadtytul--jasny odznaka"
+          href={`${trasy.glowna[jezyk]}#wydarzenie`}
+          data-reklama-do={w.reklamaDo.toISOString()}
+        >
+          {w.nadtytul[jezyk]}
+        </a>
+      )
+    }
     {nadtytul && <p class="nadtytul nadtytul--jasny">{nadtytul}</p>}
     <h1><Tekst wartosc={tytul} /></h1>
     <Ornament jasny />
@@ -49,4 +67,14 @@ const { tytul, nadtytul, wstep, zdjecie, klip } = Astro.props;
       )
     }
   </div>
+  {
+    w && (
+      <script is:inline>
+        // Po chwili „reklamaDo” wstęga znika, nawet jeśli strony nikt jeszcze nie opublikował od nowa.
+        document.querySelectorAll('.naglowek-strony [data-reklama-do]').forEach(function (wstega) {
+          if (Date.now() >= Date.parse(wstega.getAttribute('data-reklama-do'))) wstega.hidden = true;
+        });
+      </script>
+    )
+  }
 </section>

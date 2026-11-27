@@ -8,6 +8,42 @@
 galeria:
   zdjecia:
     - miesiac: "2026-11"
+      zdjecie: ../assets/zdjecia/stol-zielen-zloto.jpg
+      opis:
+        pl: "Długi stół w bieli, złocie i butelkowej zieleni z pomarańczowymi różami w wysokich złotych wazonach"
+        en: A long table in white, gold and bottle green with orange roses in tall gold vases
+        de: Eine lange Tafel in Weiß, Gold und Flaschengrün mit orangefarbenen Rosen in hohen goldenen Vasen
+    - miesiac: "2026-11"
+      zdjecie: ../assets/zdjecia/stoly-czern-srebro.jpg
+      opis:
+        pl: "Okrągłe stoły w czerni i srebrze z pomarańczowymi różami w wysokich złotych wazonach"
+        en: Round tables in black and silver with orange roses in tall gold vases
+        de: Runde Tische in Schwarz und Silber mit orangefarbenen Rosen in hohen goldenen Vasen
+    - miesiac: "2026-11"
+      zdjecie: ../assets/zdjecia/parkiet-dj.jpg
+      opis:
+        pl: Parkiet do tańca ze stanowiskiem DJ-a i wiszącą dekoracją z białych kwiatów
+        en: A dance floor with a DJ booth and a hanging decoration of white flowers
+        de: Eine Tanzfläche mit DJ-Pult und einer hängenden Dekoration aus weißen Blumen
+    - miesiac: "2026-11"
+      zdjecie: ../assets/zdjecia/stol-czarny-swieca.jpg
+      opis:
+        pl: "Okrągły stół z czarnym obrusem, srebrnymi podtalerzami i serwetkami oraz świecą w szklanym kielichu"
+        en: A round table with a black tablecloth, silver charger plates and napkins, and a candle in a glass holder
+        de: Ein runder Tisch mit schwarzer Tischdecke, silbernen Platztellern und Servietten sowie einer Kerze in einem gläsernen Windlicht
+    - miesiac: "2026-11"
+      zdjecie: ../assets/zdjecia/stoly-bufet.jpg
+      opis:
+        pl: "Okrągłe stoły w czerni i srebrze, a w tle długi stół bufetowy z przekąskami"
+        en: Round tables in black and silver, with a long buffet table with snacks in the background
+        de: Runde Tische in Schwarz und Silber, im Hintergrund eine lange Buffettafel mit Häppchen
+    - miesiac: "2026-11"
+      zdjecie: ../assets/zdjecia/bufet-podgrzewacze.jpg
+      opis:
+        pl: Bufet z podgrzewaczami, półmiskami przekąsek, napojami i pomarańczowymi różami
+        en: A buffet with chafing dishes, platters of snacks, drinks and orange roses
+        de: Ein Buffet mit Warmhaltebehältern, Platten mit Häppchen, Getränken und orangefarbenen Rosen
+    - miesiac: "2026-11"
       zdjecie: ../assets/zdjecia/sala-dlugie-stoly.jpg
       opis:
         pl: Sala z długimi stołami w bieli i złocie oraz wiszącą dekoracją z białych kwiatów

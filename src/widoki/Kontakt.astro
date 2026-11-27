@@ -21,7 +21,7 @@ const mapy = `https://www.google.com/maps/search/?api=1&query=${encodeURICompone
 ---
 
 <Uklad jezyk={jezyk} tytul={s.tytul[jezyk]} opis={s.opisSeo[jezyk]} alternatywy={trasy.kontakt}>
-  <NaglowekStrony tytul={s.tytul[jezyk]} wstep={s.wstep?.[jezyk]} zdjecie={salaOkragleStoly} />
+  <NaglowekStrony jezyk={jezyk} tytul={s.tytul[jezyk]} wstep={s.wstep?.[jezyk]} zdjecie={salaOkragleStoly} />
 
   <section class="sekcja">
     <div class="kontener dwie-kolumny dwie-kolumny--gora">

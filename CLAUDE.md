@@ -41,9 +41,9 @@ Strona restauracji **ARKA** w Hotelu Gromada w Koszalinie: https://arkakoszalin.
   - catering: `catering.yaml`;
   - menu: `menu/*.yaml` (kategoria ma `cenaOd`, pozycje są bez `cena`);
   - galeria: `galeria.yaml` (`miesiac` i albo `zdjecie` z `opis`, albo `oferta`, czyli zdjęcie z oferty przyjęć);
-  - reklama na stronie głównej: `wydarzenia/*.yaml` (znika po `reklamaDo`; `**…**` wyróżnia fragment opisu, `pod` to dopisek pod punktem, opcjonalne `menu` to menu w oknie, otwierane przyciskiem w karcie i złotą wstęgą).
+  - reklama na stronie głównej: `wydarzenia/*.yaml` (znika po `reklamaDo`; `**…**` wyróżnia fragment opisu, `pod` to dopisek pod punktem, opcjonalne `menu` to menu w oknie, otwierane przyciskiem w karcie i złotą wstęgą). Złota wstęga jest też nad tytułem podstron (bez pojedynczych aktualności) i prowadzi do `#wydarzenie` na stronie głównej.
 - **Teksty interfejsu:** `src/i18n/ui.ts`, adresy: `src/i18n/trasy.ts`.
-- **Zdjęcia:** oryginał do `photos_videos/`, wpis w `ZDJECIA` w `scripts/przygotuj-media.mjs` (oryginał, plik w `src/assets/zdjecia/`, opcjonalnie kąt obrotu), `npm run media`, wpis w `galeria.yaml`.
+- **Zdjęcia:** oryginał do `photos_videos/`, wpis w `ZDJECIA` w `scripts/przygotuj-media.mjs` (oryginał, plik w `src/assets/zdjecia/`, opcjonalnie kąt obrotu albo `{ odetnijGore: px }`), `npm run media`, wpis w `galeria.yaml`. Klip: wpis w `KLIPY` (tylko z poziomego filmu; zawsze bez dźwięku, życzenie użytkownika) i podpis PL/EN/DE na górze `src/lib/klipy.ts`. Napis z nazwą klienta na zdjęciu odcinamy.
 - **Karta menu PDF:** `public/pliki/menu-arka.pdf`. Nową oczyść z metadanych (tytuł „Menu – Restauracja ARKA”, bez autora); jak to zrobić, opisuje historia.
 - **Twarda spacja** (znak U+00A0, w YAML w podwójnym cudzysłowie także `\u00A0`): po jednoliterowym „w” i przed „–”.
 
