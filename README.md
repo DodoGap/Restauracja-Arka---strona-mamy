@@ -54,10 +54,10 @@ npm run deploy:proba  # build + lista plików do wgrania i usunięcia, bez zmian
 todo/zadania.md           zadania dla właściciela strony (dane od mamy, Google, hotel)
 WERSJE.md                 historia wersji strony (tagi gita v1, v2…) i jak wrócić do starszej
 docs/historia.md          szczegółowa historia ustaleń i rozwiązań technicznych (CLAUDE.md jest krótki)
-dokumenty/                dokumenty dla restauracji, np. pusty wzór listy rezerwacji na Sylwestra (bez danych gości)
+dokumenty/                dokumenty dla restauracji spoza strony, np. pusty wzór listy rezerwacji na Sylwestra (Word, bez danych gości)
+  facebook/               grafiki na Facebooka: źródło HTML (post.html) i gotowy PNG, każda w osobnym folderze
 input/                    tu wrzucasz nowe pliki od restauracji dla Claude (menu, cenniki, zdjęcia)
 archiwum/                 pliki z input/ już przejrzane przez Claude: wykorzystane albo odrzucone
-dokumenty/                dokumenty dla restauracji spoza strony, np. listy do wydruku (Word)
 photos_videos/            oryginalne materiały od restauracji (wizytówka, zdjęcia, filmy, logo)
   logo-arka.svg           wektorowe logo zamienione z „LOGO ARKA RESTAURANT.pdf” (źródło logo i ikonek)
 scripts/

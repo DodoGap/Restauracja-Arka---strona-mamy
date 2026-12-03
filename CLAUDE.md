@@ -13,7 +13,7 @@ Strona restauracji **ARKA** w Hotelu Gromada w Koszalinie: https://arkakoszalin.
 - Pliki od restauracji przychodzą do `input/`. Przejrzyj go na początku zadania o treści, a po wykorzystaniu albo odrzuceniu pliku przenieś go do `archiwum/`.
 - Nie publikuj zdjęć, na których głównym tematem jest rozpoznawalna osoba, bez jej zgody.
 - Dane dostępowe są tylko w `.env` (poza gitem). Nie proś o hasła w czacie i nie powtarzaj ich.
-- W `dokumenty/` w gicie jest tylko pusty wzór listy rezerwacji. Wypełnionych list (dane gości, RODO) nie commituj ani nie publikuj.
+- W `dokumenty/` w gicie są tylko pusty wzór listy rezerwacji i grafiki na Facebooka. Wypełnionych list (dane gości, RODO) nie commituj ani nie publikuj.
 - Niczego nie kupuj ani nie zamawiaj. Przed większymi zmianami wyglądu pytaj: wygląd zatwierdza mama użytkownika (styl: biel, złoto, szeryfowe litery, butelkowa zieleń).
 - Gdy zmieniają się godziny, adres albo telefon, przypomnij użytkownikowi o zmianie w Profilu Firmy w Google.
 - Nie usuwaj `public/google….html` (weryfikacja Search Console). Adresów podstron (`src/i18n/trasy.ts`) nie zmieniaj bez zgody użytkownika, bo są w Google. Adres strony jest w kodzie tylko w `site` w `astro.config.mjs`.
@@ -42,6 +42,7 @@ Strona restauracji **ARKA** w Hotelu Gromada w Koszalinie: https://arkakoszalin.
   - menu: `menu/*.yaml` (kategoria ma `cenaOd`, pozycje są bez `cena`);
   - galeria: `galeria.yaml` (`miesiac` i albo `zdjecie` z `opis`, albo `oferta`, czyli zdjęcie z oferty przyjęć);
   - reklama na stronie głównej: `wydarzenia/*.yaml` (znika po `reklamaDo`; `**…**` wyróżnia fragment opisu, `pod` to dopisek pod punktem, opcjonalne `menu` to menu w oknie, otwierane przyciskiem w karcie i złotą wstęgą, opcjonalna `atrakcja` to złoty prezent do odsłonięcia na środku nagłówka i pierwszy punkt listy w cenie). Złota wstęga jest też nad tytułem podstron (bez pojedynczych aktualności) i prowadzi do `#wydarzenie` na stronie głównej.
+- **Grafika na Facebooka:** folder w `dokumenty/facebook/` z `post.html` (1080×1350, styl reklamy Sylwestra, kremowe logo z `logo-krem.mjs`) i PNG renderowanym przez puppeteer-core ze scratchpadu. Fakty tylko z `wydarzenia/` i `kontakt.yaml`; szczegóły w historii.
 - **Teksty interfejsu:** `src/i18n/ui.ts`, adresy: `src/i18n/trasy.ts`.
 - **Zdjęcia:** oryginał do `photos_videos/`, wpis w `ZDJECIA` w `scripts/przygotuj-media.mjs` (oryginał, plik w `src/assets/zdjecia/`, opcjonalnie kąt obrotu albo `{ odetnijGore: px }`), `npm run media`, wpis w `galeria.yaml`. Klip: wpis w `KLIPY` (tylko z poziomego filmu; zawsze bez dźwięku, życzenie użytkownika) i podpis PL/EN/DE na górze `src/lib/klipy.ts`. Napis z nazwą klienta na zdjęciu odcinamy.
 - **Karta menu PDF:** `public/pliki/menu-arka.pdf`. Nową oczyść z metadanych (tytuł „Menu – Restauracja ARKA”, bez autora); jak to zrobić, opisuje historia.

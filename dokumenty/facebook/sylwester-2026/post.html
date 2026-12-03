@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<!-- Grafika na Facebooka (1080×1350): zaproszenie na Sylwestra 2026/2027. Fakty z src/content/wydarzenia/sylwester-2026.yaml i kontakt.yaml.
+     Render: zob. docs/historia.md, sekcja „Później”. -->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../node_modules/@fontsource/cormorant-garamond/500.css">
+<link rel="stylesheet" href="../../../node_modules/@fontsource/cormorant-garamond/500-italic.css">
+<link rel="stylesheet" href="../../../node_modules/@fontsource/cormorant-garamond/600.css">
+<link rel="stylesheet" href="../../../node_modules/@fontsource/eb-garamond/400.css">
+<link rel="stylesheet" href="../../../node_modules/@fontsource/eb-garamond/500.css">
+<style>
+  :root {
+    --zloto: #a47d38;
+    --zloto-jasne: #dcc79e;
+    --krem: #f8f5ef;
+    --zielen: #1e3f35;
+    --zielen-ciemna: #132a23;
+    --naglowki: 'Cormorant Garamond', serif;
+    --tekst: 'EB Garamond', serif;
+    --zloty-tekst: linear-gradient(175deg, #f6e8bf 0%, #e2c78a 45%, #b99047 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--zielen-ciemna); }
+  .post {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    color: var(--krem); font-family: var(--tekst); text-align: center;
+  }
+  .tlo {
+    position: absolute; inset: 0;
+    background: url('../../../src/assets/zdjecia/stol-roze.jpg') center 40% / cover;
+  }
+  .tlo::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 75% 55% at 50% 45%, rgb(19 42 35 / 0) 0%, rgb(19 42 35 / 0.35) 100%),
+      linear-gradient(180deg, rgb(19 42 35 / 0.84) 0%, rgb(19 42 35 / 0.66) 36%, rgb(19 42 35 / 0.88) 58%, rgb(19 42 35 / 0.95) 100%);
+  }
+  .rama {
+    position: absolute; inset: 30px; pointer-events: none;
+    border: 2px solid rgb(220 199 158 / 0.75);
+    outline: 1px solid rgb(220 199 158 / 0.4); outline-offset: -11px;
+  }
+  .narozniki span {
+    position: absolute; width: 16px; height: 16px; background: var(--zloto-jasne);
+    transform: rotate(45deg);
+  }
+  .narozniki span:nth-child(1) { top: 22px; left: 22px; }
+  .narozniki span:nth-child(2) { top: 22px; right: 22px; }
+  .narozniki span:nth-child(3) { bottom: 22px; left: 22px; }
+  .narozniki span:nth-child(4) { bottom: 22px; right: 22px; }
+
+  .tresc {
+    position: relative; height: 100%; padding: 58px 78px 56px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .logo { width: 94px; height: 118px; filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.45)); }
+  .logo img { width: 100%; height: 100%; display: block; }
+
+  .odznaka {
+    margin-top: 18px; padding: 12px 38px 11px;
+    background: linear-gradient(110deg, #a47d38 0%, #d9bd7f 30%, #f3e3b5 47%, #d9bd7f 64%, #a47d38 100%);
+    box-shadow: 0 12px 30px -12px rgb(0 0 0 / 0.75), inset 0 0 0 1px rgb(255 255 255 / 0.45), inset 0 0 0 4px rgb(164 125 56 / 0.35);
+    border-radius: 2px;
+    font-family: var(--tekst); font-weight: 500; font-size: 25px; letter-spacing: 0.22em;
+    color: var(--zielen-ciemna); text-transform: uppercase;
+  }
+  .odznaka .gw { letter-spacing: 0; margin: 0 0.5em; font-size: 0.8em; position: relative; top: -2px; }
+
+  .zapraszamy {
+    margin-top: 16px; font-family: var(--naglowki); font-style: italic; font-weight: 500;
+    font-size: 42px; line-height: 1; color: var(--krem);
+  }
+  h1 {
+    margin-top: 8px; font-family: var(--naglowki); font-weight: 600;
+    font-size: 96px; line-height: 0.98; letter-spacing: 0.07em; text-transform: uppercase;
+    background: var(--zloty-tekst); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 3px 8px rgb(0 0 0 / 0.5));
+  }
+  h1 span { display: block; }
+  .miejsce {
+    margin-top: 10px; font-family: var(--naglowki); font-style: italic; font-weight: 500;
+    font-size: 38px; line-height: 1.15; color: var(--krem);
+  }
+  .termin {
+    margin-top: 14px; display: flex; align-items: center; gap: 26px;
+    font-family: var(--naglowki); font-weight: 600; font-size: 40px; font-variant-numeric: lining-nums; letter-spacing: 0.06em;
+    color: var(--zloto-jasne);
+  }
+  .termin i { width: 9px; height: 9px; background: var(--zloto-jasne); transform: rotate(45deg); display: block; }
+
+  .karta {
+    margin-top: 26px; width: 100%; position: relative;
+    padding: 20px 40px 22px;
+    border: 1px solid rgb(220 199 158 / 0.65);
+    outline: 1px solid rgb(220 199 158 / 0.3); outline-offset: 6px;
+    background: rgb(12 30 25 / 0.55);
+  }
+  .atrakcja {
+    display: flex; align-items: center; justify-content: center; gap: 22px;
+    font-family: var(--naglowki); font-size: 40px; font-weight: 600; line-height: 1;
+  }
+  .atrakcja svg { width: 58px; height: 58px; flex: none; filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.5)); }
+  .atrakcja b {
+    font-weight: 600; letter-spacing: 0.04em;
+    background: var(--zloty-tekst); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .atrakcja em { font-style: italic; font-weight: 500; color: var(--krem); }
+
+  .cena {
+    margin-top: 12px; display: flex; align-items: baseline; justify-content: center; gap: 14px;
+    font-family: var(--naglowki); font-variant-numeric: lining-nums;
+  }
+  .cena strong {
+    font-size: 74px; font-weight: 600; line-height: 1; letter-spacing: 0.02em;
+    background: var(--zloty-tekst); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .cena span { font-size: 38px; font-weight: 500; color: var(--zloto-jasne); }
+  .wcenie {
+    margin-top: 4px; display: flex; align-items: center; justify-content: center; gap: 18px;
+    font-family: var(--tekst); font-size: 22px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--zloto-jasne);
+  }
+  .wcenie::before, .wcenie::after { content: ''; width: 120px; height: 1px; background: rgb(220 199 158 / 0.6); }
+
+  .lista { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 34px; }
+  ul {
+    list-style: none; display: flex; flex-direction: column; gap: 8px;
+    text-align: left; font-size: 28px; line-height: 1.2; color: var(--krem);
+  }
+  li { display: flex; gap: 14px; align-items: baseline; }
+  li::before { content: '★'; color: var(--zloto-jasne); font-size: 0.62em; position: relative; top: -3px; flex: none; }
+  li small { display: block; font-size: 24px; font-style: italic; color: var(--zloto-jasne); }
+
+  .stopka { margin-top: auto; display: flex; flex-direction: column; align-items: center; }
+  .zapisy {
+    font-family: var(--naglowki); font-style: italic; font-weight: 500; font-size: 34px; color: var(--krem);
+  }
+  .telefon {
+    margin-top: 4px; font-family: var(--naglowki); font-weight: 600; font-size: 58px; line-height: 1; font-variant-numeric: lining-nums;
+    letter-spacing: 0.05em;
+    background: var(--zloty-tekst); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .telefon small { font-size: 0.55em; letter-spacing: 0.08em; margin-right: 0.3em; }
+  .mail { margin-top: 8px; font-size: 28px; color: var(--krem); letter-spacing: 0.02em; }
+  .adres {
+    margin-top: 10px; font-size: 22px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--zloto-jasne);
+  }
+</style>
+</head>
+<body>
+<div class="post">
+  <div class="tlo"></div>
+  <div class="rama"></div>
+  <div class="narozniki"><span></span><span></span><span></span><span></span></div>
+
+  <div class="tresc">
+    <div class="logo"><img src="logo-krem.svg" alt="Restaurant ARKA"></div>
+
+    <div class="odznaka"><span class="gw">★</span>Sylwester 2026/2027<span class="gw">★</span></div>
+
+    <p class="zapraszamy">Zapraszamy na</p>
+    <h1><span>Imprezę</span><span>sylwestrową</span></h1>
+    <p class="miejsce">do Restauracji ARKA w&nbsp;Hotelu Gromada w&nbsp;Koszalinie</p>
+
+    <p class="termin">31 grudnia 2026<i></i>godz. 19:00</p>
+
+    <div class="karta">
+      <p class="atrakcja">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="z" x1="0" y1="0" x2="0.4" y2="1">
+              <stop offset="0" stop-color="#f6e8bf"/><stop offset="0.5" stop-color="#d9bd7f"/><stop offset="1" stop-color="#a47d38"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 19c-3-8-13-12-16-7-2 4 3 7 16 7zm0 0c3-8 13-12 16-7 2 4-3 7-16 7z" fill="none" stroke="url(#z)" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="8" y="20" width="48" height="11" rx="1.5" fill="url(#z)"/>
+          <rect x="12" y="31" width="40" height="27" rx="1.5" fill="url(#z)"/>
+          <rect x="28.5" y="20" width="7" height="38" fill="#132a23" opacity="0.55"/>
+          <rect x="12" y="31" width="40" height="2.5" fill="#132a23" opacity="0.35"/>
+        </svg>
+        <span><b>Atrakcja wieczoru</b> <em>– niespodzianka</em></span>
+      </p>
+
+      <p class="cena"><strong>550</strong><span>zł / os.</span></p>
+      <p class="wcenie">w cenie</p>
+
+      <div class="lista">
+        <ul>
+          <li>Szampan</li>
+          <li>0,5&nbsp;l trunku na parę</li>
+          <li>Wino</li>
+          <li>Przystawka</li>
+          <li>Danie główne</li>
+        </ul>
+        <ul>
+          <li>Stół słodki&nbsp;– 6 rodzajów ciast</li>
+          <li>Stół wiejski</li>
+          <li><span>Stół szwedzki:<small>dodatkowe 6 dań ciepłych</small></span></li>
+          <li>Dania serwowane</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stopka">
+      <p class="zapisy">Zapisy trwają&nbsp;– zadzwoń albo napisz:</p>
+      <p class="telefon"><small>tel.</small>601 652 642</p>
+      <p class="mail">restauracja.arka.koszalin@wp.pl</p>
+      <p class="adres">Hotel Gromada · ul. Zwycięstwa 20-24 · Koszalin</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
