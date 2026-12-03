@@ -110,6 +110,41 @@ const daneWydarzenia = w && {
               </>
             )}
           </p>
+          {/* atrakcja wieczoru: złoty prezent, kliknięcie uchyla wieczko i pokazuje karteczkę (skrypt pod sekcją „Co jest w cenie”) */}
+          {w.atrakcja && (
+            <div class="prezent">
+              <button type="button" class="prezent__przycisk" aria-expanded="false" aria-controls="prezent-tresc">
+                <svg class="prezent__ikona" viewBox="0 0 64 64" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="prezent-zloto" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#f3e3b5" />
+                      <stop offset="0.45" stop-color="#d9bd7f" />
+                      <stop offset="1" stop-color="#a47d38" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="11" y="31" width="42" height="28" rx="1.5" fill="url(#prezent-zloto)" />
+                  <rect x="29" y="31" width="6" height="28" fill="#1e3f35" />
+                  <g class="prezent__wieczko">
+                    <path
+                      d="M32 21c-4-9-15-11-15-4 0 4 8 5 15 4zM32 21c4-9 15-11 15-4 0 4-8 5-15 4z"
+                      fill="none"
+                      stroke="#1e3f35"
+                      stroke-width="3"
+                      stroke-linejoin="round"
+                    />
+                    <rect x="7" y="21" width="50" height="11" rx="1.5" fill="url(#prezent-zloto)" />
+                    <rect x="29" y="21" width="6" height="11" fill="#1e3f35" />
+                  </g>
+                </svg>
+                <span class="prezent__napis">{w.atrakcja.naglowek[jezyk]}</span>
+                <span class="prezent__zacheta">{w.atrakcja.zacheta[jezyk]}</span>
+              </button>
+              <p class="prezent__tresc" id="prezent-tresc" hidden>
+                <strong class="prezent__tytul">{w.atrakcja.odslona.tytul[jezyk]}</strong>
+                {w.atrakcja.odslona.tekst[jezyk]}
+              </p>
+            </div>
+          )}
           <div class="przyciski przyciski--srodek">
             <a class="przycisk przycisk--zloty" href={telefonLink(k.telefon)}>
               {t.zadzwon}: {k.telefon}
@@ -161,6 +196,12 @@ const daneWydarzenia = w && {
             )}
             <p class="wydarzenie__termin">{terminWydarzenia}</p>
             <ul class="lista-romby">
+              {/* atrakcja wieczoru jako pierwszy punkt, ze złotą gwiazdką */}
+              {w.atrakcja && (
+                <li class="lista-romby__atrakcja">
+                  {`${w.atrakcja.naglowek[jezyk]} – ${w.atrakcja.podpis[jezyk]}`}
+                </li>
+              )}
               {w.zawiera.map((pozycja) => (
                 <li>
                   {pozycja[jezyk]}
@@ -209,6 +250,28 @@ const daneWydarzenia = w && {
           </div>
         </div>
         <script type="application/ld+json" set:html={JSON.stringify(daneWydarzenia)} />
+        {w.atrakcja && (
+          <script is:inline>
+            // Prezent z atrakcją wieczoru w nagłówku: kliknięcie uchyla wieczko i pokazuje karteczkę na prezencie,
+            // drugie kliknięcie albo kliknięcie w karteczkę ją chowa.
+            (function () {
+              var przycisk = document.querySelector('.prezent__przycisk');
+              var karteczka = document.getElementById('prezent-tresc');
+              if (!przycisk || !karteczka) return;
+              function ustaw(otwarty) {
+                przycisk.setAttribute('aria-expanded', String(otwarty));
+                przycisk.parentElement.classList.toggle('prezent--otwarty', otwarty);
+                karteczka.hidden = !otwarty;
+              }
+              przycisk.addEventListener('click', function () {
+                ustaw(przycisk.getAttribute('aria-expanded') !== 'true');
+              });
+              karteczka.addEventListener('click', function () {
+                ustaw(false);
+              });
+            })();
+          </script>
+        )}
       </section>
     )
   }

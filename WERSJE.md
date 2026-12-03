@@ -13,6 +13,11 @@ Najprościej napisz Claude, np. „wróć do wersji 1”. Claude:
 
 Samo podejrzenie starej wersji, bez zmieniania czegokolwiek: `git switch --detach v1`, `npm run build`, `npm run preview`, a na koniec powrót przez `git switch main`.
 
+## v6 – 3.12.2026
+
+- Sylwester: atrakcja wieczoru jako niespodzianka. Na środku nagłówka strony głównej złoty prezent z napisem „Atrakcja wieczoru” i „zajrzyj do środka”. Po kliknięciu wieczko się uchyla, a na prezencie pojawia się karteczka „Niespodzianka! Szczegółów nie zdradzamy – przekonaj się 31 grudnia. 😊”.
+- Na liście „Co jest w cenie” nowy pierwszy punkt „Atrakcja wieczoru – niespodzianka”, złotymi literami ze złotą gwiazdką.
+
 ## v5 – 27.11.2026
 
 - Galeria: 6 nowych zdjęć w albumie „Listopad 2026” (stoły w czerni i srebrze, długi stół w bieli, złocie i butelkowej zieleni, parkiet ze stanowiskiem DJ-a, bufet z podgrzewaczami bez napisu z nazwą klienta) i 2 nowe klipy bez dźwięku na początku sekcji filmów.

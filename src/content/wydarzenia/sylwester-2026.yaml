@@ -18,6 +18,32 @@ opis:
   pl: "Zapraszamy na **IMPREZĘ SYLWESTROWĄ** do Restauracji ARKA w Hotelu Gromada w Koszalinie. Zapisy trwają: zadzwoń albo napisz e-mail."
   en: "Join us for our **NEW YEAR'S EVE PARTY** at ARKA Restaurant in Hotel Gromada, Koszalin. Bookings are open: call us or send an e-mail."
   de: "Feiern Sie mit uns die **SILVESTERPARTY** im Restaurant ARKA im Hotel Gromada in Koszalin. Anmeldungen nehmen wir telefonisch oder per E-Mail entgegen."
+# Atrakcja wieczoru: fakt od użytkownika z 2026-12-03 („będzie atrakcja wieczoru w formie niespodzianki”).
+# Co to za atrakcja, nie wiemy: nie dopisuj szczegółów. Na stronie głównej (wybór użytkownika z 2026-12-03):
+# złoty prezent na środku nagłówka (pod nim „naglowek” i „zacheta”, po kliknięciu karteczka „odslona”)
+# i pierwszy punkt listy „Co jest w cenie” („naglowek – podpis”, ze złotą gwiazdką).
+atrakcja:
+  naglowek:
+    pl: Atrakcja wieczoru
+    en: Evening highlight
+    de: Highlight des Abends
+  podpis:
+    pl: niespodzianka
+    en: a surprise
+    de: eine Überraschung
+  zacheta:
+    pl: zajrzyj do środka
+    en: peek inside
+    de: Schauen Sie hinein
+  odslona:
+    tytul:
+      pl: Niespodzianka!
+      en: It's a surprise!
+      de: Eine Überraschung!
+    tekst:
+      pl: "Szczegółów nie zdradzamy – przekonaj się 31 grudnia. 😊"
+      en: "We're not giving anything away – come and see on 31 December. 😊"
+      de: "Mehr verraten wir nicht – erleben Sie es am 31. Dezember. 😊"
 cena: 550
 jednostka:
   pl: zł / os.

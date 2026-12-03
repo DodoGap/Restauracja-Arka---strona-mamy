@@ -114,6 +114,16 @@ const wydarzenia = defineCollection({
     nadtytul: tekst,
     tytul: tekst,
     opis: tekst,
+    // atrakcja wieczoru, np. niespodzianka: złoty prezent na środku nagłówka strony głównej (pod nim „naglowek”
+    // i „zacheta”, po kliknięciu karteczka „odslona”) i pierwszy punkt listy „Co jest w cenie” („naglowek – podpis”)
+    atrakcja: z
+      .object({
+        naglowek: tekst,
+        podpis: tekst,
+        zacheta: tekst,
+        odslona: z.object({ tytul: tekst, tekst: tekst }),
+      })
+      .optional(),
     cena,
     jednostka: tekst,
     // „pod”: dopisek w kolejnej linii pod punktem, np. „Stół szwedzki:” → „dodatkowe 6 dań ciepłych”

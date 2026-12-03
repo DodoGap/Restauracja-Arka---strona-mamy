@@ -474,6 +474,130 @@ a.odznaka:hover {
   }
 }
 
+/* atrakcja wieczoru (wybór użytkownika z 2026-12-03): złoty prezent na środku nagłówka, między terminem
+   a przyciskami; co kilka sekund lekko się kiwa, po kliknięciu wieczko się uchyla, a pod prezentem
+   pojawia się karteczka */
+.prezent {
+  position: relative;
+  z-index: 1; /* otwarta karteczka ma być nad przyciskami, gdyby na nie zachodziła */
+  margin-top: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.prezent__przycisk {
+  display: inline-grid;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.prezent__ikona {
+  width: clamp(7.5rem, 8vw + 3rem, 10.5rem);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.55));
+  animation: prezent-kiwanie 4s ease-in-out 2s infinite;
+}
+
+.prezent__napis {
+  font-family: var(--font-naglowki);
+  font-size: clamp(1.6rem, 1.2vw + 1.25rem, 2.2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--zloto-jasne);
+}
+
+.prezent__zacheta {
+  font-size: clamp(0.95rem, 0.3vw + 0.9rem, 1.1rem);
+  letter-spacing: 0.08em;
+  text-decoration: underline;
+  text-decoration-color: rgb(220 199 158 / 0.7);
+  text-underline-offset: 0.25em;
+  color: rgb(255 255 255 / 0.92);
+}
+
+.prezent__wieczko {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+/* po najechaniu wieczko lekko się unosi, po kliknięciu uchyla */
+.prezent:not(.prezent--otwarty) .prezent__przycisk:hover .prezent__wieczko {
+  transform: translateY(-2px);
+}
+
+.prezent--otwarty .prezent__wieczko {
+  transform: translate(-2px, -6px) rotate(-14deg);
+}
+
+.prezent--otwarty .prezent__ikona {
+  animation: none;
+}
+
+/* karteczka wyskakuje z otwartego prezentu i przykrywa jego dół z napisem, więc nagłówek się nie wydłuża
+   (prośba użytkownika z 2026-12-03); biała, z podwójną złotą ramką jak karta z ceną, kliknięcie ją chowa */
+.prezent__tresc {
+  position: absolute;
+  bottom: -0.75rem;
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: min(24rem, 100% - 1.5rem);
+  margin: 0;
+  padding: 1.1rem 1.4rem 1.2rem;
+  border: 1px solid var(--zloto);
+  outline: 1px solid rgb(164 125 56 / 0.35);
+  outline-offset: -5px;
+  background: #fff;
+  box-shadow: 0 22px 44px -18px rgb(0 0 0 / 0.7);
+  color: var(--tekst);
+  font-size: 1.1rem;
+  line-height: 1.5;
+  cursor: pointer;
+  animation: karteczka 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+@keyframes karteczka {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+.prezent__tytul {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-naglowki);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--zloto-ciemne);
+}
+
+@keyframes prezent-kiwanie {
+  0%,
+  82%,
+  100% {
+    rotate: 0deg;
+  }
+
+  86% {
+    rotate: -8deg;
+  }
+
+  90% {
+    rotate: 7deg;
+  }
+
+  94% {
+    rotate: -4deg;
+  }
+}
+
 /* sekcja „Co jest w cenie”: butelkowa zieleń zamiast kremowego tła */
 .wydarzenie {
   background:
@@ -530,6 +654,24 @@ a.odznaka:hover {
 .lista-romby__pod {
   display: block;
   color: var(--tekst-cichy);
+}
+
+/* atrakcja wieczoru jako pierwszy punkt listy „Co jest w cenie”: złote litery, gwiazdka zamiast rombu */
+.lista-romby .lista-romby__atrakcja {
+  font-weight: 500;
+  color: var(--zloto-ciemne);
+}
+
+.lista-romby .lista-romby__atrakcja::before {
+  content: '★';
+  top: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  background: none;
+  transform: none;
+  font-size: 0.9em;
+  color: var(--zloto);
 }
 
 .wydarzenie__termin {
@@ -1057,6 +1199,11 @@ a.odznaka:hover {
 .bohater__tresc > :nth-child(5),
 .naglowek-strony__tresc > :nth-child(5) {
   animation-delay: 0.6s;
+}
+
+/* przyciski pod prezentem z atrakcją wieczoru */
+.bohater__tresc > :nth-child(6) {
+  animation-delay: 0.75s;
 }
 
 @keyframes wejscie {
